@@ -431,7 +431,7 @@ static func get_locations() -> Dictionary:
 		# ONE PIECE (10 — ALL PLAYABLE 3D)
 		"LOC_OP_FOOSHA":     {"id": "LOC_OP_FOOSHA",     "name": "Foosha Village",             "franchise": "One Piece",     "playable_3d": true, "scene": "res://anu_worlds_v7/scenes/Foosha_Village.tscn", "map": "res://assets/worlds/Foosha_Village.glb", "water_y": -0.6, "bx": 28.5, "bz": 28.5, "sky_top": Color(0.12, 0.58, 0.96), "sky_hor": Color(0.86, 0.96, 1.0),  "desc": "Luffy's peaceful East Blue coastal village, wooden docks, windmill & Makino's Party's Bar."},
 		"LOC_OP_SHELLS":     {"id": "LOC_OP_SHELLS",     "name": "Shells Town",                "franchise": "One Piece",     "playable_3d": true, "map": "",                                   "water_y": -0.6, "bx": 36.0, "bz": 36.0, "sky_top": Color(0.14, 0.54, 0.92), "sky_hor": Color(0.84, 0.94, 0.98), "desc": "Marine 153rd Branch fortress, town streets, and Zoro's execution yard."},
-		"LOC_OP_BARATIE":    {"id": "LOC_OP_BARATIE",    "name": "Baratie Sea Restaurant",     "franchise": "One Piece",     "playable_3d": true, "scene": "res://anu_worlds_v7/scenes/Baratie_Floating_Restaurant.tscn", "map": "res://assets/worlds/Baratie_Floating_Restaurant.glb", "water_y": -0.5, "bx": 38.5, "bz": 38.5, "sky_top": Color(0.08, 0.56, 0.96), "sky_hor": Color(0.80, 0.96, 1.0),  "desc": "Floating fish-head sea restaurant with dining decks and Pirate/Marine encounters."},
+		"LOC_OP_BARATIE":    {"id": "LOC_OP_BARATIE",    "name": "Baratie Sea Restaurant",     "franchise": "One Piece",     "playable_3d": true, "scene": "res://anu_worlds_v7/scenes/Baratie_Floating_Restaurant.tscn", "map": "res://assets/worlds/Baratie_Floating_Restaurant.glb", "water_y": 0.05, "bx": 38.5, "bz": 38.5, "sky_top": Color(0.08, 0.56, 0.96), "sky_hor": Color(0.80, 0.96, 1.0),  "desc": "Floating fish-head sea restaurant with dining decks and Pirate/Marine encounters."},
 		"LOC_OP_ARLONG":     {"id": "LOC_OP_ARLONG",     "name": "Arlong Park",                "franchise": "One Piece",     "playable_3d": true, "scene": "res://anu_worlds_v7/scenes/Arlong_Park.tscn", "map": "res://assets/worlds/Arlong_Park.glb", "water_y": -0.35,"bx": 32.5, "bz": 32.5, "sky_top": Color(0.06, 0.56, 0.96), "sky_hor": Color(0.80, 0.96, 1.0),  "desc": "Fish-Man pirate stronghold, entrance gate, palm grove & surrounding Conomi sea."},
 		"LOC_OP_ALABASTA":   {"id": "LOC_OP_ALABASTA",   "name": "Alabasta Kingdom",           "franchise": "One Piece",     "playable_3d": true, "scene": "res://anu_worlds_v7/scenes/Alabasta_Desert_City.tscn", "map": "res://assets/worlds/Alabasta_Desert_City.glb", "water_y": -2.0, "bx": 36.5, "bz": 36.5, "sky_top": Color(0.86, 0.60, 0.28), "sky_hor": Color(0.98, 0.86, 0.62), "desc": "Golden desert dunes, Nanohana domes, Alubarna Royal Palace & palm oasis."},
 		"LOC_OP_ENIES":      {"id": "LOC_OP_ENIES",      "name": "Enies Lobby",                "franchise": "One Piece",     "playable_3d": true, "map": "",                                   "water_y": -3.0, "bx": 36.0, "bz": 42.0, "sky_top": Color(0.16, 0.56, 0.96), "sky_hor": Color(0.92, 0.96, 1.0),  "desc": "Judicial Island of no night, Tower of Law & Bridge of Hesitation."},
@@ -618,7 +618,7 @@ static func get_npcs() -> Array:
 		# NARUTO WORLDS
 		{"id": "NPC_KAKASHI",       "name": "Kakashi (Bell Test)",    "model": "hero_kakashi", "location": "LOC_NAR_KONOHA",  "pos": Vector3(-10.0, 0, -8.0), "type": "QUEST", "quest_id": "QST_NAR_1"},
 		{"id": "NPC_SASUKE",        "name": "Sasuke (Akatsuki)",      "model": "res://assets/characters/anu_v10_rigged/scenes/Sasuke.tscn",  "location": "LOC_NAR_KONOHA",  "pos": Vector3(4.0, 0, -24.0),  "type": "QUEST", "quest_id": "QST_NAR_ITACHI"},
-		{"id": "MG_RAMEN",          "name": "Ichiraku Ramen Challenge","model": "hero_naruto", "location": "LOC_NAR_KONOHA",  "pos": Vector3(-18.0, 0, 12.0), "type": "MINIGAME_RAMEN"},
+		{"id": "MG_RAMEN",          "name": "Ichiraku Ramen Challenge","model": "hero_naruto", "location": "LOC_NAR_KONOHA",  "pos": Vector3(-17.0, 0.77, 9.0), "type": "MINIGAME_RAMEN"},
 		{"id": "NPC_ZABUZA_KAKASHI","name": "Kakashi (Great Bridge)", "model": "hero_kakashi", "location": "LOC_NAR_WAVES",   "pos": Vector3(0.0, 0, -4.0),   "type": "QUEST", "quest_id": "QST_NAR_WAVES"},
 		{"id": "NPC_CHUNIN_NARUTO", "name": "Naruto (Chunin Finals)", "model": "hero_naruto",  "location": "LOC_NAR_CHUNIN",  "pos": Vector3(0.0, 0, -8.0),   "type": "QUEST", "quest_id": "QST_NAR_CHUNIN"},
 		# DRAGON BALL Z WORLDS
@@ -638,13 +638,13 @@ static func get_portals() -> Array:
 		# ONE PIECE CONNECTED SEA ROUTES (ALL 10 WORLDS)
 		{"label": "SAIL TO FOOSHA VILLAGE",  "from": "LOC_OP_ARLONG",     "to": "LOC_OP_FOOSHA",     "pos": Vector3(-16, 0, 10), "color": Color(0.10, 0.76, 0.98)},
 		{"label": "SAIL TO ALABASTA",        "from": "LOC_OP_ARLONG",     "to": "LOC_OP_ALABASTA",   "pos": Vector3(16, 0, 10),  "color": Color(0.96, 0.74, 0.24)},
-		{"label": "NEXUS HUB",               "from": "LOC_OP_ARLONG",     "to": "LOC_NEXUS",         "pos": Vector3(0, 0, 14),   "color": Color(0.88, 0.26, 0.78)},
+		{"label": "NEXUS HUB",               "from": "LOC_OP_ARLONG",     "to": "LOC_NEXUS",         "pos": Vector3(-2.0, 1.65, 11.0), "color": Color(0.88, 0.26, 0.78)},
 		{"label": "SAIL TO SHELLS TOWN",     "from": "LOC_OP_FOOSHA",     "to": "LOC_OP_SHELLS",     "pos": Vector3(0, 0, 19.5), "color": Color(0.18, 0.58, 0.96)},
 		{"label": "BACK TO ARLONG PARK",     "from": "LOC_OP_FOOSHA",     "to": "LOC_OP_ARLONG",     "pos": Vector3(-18, 0, 16), "color": Color(0.06, 0.72, 0.96)},
 		{"label": "SAIL TO BARATIE",         "from": "LOC_OP_SHELLS",     "to": "LOC_OP_BARATIE",    "pos": Vector3(18, 0, 20),  "color": Color(0.16, 0.80, 0.92)},
 		{"label": "BACK TO FOOSHA",          "from": "LOC_OP_SHELLS",     "to": "LOC_OP_FOOSHA",     "pos": Vector3(-18, 0, 20), "color": Color(0.28, 0.86, 0.44)},
-		{"label": "SAIL TO ARLONG PARK",     "from": "LOC_OP_BARATIE",    "to": "LOC_OP_ARLONG",     "pos": Vector3(0, 2.45, 7.5), "color": Color(0.06, 0.72, 0.96)},
-		{"label": "NEXUS HUB",               "from": "LOC_OP_BARATIE",    "to": "LOC_NEXUS",         "pos": Vector3(-5.5, 2.45, 7.5), "color": Color(0.88, 0.26, 0.78)},
+		{"label": "SAIL TO ARLONG PARK",     "from": "LOC_OP_BARATIE",    "to": "LOC_OP_ARLONG",     "pos": Vector3(3.6, 1.2, 16.5), "color": Color(0.06, 0.72, 0.96)},
+		{"label": "NEXUS HUB",               "from": "LOC_OP_BARATIE",    "to": "LOC_NEXUS",         "pos": Vector3(-3.6, 1.2, 16.5), "color": Color(0.88, 0.26, 0.78)},
 		{"label": "SAIL TO ENIES LOBBY",     "from": "LOC_OP_ALABASTA",   "to": "LOC_OP_ENIES",      "pos": Vector3(18, 0, 22),  "color": Color(0.32, 0.68, 1.0)},
 		{"label": "BACK TO ARLONG PARK",     "from": "LOC_OP_ALABASTA",   "to": "LOC_OP_ARLONG",     "pos": Vector3(-18, 0, 22), "color": Color(0.06, 0.72, 0.96)},
 		{"label": "SAIL TO SABAODY",         "from": "LOC_OP_ENIES",      "to": "LOC_OP_SABAODY",    "pos": Vector3(0, 0, 26),   "color": Color(0.42, 0.92, 0.74)},
@@ -677,12 +677,12 @@ static func get_portals() -> Array:
 
 static func get_dragon_balls() -> Array:
 	return [
-		{"id": "DB_1", "stars": 1, "location": "LOC_NEXUS",       "pos": Vector3(-11.0, 0.8, 10.0)},
+		{"id": "DB_1", "stars": 1, "location": "LOC_NEXUS",       "pos": Vector3(-10.0, 0.85, 8.0)},
 		{"id": "DB_2", "stars": 2, "location": "LOC_OP_FOOSHA",   "pos": Vector3(12.0, 0.8, 10.0)},
-		{"id": "DB_3", "stars": 3, "location": "LOC_OP_ARLONG",   "pos": Vector3(-12.0, 0.8, -6.0)},
+		{"id": "DB_3", "stars": 3, "location": "LOC_OP_ARLONG",   "pos": Vector3(-13.0, 0.80, -7.0)},
 		{"id": "DB_4", "stars": 4, "location": "LOC_NAR_KONOHA",  "pos": Vector3(-22.0, 0.8, -14.0)},
 		{"id": "DB_5", "stars": 5, "location": "LOC_NAR_WAVES",   "pos": Vector3(-14.0, 0.8, 0.0)},
-		{"id": "DB_6", "stars": 6, "location": "LOC_DB_WESTCITY", "pos": Vector3(14.0, 0.8, 10.0)},
+		{"id": "DB_6", "stars": 6, "location": "LOC_DB_WESTCITY", "pos": Vector3(14.0, 0.0, 8.0)},
 		{"id": "DB_7", "stars": 7, "location": "LOC_DB_NAMEK",    "pos": Vector3(14.0, 0.8, -10.0)}
 	]
 
@@ -692,11 +692,11 @@ static func get_treasures() -> Array:
 		{"id": "TR_FOOSHA_1",   "name": "Shanks' Treasure Chest",   "location": "LOC_OP_FOOSHA",   "pos": Vector3(16.0, 0.6, -14.0), "xp": 150, "bonus_hp": 15, "bonus_atk": 3},
 		{"id": "TR_ARLONG_1",   "name": "Nami's Tangerine Stash",   "location": "LOC_OP_ARLONG",   "pos": Vector3(14.0, 0.6, 8.0),   "xp": 180, "bonus_hp": 20, "bonus_atk": 3},
 		{"id": "TR_ALABASTA_1", "name": "Alubarna Royal Relic",     "location": "LOC_OP_ALABASTA", "pos": Vector3(16.0, 0.6, 12.0),  "xp": 240, "bonus_hp": 25, "bonus_atk": 4},
-		{"id": "TR_KONOHA_1",   "name": "Hokage Secret Scroll",     "location": "LOC_NAR_KONOHA",  "pos": Vector3(22.0, 0.6, -16.0), "xp": 180, "bonus_hp": 20, "bonus_atk": 3},
+		{"id": "TR_KONOHA_1",   "name": "Hokage Secret Scroll",     "location": "LOC_NAR_KONOHA",  "pos": Vector3(21.0, 1.35, -15.0),"xp": 180, "bonus_hp": 20, "bonus_atk": 3},
 		{"id": "TR_WAVES_1",    "name": "Mist Shinobi Cache",       "location": "LOC_NAR_WAVES",   "pos": Vector3(18.0, 0.6, 4.0),   "xp": 210, "bonus_hp": 20, "bonus_atk": 4},
 		{"id": "TR_VALLEY_1",   "name": "Sage Heritage Scroll",     "location": "LOC_NAR_VALLEY",  "pos": Vector3(-12.0, 0.6, 6.0),  "xp": 280, "bonus_hp": 30, "bonus_atk": 5},
 		{"id": "TR_WESTCITY_1", "name": "Capsule Corp Supply Pod",  "location": "LOC_DB_WESTCITY", "pos": Vector3(-16.0, 0.6, -12.0),"xp": 200, "bonus_hp": 20, "bonus_atk": 4},
-		{"id": "TR_NAMEK_1",    "name": "Namekian Elder Relic",     "location": "LOC_DB_NAMEK",    "pos": Vector3(-14.0, 0.6, 8.0),  "xp": 280, "bonus_hp": 30, "bonus_atk": 5}
+		{"id": "TR_NAMEK_1",    "name": "Namekian Elder Relic",     "location": "LOC_DB_NAMEK",    "pos": Vector3(-15.0, 0.10, 7.0), "xp": 280, "bonus_hp": 30, "bonus_atk": 5}
 	]
 
 static func get_landmarks() -> Array:
