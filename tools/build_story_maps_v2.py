@@ -29,17 +29,21 @@ def generate_textures():
         img.save(p, "PNG", optimize=True)
         print("  [TEX]", p)
 
-    # 1. Marineford Frozen Bay Ice
-    img = Image.new("RGB", (512, 512), (182, 224, 246))
+    # 1. Marineford Frozen Bay Ice (deep glacial blue-slate, never blows out to white)
+    img = Image.new("RGB", (512, 512), (118, 158, 186))
     dr = ImageDraw.Draw(img)
-    for _ in range(90):
+    for _ in range(110):
         x0, y0 = rng.randint(0, 511), rng.randint(0, 511)
-        x1, y1 = x0 + rng.randint(-90, 90), y0 + rng.randint(-90, 90)
-        dr.line([(x0, y0), (x1, y1)], fill=(226, 244, 255), width=2)
+        x1, y1 = x0 + rng.randint(-95, 95), y0 + rng.randint(-95, 95)
+        dr.line([(x0, y0), (x1, y1)], fill=(162, 198, 222), width=2)
+    for _ in range(60):
+        x0, y0 = rng.randint(0, 511), rng.randint(0, 511)
+        x1, y1 = x0 + rng.randint(-70, 70), y0 + rng.randint(-70, 70)
+        dr.line([(x0, y0), (x1, y1)], fill=(68, 102, 132), width=2)
     save_tex("marineford_ice", img)
 
-    # 2. Marineford Fortress Stone
-    img = Image.new("RGB", (512, 512), (176, 182, 192))
+    # 2. Marineford Fortress Stone (crisp dark-grout marine masonry)
+    img = Image.new("RGB", (512, 512), (132, 138, 148))
     dr = ImageDraw.Draw(img)
     for row in range(16):
         y0 = row * 32
@@ -47,7 +51,7 @@ def generate_textures():
         for col in range(-1, 9):
             x0 = col * 64 + off
             v = rng.randint(-12, 12)
-            dr.rectangle([x0 + 2, y0 + 2, x0 + 62, y0 + 30], fill=(176 + v, 182 + v, 192 + v), outline=(112, 118, 128))
+            dr.rectangle([x0 + 2, y0 + 2, x0 + 62, y0 + 30], fill=(132 + v, 138 + v, 148 + v), outline=(72, 78, 88))
     save_tex("marineford_stone", img)
 
     # 3. Valley of the End Basalt Rock
@@ -295,6 +299,31 @@ def build_worlds_in_blender():
         w.add_box(0, 18.0, -62.6, 16, 6, 0.8, m_roof)
         w.add_box(0, 18.0, -62.2, 12, 3.5, 0.6, m_gold)
 
+        # V21 Marineford Architectural Overhaul: Fortress battlements, coastal cannons,
+        # Marine Justice banners, dark-iron fortress windows & glacial ice ridges
+        m_iron_mf = get_mat("MarineIron", (0.20, 0.22, 0.26), 0.52, 0.65)
+        m_banner_mf = get_mat("MarineBanner", (0.14, 0.30, 0.58), 0.74)
+        for sx in (-64, 64):
+            # Crenelated wall battlements & coastal battery cannons
+            for cz in (-14, -2, 10, 22, 34):
+                w.add_box(sx * 0.89, 15.8, cz, 2.2, 1.8, 3.2, m_stone)
+                w.add_cyl(sx * 0.84, 15.2, cz + 4.0, 0.48, 0.62, 3.2, 8, m_iron_mf)
+        # Dark recessed window bays on Marine HQ castle tiers for strong architectural contrast
+        for wx in (-14, -7, 0, 7, 14):
+            w.add_box(wx, 12.0, -62.8, 2.6, 4.4, 0.6, m_iron_mf)
+        for wx in (-8, 0, 8):
+            w.add_box(wx, 33.0, -64.8, 2.4, 4.0, 0.6, m_iron_mf)
+        # Tall Marine Justice banners flanking Oris Plaza & the Execution Scaffold
+        for sx in (-16, 16):
+            for bz in (24, 4, -30, -48):
+                by = 3.2 if bz <= -44 else 1.6
+                w.add_cyl(sx, by + 3.6, bz, 0.12, 0.15, 7.2, 6, m_iron_mf)
+                w.add_box(sx, by + 5.8, bz + 0.16, 2.0, 2.8, 0.14, m_banner_mf)
+                w.add_box(sx, by + 5.8, bz + 0.26, 1.1, 1.2, 0.12, m_gold)
+        # Sculpted glacial ice ridges framing the outer Frozen Bay (clear of spawn)
+        for ix, iz, ih in [(-48, 46, 5.2), (48, 48, 5.6), (-52, 68, 4.4), (50, 68, 4.8)]:
+            w.add_cyl(ix, ih * 0.5, iz, 0.6, 4.2, ih, 6, m_ice)
+
         return w.export_glb(os.path.join(OUT_DIR, "Marineford_HQ.glb"))
 
     # ==========================================================================
@@ -430,6 +459,39 @@ def build_worlds_in_blender():
             w.add_cyl(sx, 11.0, -58, 3.2, 0.8, 18.0, 8, m_wall)
             w.add_cyl(sx * 0.65, 5.2, -44, 0.45, 0.28, 4.4, 6, m_wood)
             w.add_dome(sx * 0.65, 7.4, -44, 3.2, m_sakura, segs=8, rings=4, squash_y=0.72)
+
+        # V21 Wano Country Japanese Architecture Overhaul: Curved pagoda ridge finials,
+        # dark timber framing, Edo market stalls with noren curtains, stone & hanging lanterns,
+        # and extra Flower Capital sakura groves
+        m_lantern = get_mat("WanoLantern", (0.95, 0.62, 0.24), 0.35, emit=0.75)
+        m_noren = get_mat("WanoNoren", (0.68, 0.16, 0.20), 0.78)
+        m_bamboo = get_mat("WanoBamboo", (0.20, 0.44, 0.18), 0.74)
+        # Golden shachihoko finials & stepped eave trims on the Shogun Pagoda
+        w.add_box(0, 46.2, -72, 10, 3.2, 6, m_roof)
+        w.add_cyl(0, 49.4, -72, 0.25, 0.65, 4.2, 8, m_gold)
+        for sx in (-16, 16):
+            w.add_box(sx, 23.2, -72, 2.2, 1.4, 21.5, m_gold)
+        # Edo Merchant Street Stalls with crimson noren banners & timber frames
+        for sx in (-21, 21):
+            for mz in (34, 22, 10):
+                w.add_box(sx, 3.6, mz, 5.4, 3.8, 4.6, m_wood)
+                w.add_box(sx, 5.8, mz, 6.6, 0.8, 5.8, m_roof)
+                w.add_box(sx * 0.85, 4.2, mz, 0.18, 1.6, 3.8, m_noren)
+        # Stone & Paper Lantern Posts lining Sakura Promenade, Dragon Bridge & Summit
+        for sx in (-9.5, 9.5):
+            for lz in (68, 56, 36, 20, 8, -42, -56):
+                ly = 0.0 if lz >= 46 else (1.6 if lz >= 6 else 3.2)
+                w.add_cyl(sx, ly + 1.4, lz, 0.24, 0.34, 2.8, 6, m_dark)
+                w.add_box(sx, ly + 3.0, lz, 0.65, 0.85, 0.65, m_lantern)
+                w.add_box(sx, ly + 3.55, lz, 1.05, 0.25, 1.05, m_roof)
+        # Additional Flower Capital Sakura & Bamboo Groves framing outer avenues
+        for gx, gz, gy in [
+            (-30, 58, 0.0), (30, 58, 0.0), (-26, 28, 1.6), (26, 28, 1.6),
+            (-42, -52, 3.2), (42, -52, 3.2), (-36, -64, 3.2), (36, -64, 3.2),
+        ]:
+            w.add_cyl(gx, gy + 2.4, gz, 0.48, 0.32, 4.8, 6, m_wood)
+            w.add_dome(gx, gy + 5.0, gz, 3.8, m_sakura, segs=8, rings=4, squash_y=0.68)
+            w.add_cyl(gx + 2.4, gy + 2.6, gz + 1.4, 0.14, 0.16, 5.2, 6, m_bamboo)
 
         return w.export_glb(os.path.join(OUT_DIR, "Wano_Country.glb"))
 

@@ -167,16 +167,20 @@ func _setup_scene_tree() -> void:
 	sky.sky_material = smat
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.96, 0.97, 1.0)
-	env.ambient_light_energy = 1.02
-	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	env.ambient_light_color = Color(0.84, 0.88, 0.94)
+	env.ambient_light_energy = 0.42
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 0.86
+	env.tonemap_white = 1.48
+	env.glow_enabled = false
 	world_env.environment = env
 	add_child(world_env)
 
 	sun = DirectionalLight3D.new()
-	sun.light_energy = 1.60
-	sun.light_color = Color(1.0, 0.98, 0.92)
+	sun.light_energy = 1.02
+	sun.light_color = Color(1.0, 0.96, 0.89)
 	sun.rotation_degrees = Vector3(-48, 35, 0)
+	sun.directional_shadow_max_distance = 58.0
 	add_child(sun)
 
 	cam = Camera3D.new()
@@ -1094,13 +1098,13 @@ func _probe_ground(xz: Vector3, ref_y: float, move_dir := Vector3.ZERO) -> Dicti
 	if absf(xz.x) > world_bound_x or absf(xz.z) > world_bound_z: return {"ok": false}
 	var space := get_world_3d().direct_space_state
 	if space == null: return {"ok": true, "y": ref_y, "normal": Vector3.UP}
-	var top_y := ref_y + 1.15
+	var top_y := ref_y + 1.25
 	var bot_y := ref_y - 3.80
 	var ghit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(xz.x, top_y, xz.z), Vector3(xz.x, bot_y, xz.z)))
 	if ghit and ghit.has("position"):
 		var ny: float = float(ghit["position"].y)
 		var nrm: Vector3 = ghit["normal"]
-		if nrm.y >= 0.48 and ny >= world_water_y:
+		if nrm.y >= 0.36 and ny >= world_water_y:
 			return {"ok": true, "y": ny, "normal": nrm}
 	# Stair-riser lookahead: when hitting a vertical stair riser edge, sample slightly ahead to find the adjacent tread
 	if move_dir.length_squared() > 0.0001:
@@ -1113,7 +1117,7 @@ func _probe_ground(xz: Vector3, ref_y: float, move_dir := Vector3.ZERO) -> Dicti
 			if ahit and ahit.has("position"):
 				var ay: float = float(ahit["position"].y)
 				var anrm: Vector3 = ahit["normal"]
-				if anrm.y >= 0.48 and ay >= world_water_y and ay - ref_y <= 0.96:
+				if anrm.y >= 0.36 and ay >= world_water_y and ay - ref_y <= 0.98:
 					return {"ok": true, "y": ay, "normal": anrm}
 	return {"ok": false}
 
@@ -1130,20 +1134,20 @@ func _can_step_to(cur_pos: Vector3, next_xz: Vector3) -> Dictionary:
 	var pr := _probe_ground(next_xz, cur_pos.y, dir_xz)
 	if not pr["ok"]: return {"ok": false}
 	var next_y: float = float(pr["y"])
-	if next_y - cur_pos.y > 0.95 and is_grounded: return {"ok": false}
+	if next_y - cur_pos.y > 0.98 and is_grounded: return {"ok": false}
 	if dir_xz.length() > 0.001:
 		var fwd_dir := dir_xz.normalized()
-		var ray_y := maxf(cur_pos.y, next_y) + 0.55
+		var ray_y := maxf(cur_pos.y, next_y) + 0.58
 		var w_from := Vector3(cur_pos.x, ray_y, cur_pos.z)
-		var w_to := w_from + fwd_dir * (dir_xz.length() + 0.48)
+		var w_to := w_from + fwd_dir * (dir_xz.length() + 0.38)
 		var whit := space.intersect_ray(PhysicsRayQueryParameters3D.create(w_from, w_to))
-		if whit and whit.has("normal") and absf(float(whit["normal"].y)) < 0.42:
+		if whit and whit.has("normal") and absf(float(whit["normal"].y)) < 0.38:
 			# Distinguish a true wall from a traversable step/ramp lip just ahead of the ray
 			var hpos: Vector3 = whit["position"]
 			var top_probe := _probe_ground(Vector3(hpos.x + fwd_dir.x * 0.16, cur_pos.y, hpos.z + fwd_dir.z * 0.16), cur_pos.y, fwd_dir)
-			var is_step_lip: bool = (top_probe["ok"] and float(top_probe["y"]) - cur_pos.y <= 0.95)
+			var is_step_lip: bool = (top_probe["ok"] and float(top_probe["y"]) - cur_pos.y <= 0.98)
 			if not is_step_lip:
-				return {"ok": false}
+				return {"ok": false, "wall_normal": whit["normal"]}
 	return pr
 
 func _do_jump() -> void:
@@ -1265,7 +1269,7 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 	world_water_y = float(loc.get("water_y", -1.2))
 	world_bound_x = float(loc.get("bx", 42.0))
 	world_bound_z = float(loc.get("bz", 42.0))
-	minimap.world_scale = 1.65 if loc_id in ["LOC_NAR_KONOHA", "LOC_OP_ENIES", "LOC_NAR_SUNA", "LOC_DB_CELL_ARENA", "LOC_OP_MARINEFORD", "LOC_NAR_VALLEY", "LOC_OP_WANO"] else 2.4
+	minimap.world_scale = 1.65 if loc_id in ["LOC_NAR_KONOHA", "LOC_OP_ENIES", "LOC_NAR_SUNA", "LOC_DB_CELL_ARENA", "LOC_OP_MARINEFORD", "LOC_NAR_VALLEY", "LOC_OP_WANO", "LOC_OP_SABAODY", "LOC_OP_DRESSROSA", "LOC_DB_PAOZU", "LOC_DB_KAME"] else 2.4
 
 	var smat := world_env.environment.sky.sky_material as ProceduralSkyMaterial
 	smat.sky_top_color = loc.get("sky_top", Color(0.18, 0.54, 0.96))
@@ -1283,9 +1287,22 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 				active_world_scene = winst
 				var scene_env := winst.find_child("WorldEnvironment", true, false) as WorldEnvironment
 				if scene_env != null and scene_env.environment != null:
-					world_env.environment = scene_env.environment.duplicate()
+					var dup_env := scene_env.environment.duplicate() as Environment
+					dup_env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+					dup_env.tonemap_exposure = minf(dup_env.tonemap_exposure, 0.85)
+					dup_env.tonemap_white = maxf(dup_env.tonemap_white, 1.45)
+					dup_env.glow_enabled = false
+					if dup_env.ambient_light_source == Environment.AMBIENT_SOURCE_SKY:
+						dup_env.ambient_light_energy = minf(dup_env.ambient_light_energy, 0.42)
+					world_env.environment = dup_env
 					scene_env.queue_free()
 				var scene_sun := winst.find_child("KeyLight", true, false) as DirectionalLight3D
+				if scene_sun != null:
+					scene_sun.light_energy = minf(scene_sun.light_energy, 1.05)
+					scene_sun.directional_shadow_max_distance = minf(scene_sun.directional_shadow_max_distance, 58.0)
+				var fill_sun := winst.find_child("FillLight", true, false) as DirectionalLight3D
+				if fill_sun != null:
+					fill_sun.light_energy = minf(fill_sun.light_energy, 0.25)
 				if sun != null:
 					sun.visible = (scene_sun == null)
 				active_nav_region = winst.find_child("NavigationRegion3D", true, false) as NavigationRegion3D
@@ -1584,15 +1601,27 @@ func _process(delta: float) -> void:
 				player_node.position.x += sx; player_node.position.z += sz
 				if is_grounded: player_node.position.y = lerpf(cur.y, float(res["y"]), clampf(delta * 18.0, 0.0, 1.0))
 			else:
-				var rx := _can_step_to(cur, Vector3(cur.x + sx, cur.y, cur.z))
-				if rx["ok"]:
-					player_node.position.x += sx
-					if is_grounded: player_node.position.y = lerpf(cur.y, float(rx["y"]), clampf(delta * 18.0, 0.0, 1.0))
-				else:
-					var rz := _can_step_to(cur, Vector3(cur.x, cur.y, cur.z + sz))
-					if rz["ok"]:
-						player_node.position.z += sz
-						if is_grounded: player_node.position.y = lerpf(cur.y, float(rz["y"]), clampf(delta * 18.0, 0.0, 1.0))
+				var slid := false
+				if res.has("wall_normal"):
+					var wn: Vector3 = res["wall_normal"]
+					var wn2 := Vector3(wn.x, 0.0, wn.z)
+					if wn2.length_squared() > 0.001:
+						var slide_v := Vector3(sx, 0.0, sz).slide(wn2.normalized())
+						var rs := _can_step_to(cur, Vector3(cur.x + slide_v.x, cur.y, cur.z + slide_v.z))
+						if rs["ok"]:
+							player_node.position.x += slide_v.x; player_node.position.z += slide_v.z
+							if is_grounded: player_node.position.y = lerpf(cur.y, float(rs["y"]), clampf(delta * 18.0, 0.0, 1.0))
+							slid = true
+				if not slid:
+					var rx := _can_step_to(cur, Vector3(cur.x + sx, cur.y, cur.z))
+					if rx["ok"]:
+						player_node.position.x += sx
+						if is_grounded: player_node.position.y = lerpf(cur.y, float(rx["y"]), clampf(delta * 18.0, 0.0, 1.0))
+					else:
+						var rz := _can_step_to(cur, Vector3(cur.x, cur.y, cur.z + sz))
+						if rz["ok"]:
+							player_node.position.z += sz
+							if is_grounded: player_node.position.y = lerpf(cur.y, float(rz["y"]), clampf(delta * 18.0, 0.0, 1.0))
 			if leader_trail.is_empty() or leader_trail[0].distance_to(player_node.position) > 0.35:
 				leader_trail.push_front(player_node.position)
 				if leader_trail.size() > 110: leader_trail.pop_back()

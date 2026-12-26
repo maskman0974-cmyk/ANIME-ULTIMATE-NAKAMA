@@ -33,8 +33,8 @@ def generate_textures():
         img.save(p, "PNG", optimize=True)
         print("  [TEX]", p)
 
-    # 1. Enies stone cobble
-    img = Image.new("RGB", (512, 512), (186, 182, 174))
+    # 1. Enies stone cobble (calibrated mid-value for Android GLES3 contrast)
+    img = Image.new("RGB", (512, 512), (138, 134, 126))
     dr = ImageDraw.Draw(img)
     for row in range(16):
         y0 = row * 32
@@ -42,21 +42,21 @@ def generate_textures():
         for col in range(-1, 9):
             x0 = col * 64 + off
             v = rng.randint(-14, 14)
-            c = (max(0, min(255, 192 + v)), max(0, min(255, 188 + v)), max(0, min(255, 178 + v)))
-            dr.rectangle([x0 + 2, y0 + 2, x0 + 62, y0 + 30], fill=c, outline=(128, 124, 118))
+            c = (max(0, min(255, 142 + v)), max(0, min(255, 138 + v)), max(0, min(255, 130 + v)))
+            dr.rectangle([x0 + 2, y0 + 2, x0 + 62, y0 + 30], fill=c, outline=(78, 76, 72))
     save_tex("enies_cobble", img)
 
-    # 2. Enies marble wall / courthouse plaster
-    img = Image.new("RGB", (512, 512), (226, 224, 218))
+    # 2. Enies marble wall / courthouse limestone (warm stone, never clips pure white)
+    img = Image.new("RGB", (512, 512), (168, 162, 152))
     dr = ImageDraw.Draw(img)
     for y in range(0, 512, 64):
-        dr.line([(0, y), (512, y)], fill=(182, 178, 170), width=3)
+        dr.line([(0, y), (512, y)], fill=(112, 108, 100), width=4)
     for x in range(0, 512, 128):
-        dr.line([(x, 0), (x, 512)], fill=(196, 192, 184), width=2)
-    for _ in range(900):
+        dr.line([(x, 0), (x, 512)], fill=(122, 118, 110), width=3)
+    for _ in range(1100):
         px, py = rng.randint(0, 511), rng.randint(0, 511)
-        v = rng.randint(205, 238)
-        dr.point((px, py), fill=(v, v - 2, v - 6))
+        v = rng.randint(146, 182)
+        dr.point((px, py), fill=(v, v - 3, v - 8))
     save_tex("enies_marble", img)
 
     # 3. Enies crimson roof tiles
@@ -416,8 +416,37 @@ def build_worlds_in_blender():
                 w.add_cyl(sx, 8.4, pz, 1.4, 1.1, 8.0, 8, m_marble)
                 w.add_dome(sx, 12.6, pz, 1.2, m_gold, segs=8, rings=4)
 
+        # V21 Architectural & Visual Depth Overhaul: Courthouse arches, crimson awnings,
+        # dark iron window bays, Justice banners, cypress trees & perimeter town facades
+        m_cypress = get_mat("EniesCypress", (0.14, 0.36, 0.18), 0.78)
+        m_wood_trim = get_mat("EniesTimber", (0.34, 0.22, 0.14), 0.84)
+        for sx in (-36, 36):
+            # Stepped terracotta cupola & dark iron arched window bays on Courthouse wings
+            w.add_box(sx, 17.6, 4, 14, 2.4, 16, m_marble)
+            w.add_box(sx, 19.4, 4, 15.5, 1.2, 17.5, m_roof)
+            for wz in (-3, 4, 11):
+                w.add_box(sx * 0.74, 9.5, wz, 0.6, 4.4, 2.4, m_iron)
+                w.add_box(sx * 0.74, 12.2, wz, 1.4, 0.6, 3.2, m_gold)
+            # Waterfront Mediterranean town houses along outer pier promenade
+            for tz in (42, 26):
+                w.add_box(sx * 1.12, 6.0, tz, 12, 8.0, 10, m_marble)
+                w.add_box(sx * 1.12, 10.6, tz, 13.6, 1.4, 11.6, m_roof)
+                w.add_box(sx * 0.96, 4.6, tz, 2.4, 0.5, 6.0, m_blue)
+        # Justice Banners & Mediterranean Cypress lining the main approach & plaza
+        for sx in (-12.5, 12.5):
+            for bz in (48, 34, 18, -56):
+                by = 3.2 if bz == 18 else (4.4 if bz == -56 else 1.6)
+                w.add_cyl(sx, by + 3.2, bz, 0.12, 0.14, 6.4, 6, m_iron)
+                w.add_box(sx, by + 5.2, bz + 0.15, 1.8, 2.6, 0.12, m_blue)
+                w.add_box(sx, by + 5.2, bz + 0.24, 1.0, 1.2, 0.10, m_gold)
+        for sx in (-26, 26):
+            for cz in (44, 30, -52, -66):
+                cy = 4.4 if cz < 0 else 1.6
+                w.add_cyl(sx, cy + 1.2, cz, 0.45, 0.35, 2.4, 6, m_wood_trim)
+                w.add_cyl(sx, cy + 4.8, cz, 0.25, 1.6, 6.0, 8, m_cypress)
+
         # Sunlit Ocean Abyss plane (below water_y = -4.0)
-        m_sea = get_mat("EniesOcean", (0.06, 0.56, 0.86), 0.25, 0.05)
+        m_sea = get_mat("EniesOcean", (0.06, 0.44, 0.72), 0.25, 0.05)
         w.add_box(0, -6.5, 0, 340, 0.4, 340, m_sea)
 
         return w.export_glb(os.path.join(OUT_DIR, "Enies_Lobby.glb"))
@@ -603,6 +632,40 @@ def build_worlds_in_blender():
         # Rocky boulder clusters & canyon spires for rich sightlines
         for bx, bz, r in [(-18, 34, 3.2), (20, 38, 2.8), (-16, -8, 3.4), (22, -16, 3.0), (26, -50, 3.6)]:
             w.add_dome(bx, 0.0, bz, r, m_rock, segs=7, rings=4, squash_y=1.3)
+
+        # V21 Surroundings Overhaul: DBZ canyon mesas, pine/cypress groves,
+        # ZTV/Capsule spectator staging tents, viewing ridges & Cell Games banners
+        m_pine = get_mat("CellPine", (0.14, 0.40, 0.18), 0.78)
+        m_bark = get_mat("CellBark", (0.36, 0.24, 0.14), 0.86)
+        m_tent = get_mat("CellTent", (0.68, 0.22, 0.18), 0.76)
+        m_grass = get_mat("CellGrassHill", (0.28, 0.48, 0.22), 0.86)
+        # Perimeter grassy foothills & towering DBZ flat-top mesas framing the plateau
+        for mx, mz, mw, mh, md in [
+            (-68, -20, 18, 22, 24), (68, -28, 18, 24, 26),
+            (-64, 48, 16, 16, 18), (66, 48, 16, 18, 20),
+            (0, -76, 38, 18, 14),
+        ]:
+            w.add_box(mx, mh * 0.5, mz, mw, mh, md, m_rock)
+            w.add_box(mx, mh + 0.4, mz, mw + 1.2, 0.9, md + 1.2, m_grass)
+        # Pine groves dotting the plateau outskirts (clear of central walking lanes)
+        for tx, tz in [
+            (-26, 48), (-22, 54), (26, 48), (32, 52),
+            (-58, 4), (-56, -12), (58, -10), (54, -42),
+            (32, -32), (38, -46), (-26, -24),
+        ]:
+            w.add_cyl(tx, 1.4, tz, 0.35, 0.48, 2.8, 6, m_bark)
+            w.add_cyl(tx, 4.2, tz, 0.2, 2.2, 4.4, 7, m_pine)
+            w.add_cyl(tx, 6.4, tz, 0.1, 1.5, 3.0, 7, m_pine)
+        # Spectator & ZTV Broadcast Staging Area east of the Cell Games Ring
+        w.add_box(28, 0.5, -42, 14, 1.0, 18, m_ground)
+        for sz in (-48, -36):
+            w.add_box(31, 2.2, sz, 5.2, 3.0, 4.4, m_cap)
+            w.add_box(31, 4.0, sz, 5.8, 0.7, 5.0, m_tent)
+        # Tournament approach banners leading north toward the Cell Games Ring
+        for sx in (-10.0, 10.0):
+            for bz in (14, -4, -18):
+                w.add_cyl(sx, 3.2, bz, 0.12, 0.14, 6.4, 6, m_cap_b)
+                w.add_box(sx, 5.1, bz, 1.8, 2.4, 0.14, m_gold)
 
         return w.export_glb(os.path.join(OUT_DIR, "Cell_Games_Plateau.glb"))
 

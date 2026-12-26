@@ -13,8 +13,8 @@ const WORLDS := [
 		"tscn": "res://assets/worlds/anu_story_maps/scenes/Enies_Lobby.tscn",
 		"spawn": Vector3(0.0, 0.25, 62.0),
 		"bx": 86.0, "bz": 86.0,
-		"sky_top": Color(0.14, 0.56, 0.96), "sky_hor": Color(0.88, 0.96, 1.0),
-		"sun_col": Color(1.0, 0.96, 0.88), "sun_energy": 1.35, "amb_energy": 0.65,
+		"sky_top": Color(0.14, 0.48, 0.86), "sky_hor": Color(0.76, 0.86, 0.94),
+		"sun_col": Color(1.0, 0.95, 0.86), "sun_energy": 0.96, "amb_energy": 0.38,
 	},
 	{
 		"name": "Sunagakure",
@@ -22,8 +22,8 @@ const WORLDS := [
 		"tscn": "res://assets/worlds/anu_story_maps/scenes/Sunagakure.tscn",
 		"spawn": Vector3(0.0, 0.25, 56.0),
 		"bx": 86.0, "bz": 86.0,
-		"sky_top": Color(0.84, 0.56, 0.28), "sky_hor": Color(0.98, 0.84, 0.60),
-		"sun_col": Color(1.0, 0.88, 0.70), "sun_energy": 1.45, "amb_energy": 0.68,
+		"sky_top": Color(0.74, 0.48, 0.24), "sky_hor": Color(0.90, 0.74, 0.52),
+		"sun_col": Color(1.0, 0.88, 0.70), "sun_energy": 1.02, "amb_energy": 0.40,
 	},
 	{
 		"name": "Cell_Games_Plateau",
@@ -31,8 +31,8 @@ const WORLDS := [
 		"tscn": "res://assets/worlds/anu_story_maps/scenes/Cell_Games_Plateau.tscn",
 		"spawn": Vector3(0.0, 0.45, 58.0),
 		"bx": 86.0, "bz": 86.0,
-		"sky_top": Color(0.20, 0.52, 0.90), "sky_hor": Color(0.90, 0.86, 0.70),
-		"sun_col": Color(1.0, 0.95, 0.84), "sun_energy": 1.40, "amb_energy": 0.66,
+		"sky_top": Color(0.18, 0.46, 0.82), "sky_hor": Color(0.82, 0.80, 0.66),
+		"sun_col": Color(1.0, 0.94, 0.84), "sun_energy": 1.00, "amb_energy": 0.40,
 	},
 ]
 
@@ -131,9 +131,13 @@ func _build_one(cfg: Dictionary) -> void:
 	sky.sky_material = smat
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.84, 0.88, 0.94)
 	env.ambient_light_energy = cfg["amb_energy"]
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 0.84
+	env.tonemap_white = 1.48
+	env.glow_enabled = false
 	wenv.environment = env
 	scene.add_child(wenv); wenv.owner = scene
 

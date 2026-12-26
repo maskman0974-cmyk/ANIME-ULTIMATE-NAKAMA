@@ -13,8 +13,8 @@ const WORLDS := [
 		"tscn": "res://assets/worlds/anu_story_maps/scenes/Marineford_HQ.tscn",
 		"spawn": Vector3(0.0, 0.25, 62.0),
 		"bx": 86.0, "bz": 86.0,
-		"sky_top": Color(0.42, 0.24, 0.34), "sky_hor": Color(0.94, 0.56, 0.38),
-		"sun_col": Color(1.0, 0.84, 0.66), "sun_energy": 1.38, "amb_energy": 0.66,
+		"sky_top": Color(0.36, 0.22, 0.34), "sky_hor": Color(0.84, 0.50, 0.36),
+		"sun_col": Color(1.0, 0.84, 0.66), "sun_energy": 0.96, "amb_energy": 0.38,
 	},
 	{
 		"name": "Valley_of_the_End",
@@ -22,8 +22,8 @@ const WORLDS := [
 		"tscn": "res://assets/worlds/anu_story_maps/scenes/Valley_of_the_End.tscn",
 		"spawn": Vector3(0.0, 0.25, 60.0),
 		"bx": 86.0, "bz": 86.0,
-		"sky_top": Color(0.16, 0.40, 0.76), "sky_hor": Color(0.76, 0.88, 0.96),
-		"sun_col": Color(0.96, 0.96, 1.0), "sun_energy": 1.35, "amb_energy": 0.68,
+		"sky_top": Color(0.16, 0.38, 0.72), "sky_hor": Color(0.68, 0.80, 0.88),
+		"sun_col": Color(0.96, 0.96, 1.0), "sun_energy": 1.00, "amb_energy": 0.40,
 	},
 	{
 		"name": "Wano_Country",
@@ -31,8 +31,8 @@ const WORLDS := [
 		"tscn": "res://assets/worlds/anu_story_maps/scenes/Wano_Country.tscn",
 		"spawn": Vector3(0.0, 0.25, 62.0),
 		"bx": 86.0, "bz": 86.0,
-		"sky_top": Color(0.32, 0.22, 0.58), "sky_hor": Color(0.98, 0.68, 0.78),
-		"sun_col": Color(1.0, 0.88, 0.82), "sun_energy": 1.38, "amb_energy": 0.70,
+		"sky_top": Color(0.28, 0.20, 0.50), "sky_hor": Color(0.88, 0.60, 0.70),
+		"sun_col": Color(1.0, 0.88, 0.80), "sun_energy": 0.98, "amb_energy": 0.40,
 	},
 ]
 
@@ -113,9 +113,13 @@ func _build_one(cfg: Dictionary) -> void:
 	smat.sky_top_color = cfg["sky_top"]; smat.sky_horizon_color = cfg["sky_hor"]
 	smat.ground_horizon_color = cfg["sky_hor"].darkened(0.22)
 	sky.sky_material = smat; env.background_mode = Environment.BG_SKY; env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.84, 0.88, 0.94)
 	env.ambient_light_energy = cfg["amb_energy"]
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 0.84
+	env.tonemap_white = 1.48
+	env.glow_enabled = false
 	wenv.environment = env; scene.add_child(wenv); wenv.owner = scene
 
 	var nav_reg := NavigationRegion3D.new(); nav_reg.name = "NavigationRegion3D"

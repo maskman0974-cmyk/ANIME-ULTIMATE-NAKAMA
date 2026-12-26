@@ -104,6 +104,9 @@ case "$cmd" in
   v2)
     run_suite "scripts/tests/verify_v2_expansion_evolution.gd"
     ;;
+  overhaul)
+    run_suite "scripts/tests/verify_world_overhaul.gd"
+    ;;
   all)
     run_suite "scripts/tests/verify_v12_evolution.gd"
     run_suite "scripts/tests/verify_character_production.gd"
@@ -113,6 +116,7 @@ case "$cmd" in
     run_suite "scripts/tests/verify_cinematic_battle_and_speed.gd"
     run_suite "scripts/tests/verify_story_expansion.gd"
     run_suite "scripts/tests/verify_v2_expansion_evolution.gd"
+    run_suite "scripts/tests/verify_world_overhaul.gd"
     ;;
   script)
     if [ $# -lt 2 ]; then
