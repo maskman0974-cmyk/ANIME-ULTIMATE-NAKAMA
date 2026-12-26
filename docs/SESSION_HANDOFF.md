@@ -6,26 +6,24 @@ Update this file at the end of every milestone or session. Next sessions should 
 
 ## Current State
 - **Last Updated**: 2026-12-26
-- **Primary Branch**: `dev/anu-main` (latest checkpoint: `checkpoint/pre-movement-baratie-combat-fix` @ `9fb11c3`)
-- **Active Feature Branch**: `fix/world-movement-baratie-combat-audit` (PR targeting `dev/anu-main`, not auto-merged)
+- **Primary Branch**: `dev/anu-main` (latest checkpoint: `checkpoint/pre-critical-movement-fix` @ `d0a915d`)
+- **Active Feature Branch**: `fix/critical-story-map-movement-vc22` (PR #9 targeting `dev/anu-main`, not auto-merged)
 - **Engine**: Godot `4.3.stable.official.77dcf97d8` (`GL Compatibility`)
-- **App Version (`export_presets.cfg`)**: `versionName = 14.0.0-v21-world-overhaul`, `versionCode = 20`, `com.anu.game` (APK not rebuilt per user instruction; compact patch ZIP delivered)
+- **App Version (`export_presets.cfg`)**: `versionName = 14.2.0-v23-exported-collider-fix`, `versionCode = 22`, `com.anu.game`
 
-## Completed Work (V22 World Movement, Spawn, Baratie-Nami & 21-Hero Combat Fix)
-1. **Post-Physics Spawn Sync, Character Grounding & Movement (`scripts/main.gd`, `docs/WORLD_MOVEMENT_AUDIT.md`)**:
-   - Added `_finalize_spawn_after_physics()` awaiting `physics_frame` after `_load_location()` so spawn raycasts, `_is_spawn_clear()` 4-direction torso clearance, and entity ground-snapping run against synced Godot 4.3 colliders.
-   - Added `_compute_local_min_y()` auto-grounding in `_load_glb()` so character feet never sink below the floor.
-   - Upgraded `_can_step_to()` ramp tolerance (`1.15m`) and `_process()` proximity detection (closest match within `4.8m` XZ / `3.2m` Y).
-2. **Baratie Ship Access & Nami Quest (`ST_OP_01`, `anu_worlds_v7/scenes/Baratie_Floating_Restaurant.tscn`, `scripts/story/story_db.gd`)**:
-   - Added flush walkable `FrontDiningDeck` (`19m × 3.0m`, top `Y = 5.25`) under `BaratieBoardingAccess` (`det_cols == 0`, re-baked `181` NavMesh polys).
-   - Relocated Sanji (`0, 5.5, 5.8`), Nami (`talk_nami_b`: `"Review Sea-Train charts with Nami"` at `-4.5, 5.5, 5.4`), and `manifest_1` (`4.5, 5.5, 5.4`) out of the solid restaurant building onto the open walkable Front Dining Deck.
-3. **Full 21-Character Attack Audit & Repair (`scripts/core/game_db.gd`, `scripts/combat/combat_sequencer.gd`, `docs/CHARACTER_ATTACK_AUDIT.md`)**:
-   - Fixed 15 of 21 heroes that had cross-character/wrong attacks (including removing Naruto's `ATK_TAIJUTSU` and Luffy's `ATK_RED_HAWK` from Sanji, `ATK_CHIDORI` from Nami, Zoro's `ATK_ONI_GIRI` from Shanks/Trunks, Sasuke's `ATK_KUSANAGI` from Law/Madara, Kakashi's `ATK_KAMUI` from Itachi, Naruto's `ATK_RASENGAN` from Gaara, and Goku's `ATK_KAMEHAMEHA`/`ATK_METEOR` from Android 18 and 5 others).
-   - Expanded `GameDB.get_attacks()` to 81 authentic attacks (preserving all 39 legacy IDs), giving all 21 heroes 4 character-specific moves (`84/84`, `0` cross-character leaks) wired with authentic choreographies & 3D VFX in `CombatSequencer`.
-4. **Full 10-Suite Automated Regression (`./tools/run_tests.sh all`)**:
-   - Added `scripts/tests/verify_movement_baratie_combat.gd` (`./tools/run_tests.sh fixpack`, 14/14 checks).
-   - All 10 suites passed: **246 PASSED | 0 FAILED**.
+## Completed Work (V23 Critical Story-Map Movement Fix — `vc22`)
+1. **Root Cause Diagnosed & Proven (`docs/CRITICAL_MOVEMENT_FIX_REPORT.md`)**:
+   - All 10 maps where movement froze on Android (`Enies Lobby`, `Cell Games`, `Kame House Island`, `Mount Paozu`, `Wano Country`, `Dressrosa`, `Marineford`, `Sabaody Archipelago`, `Valley of the End`, `Sunagakure`) were the 10 scenes in `assets/worlds/anu_story_maps/scenes/*.tscn`.
+   - Godot 4.3's Android `.tscn -> .scn` binary exporter stripped `StaticBody3D`/`CollisionShape3D` nodes that had been attached as overridden children inside instanced `.glb` sub-scenes (`WorldBase`), leaving exported `.scn` files with `concave_tris = 0` and `ray_hit = NONE`.
+2. **Two-Layer Permanent Fix**:
+   - Updated `tools/build_story_map_scenes.gd`, `tools/build_story_map_scenes_v2.gd`, and `tools/build_story_map_scenes_v21.gd` to place all trimesh floor/terrain colliders under a top-level `WorldColliders` (`Node3D`) sibling of `WorldBase` (owned directly by the root scene) and re-baked all 10 story-map `.tscn` scenes + NavMeshes.
+   - Added a runtime self-healing collider guard in `scripts/main.gd::_load_location()` that automatically calls `_add_trimesh(winst)` if any loaded world scene has `0` non-border `StaticBody3D` nodes.
+3. **Verification & Android APK Delivery (`vc22`)**:
+   - Extended `scripts/tests/verify_movement_baratie_combat.gd` to test all 10 story maps end-to-end (`WorldColliders`, 4-dir joystick `_process()`, sprint, jump, camera yaw, character switch, followers, Save v2 reload).
+   - Full 10-suite regression (`./tools/run_tests.sh all`): **256 PASSED | 0 FAILED**.
+   - Built & signed `ANU-v14.2.0-v23-exported-collider-fix-vc22-f394bcd-debug.apk` (`334,995,447` bytes / `320M`, SHA-256 `59ca8ef4b4a69a45fa80cc76dade12b949c2961b146039bec6b27492bdb59e41`).
+   - Verified all 10 freshly exported binary `.scn` files in `.godot/exported/133200997/`: **10/10 PASSED** (`concave_tris` `1,368–3,508`, valid `ray_hit` at `PlayerSpawn`).
 
 ## Next Steps
-1. Review PR on `fix/world-movement-baratie-combat-audit` targeting `dev/anu-main`.
-2. When ready for an updated Android tablet build, request a `vc21` APK export from this branch.
+1. Install `vc22` APK (`ANU-v14.2.0-v23-exported-collider-fix-vc22-f394bcd-debug.apk`) on the Android tablet and confirm movement in all 10 previously blocked maps.
+2. Review and merge open PRs targeting `dev/anu-main`.
