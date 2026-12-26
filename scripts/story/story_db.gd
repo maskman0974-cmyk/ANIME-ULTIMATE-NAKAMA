@@ -290,17 +290,17 @@ static func get_missions() -> Array:
 			"id": "ST_OP_01", "arc_id": "ARC_OP_ENIES", "optional": false, "est_minutes": 5,
 			"title": "1.1 Cipher Pol's Trail",
 			"type": "INVESTIGATE", "prereq": "ST_PRO_03", "location": "LOC_OP_BARATIE",
-			"giver": "Vinsmoke Sanji (Baratie Deck)", "giver_model": "res://assets/characters/anu_v10_rigged/scenes/Sanji.tscn", "giver_pos": Vector3(0.0, 4.8, 0.0),
+			"giver": "Vinsmoke Sanji (Baratie Deck)", "giver_model": "res://assets/characters/anu_v10_rigged/scenes/Sanji.tscn", "giver_pos": Vector3(0.0, 5.5, 5.8),
 			"bg": "res://art/cutscene_arlong.jpg",
 			"desc": "Board Baratie's Main Dining Deck to brief Sanji & Nami, then inspect 2 intercepted Cipher Pol Sea-Train manifests.",
 			"objectives": [
-				{"id": "talk_nami_b", "kind": "TALK", "label": "Review Sea-Train charts with Nami", "pos": Vector3(-5.0, 4.8, -2.0), "model": "res://assets/characters/anu_v10_rigged/scenes/Nami.tscn", "npc_name": "Nami",
+				{"id": "talk_nami_b", "kind": "TALK", "label": "Review Sea-Train charts with Nami", "pos": Vector3(-4.5, 5.5, 5.4), "model": "res://assets/characters/anu_v10_rigged/scenes/Nami.tscn", "npc_name": "Nami",
 				 "dialogue": [
 					_line("Nami", "serious", "The Sea-Train Puffing Tom just left for Enies Lobby carrying a glowing purple Rift Core. And they've doubled Marine patrols.", C_OP),
 					_line("Vinsmoke Sanji", "determined", "Then we board the Sea-Train pier quietly, disable their alarms, and crash their party.", C_OP)
 				 ]},
-				{"id": "manifest_1", "kind": "INSPECT", "label": "Inspect Port-Side Manifest Crate", "pos": Vector3(5.0, 4.8, 2.0), "color": Color(1.0, 0.78, 0.20)},
-				{"id": "manifest_2", "kind": "INSPECT", "label": "Inspect Boarding Pier Signal Log", "pos": Vector3(0.0, 1.35, 13.0), "color": Color(1.0, 0.78, 0.20)},
+				{"id": "manifest_1", "kind": "INSPECT", "label": "Inspect Port-Side Manifest Crate", "pos": Vector3(4.5, 5.5, 5.4), "color": Color(1.0, 0.78, 0.20)},
+				{"id": "manifest_2", "kind": "INSPECT", "label": "Inspect Boarding Pier Signal Log", "pos": Vector3(2.8, 1.25, 14.0), "color": Color(1.0, 0.78, 0.20)},
 			],
 			"intro_lines": [
 				_line("Vinsmoke Sanji", "serious", "Good, you made it aboard! A Cipher Pol courier dropped a Rift manifest right off our pier.", C_OP),

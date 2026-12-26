@@ -600,27 +600,27 @@ static func _get_choreography(aid: String, fx: String, is_aoe: bool) -> String:
 	match aid:
 		"ATK_GUM_PISTOL":
 			return "rubber_stretch"
-		"ATK_GUM_GATLING", "ATK_TAIJUTSU", "ATK_METEOR":
+		"ATK_GUM_GATLING", "ATK_TAIJUTSU", "ATK_METEOR", "ATK_SANJI_MOUTON", "ATK_SAKURA_PALM", "ATK_VEG_PRIDE", "ATK_GOHAN_RUSH", "ATK_PIC_MYSTIC", "ATK_FRI_TAIL", "ATK_A18_COMBO", "ATK_A18_SADISTIC":
 			return "flurry_rush"
-		"ATK_RED_HAWK", "ATK_KAIOKEN":
+		"ATK_RED_HAWK", "ATK_KAIOKEN", "ATK_IFRIT_BOEUF", "ATK_WB_AIRCRACK":
 			return "z_vanish_combo"
-		"ATK_BAJRANG", "ATK_CHERRY_SMASH":
+		"ATK_BAJRANG", "ATK_CHERRY_SMASH", "ATK_SAKURA_CRATER", "ATK_SAKURA_BYAKUGO", "ATK_WB_HELM":
 			return "sky_slam"
-		"ATK_ONI_GIRI", "ATK_3000_WORLDS", "ATK_ASHURA", "ATK_KUSANAGI", "ATK_DIVINE_DEP":
+		"ATK_ONI_GIRI", "ATK_3000_WORLDS", "ATK_ASHURA", "ATK_KUSANAGI", "ATK_DIVINE_DEP", "ATK_SHANKS_GRYPHON", "ATK_SHANKS_CRIMSON", "ATK_WB_NAGINATA", "ATK_LAW_AMPUTATE", "ATK_MADARA_GUNBAI", "ATK_MADARA_SUSAN", "ATK_TRK_SHINING":
 			return "iaijutsu_dash"
-		"ATK_TATSUMAKI", "ATK_DIABLE":
+		"ATK_TATSUMAKI", "ATK_DIABLE", "ATK_SANJI_PARTY", "ATK_NAMI_GUST", "ATK_NAMI_CYCLONE":
 			return "spin_vortex"
-		"ATK_CHIDORI", "ATK_RAIKIRI", "ATK_ROOM_SHAM":
+		"ATK_CHIDORI", "ATK_RAIKIRI", "ATK_ROOM_SHAM", "ATK_LAW_SHAMBLES", "ATK_LAW_INJECTION", "ATK_ITACHI_TSUKU":
 			return "lightning_thrust"
 		"ATK_CLONES":
 			return "clone_assault"
 		"ATK_RASENGAN", "ATK_RASENSHUR":
 			return "rasengan_charge"
-		"ATK_CLIMA_BOLT", "ATK_ZEUS_TEMP", "ATK_INDRA_ARROW", "ATK_METEOR_DROP", "ATK_SPIRIT_BOMB", "ATK_SAND_COFFIN", "ATK_AMATERASU", "ATK_KAMUI":
+		"ATK_CLIMA_BOLT", "ATK_ZEUS_TEMP", "ATK_INDRA_ARROW", "ATK_METEOR_DROP", "ATK_SPIRIT_BOMB", "ATK_SAND_COFFIN", "ATK_AMATERASU", "ATK_KAMUI", "ATK_GAARA_WAVE", "ATK_FRI_SUPERNOVA", "ATK_TRK_HEATDOME":
 			return "sky_summon"
-		"ATK_KAMEHAMEHA", "ATK_GALICK_GUN", "ATK_FINAL_FLASH", "ATK_MASENKO", "ATK_SPEC_BEAM":
+		"ATK_KAMEHAMEHA", "ATK_GALICK_GUN", "ATK_FINAL_FLASH", "ATK_MASENKO", "ATK_SPEC_BEAM", "ATK_SHANKS_HAKI", "ATK_ITACHI_FIRE", "ATK_GAARA_SPEAR", "ATK_MADARA_FLAME", "ATK_VEG_BIGBANG", "ATK_GOHAN_MASENKO", "ATK_PIC_LIGHTGREN", "ATK_TRK_BUSTER":
 			return "beam_cannon"
-		"ATK_KUNAI", "ATK_DEATH_BEAM", "ATK_BURNING_ATK", "ATK_POWER_BLITZ", "ATK_GURA_QUAKE":
+		"ATK_KUNAI", "ATK_DEATH_BEAM", "ATK_BURNING_ATK", "ATK_POWER_BLITZ", "ATK_GURA_QUAKE", "ATK_ITACHI_CROW", "ATK_GAARA_SHUR", "ATK_PIC_HELLZONE", "ATK_FRI_SAUCER", "ATK_A18_ACCEL":
 			return "barrage_volley"
 		_:
 			if fx in ["beam", "galick", "final_flash", "spirit"]:
@@ -657,19 +657,34 @@ static func _spawn_signature_vfx(host: Node, arena_root: Node3D, audio_mgr: Audi
 		"ATK_TATSUMAKI":
 			CombatVFX.spawn_vortex_column(host, arena_root, to_pos, Color(0.24, 0.94, 0.56), 5.4)
 			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.24, 0.94, 0.56), false, 4)
+		"ATK_SANJI_MOUTON":
+			CombatVFX.spawn_impact_burst(host, arena_root, to_pos, Color(1.0, 0.62, 0.16), 1.3)
+		"ATK_SANJI_PARTY":
+			CombatVFX.spawn_vortex_column(host, arena_root, to_pos, Color(1.0, 0.56, 0.14), 3.6)
 		"ATK_DIABLE":
-			CombatVFX.spawn_vortex_column(host, arena_root, to_pos, Color(1.0, 0.42, 0.10), 4.2)
+			CombatVFX.spawn_vortex_column(host, arena_root, to_pos, Color(1.0, 0.42, 0.10), 4.4)
+		"ATK_IFRIT_BOEUF":
+			CombatVFX.spawn_vortex_column(host, arena_root, to_pos, Color(0.32, 0.80, 1.0), 5.4)
+			CombatVFX.spawn_impact_burst(host, arena_root, to_pos, Color(0.65, 0.92, 1.0), 1.8)
+		"ATK_NAMI_GUST", "ATK_NAMI_CYCLONE":
+			CombatVFX.spawn_vortex_column(host, arena_root, to_pos, Color(0.45, 0.88, 1.0), 4.0)
 		"ATK_CLIMA_BOLT":
 			CombatVFX.spawn_storm_pillar(host, arena_root, to_pos, Color(0.35, 0.88, 1.0), false)
 		"ATK_ZEUS_TEMP":
 			CombatVFX.spawn_storm_pillar(host, arena_root, to_pos, Color(0.75, 0.94, 1.0), true)
-		"ATK_DIVINE_DEP":
+		"ATK_SHANKS_GRYPHON", "ATK_SHANKS_CRIMSON":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.96, 0.18, 0.22), true, 4)
+		"ATK_SHANKS_HAKI", "ATK_DIVINE_DEP":
 			CombatVFX.spawn_haki_cleave(host, arena_root, from_pos, to_pos)
-		"ATK_GURA_QUAKE":
+		"ATK_WB_NAGINATA":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.88, 0.94, 1.0), true, 4)
+		"ATK_WB_AIRCRACK", "ATK_WB_HELM", "ATK_GURA_QUAKE":
 			CombatVFX.spawn_air_crack_quake(host, arena_root, from_pos, to_pos)
-		"ATK_ROOM_SHAM":
+		"ATK_LAW_AMPUTATE":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.30, 0.82, 1.0), true, 3)
+		"ATK_LAW_SHAMBLES", "ATK_LAW_INJECTION", "ATK_ROOM_SHAM":
 			CombatVFX.spawn_room_dome(host, arena_root, to_pos)
-		"ATK_TAIJUTSU", "ATK_METEOR":
+		"ATK_TAIJUTSU", "ATK_METEOR", "ATK_VEG_PRIDE", "ATK_GOHAN_RUSH", "ATK_PIC_MYSTIC", "ATK_FRI_TAIL", "ATK_A18_COMBO":
 			CombatVFX.spawn_impact_burst(host, arena_root, to_pos, col, 1.35)
 		"ATK_CLONES":
 			CombatVFX.spawn_shadow_clones(host, arena_root, from_pos, to_pos, Color(1.0, 0.62, 0.15))
@@ -677,7 +692,7 @@ static func _spawn_signature_vfx(host: Node, arena_root: Node3D, audio_mgr: Audi
 			CombatVFX.spawn_rasengan(host, arena_root, from_pos, to_pos, false)
 		"ATK_RASENSHUR":
 			CombatVFX.spawn_rasengan(host, arena_root, from_pos, to_pos, true)
-		"ATK_KUNAI":
+		"ATK_KUNAI", "ATK_ITACHI_CROW":
 			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(0.82, 0.90, 1.0), 7, true)
 		"ATK_CHIDORI":
 			CombatVFX.spawn_lightning_strike(host, arena_root, to_pos, Color(0.35, 0.88, 1.0), false)
@@ -685,16 +700,24 @@ static func _spawn_signature_vfx(host: Node, arena_root: Node3D, audio_mgr: Audi
 			CombatVFX.spawn_lightning_strike(host, arena_root, to_pos, Color(0.65, 0.96, 1.0), true)
 		"ATK_KAMUI":
 			CombatVFX.spawn_kamui_vortex(host, arena_root, to_pos)
-		"ATK_KUSANAGI":
-			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.45, 0.62, 1.0), true, 3)
+		"ATK_KUSANAGI", "ATK_MADARA_GUNBAI", "ATK_MADARA_SUSAN":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.55, 0.35, 1.0), true, 4)
 		"ATK_INDRA_ARROW":
 			CombatVFX.spawn_indra_arrow(host, arena_root, from_pos, to_pos)
-		"ATK_CHERRY_SMASH":
+		"ATK_SAKURA_PALM", "ATK_CHERRY_SMASH", "ATK_SAKURA_CRATER", "ATK_SAKURA_BYAKUGO":
 			CombatVFX.spawn_cherry_quake(host, arena_root, to_pos)
+		"ATK_ITACHI_FIRE", "ATK_MADARA_FLAME":
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(1.0, 0.68, 0.22), Color(0.95, 0.20, 0.08), 0.72)
+		"ATK_ITACHI_TSUKU":
+			CombatVFX.spawn_kamui_vortex(host, arena_root, to_pos)
+			CombatVFX.spawn_black_flames(host, arena_root, to_pos)
 		"ATK_AMATERASU":
 			CombatVFX.spawn_black_flames(host, arena_root, to_pos)
-		"ATK_SAND_COFFIN":
+		"ATK_GAARA_SHUR", "ATK_GAARA_WAVE", "ATK_SAND_COFFIN":
 			CombatVFX.spawn_sand_tsunami(host, arena_root, to_pos)
+		"ATK_GAARA_SPEAR":
+			CombatVFX.spawn_sand_tsunami(host, arena_root, to_pos)
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.92, 0.78, 0.48), Color(0.76, 0.56, 0.28), 0.52)
 		"ATK_METEOR_DROP":
 			CombatVFX.spawn_sky_meteor(host, arena_root, to_pos)
 		"ATK_KAIOKEN":
@@ -702,20 +725,34 @@ static func _spawn_signature_vfx(host: Node, arena_root: Node3D, audio_mgr: Audi
 			CombatVFX.spawn_impact_burst(host, arena_root, to_pos, Color(1.0, 0.22, 0.14), 1.6)
 		"ATK_KAMEHAMEHA", "ATK_MASENKO":
 			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.78, 0.97, 1.0), Color(0.14, 0.54, 1.0), 0.64)
+		"ATK_GOHAN_MASENKO", "ATK_TRK_BUSTER", "ATK_TRK_HEATDOME":
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(1.0, 0.96, 0.65), Color(1.0, 0.76, 0.12), 0.66)
 		"ATK_GALICK_GUN":
 			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.96, 0.68, 1.0), Color(0.62, 0.16, 0.98), 0.60)
+		"ATK_VEG_BIGBANG":
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.72, 0.92, 1.0), Color(0.20, 0.55, 1.0), 0.72)
 		"ATK_FINAL_FLASH":
 			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(1.0, 0.98, 0.72), Color(1.0, 0.78, 0.08), 0.80)
 		"ATK_SPIRIT_BOMB":
 			CombatVFX.spawn_spirit_bomb(host, arena_root, from_pos, to_pos)
+		"ATK_PIC_HELLZONE":
+			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(0.98, 0.88, 0.24), 8, false)
+		"ATK_PIC_LIGHTGREN":
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.78, 1.0, 0.56), Color(0.28, 0.86, 0.34), 0.68)
 		"ATK_SPEC_BEAM":
 			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(1.0, 0.96, 0.55), Color(0.84, 0.26, 0.96), 0.36)
 		"ATK_DEATH_BEAM":
 			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(0.95, 0.20, 0.85), 7, true)
+		"ATK_FRI_SAUCER":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.95, 0.24, 0.72), true, 4)
+		"ATK_FRI_SUPERNOVA":
+			CombatVFX.spawn_sky_meteor(host, arena_root, to_pos)
+		"ATK_TRK_SHINING":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.72, 0.64, 1.0), true, 4)
 		"ATK_BURNING_ATK":
 			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.65, 0.55, 1.0), true, 2)
 			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(1.0, 0.78, 0.20), 5, false)
-		"ATK_POWER_BLITZ":
+		"ATK_POWER_BLITZ", "ATK_A18_SADISTIC", "ATK_A18_ACCEL":
 			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(0.24, 0.78, 1.0), 7, false)
 		_:
 			if fx == "beam":
@@ -728,7 +765,7 @@ static func _spawn_signature_vfx(host: Node, arena_root: Node3D, audio_mgr: Audi
 				CombatVFX.spawn_shadow_clones(host, arena_root, from_pos, to_pos, col)
 			else:
 				CombatVFX.spawn_impact_burst(host, arena_root, to_pos, col, 1.2)
-	if audio_mgr and aid in ["ATK_RED_HAWK", "ATK_BAJRANG", "ATK_FINAL_FLASH", "ATK_RASENSHUR", "ATK_SPIRIT_BOMB", "ATK_METEOR_DROP", "ATK_DIVINE_DEP", "ATK_GURA_QUAKE"]:
+	if audio_mgr and aid in ["ATK_RED_HAWK", "ATK_BAJRANG", "ATK_FINAL_FLASH", "ATK_RASENSHUR", "ATK_SPIRIT_BOMB", "ATK_METEOR_DROP", "ATK_DIVINE_DEP", "ATK_GURA_QUAKE", "ATK_IFRIT_BOEUF", "ATK_FRI_SUPERNOVA", "ATK_TRK_HEATDOME"]:
 		audio_mgr.play_sfx("boss_roar", -8.0)
 
 static func _compute_center(targets: Array, fallback: Vector3) -> Vector3:

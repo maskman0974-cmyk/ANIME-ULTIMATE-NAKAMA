@@ -192,7 +192,7 @@ func _run_static_and_scene_checks() -> void:
 
 	# 4. All 39 GameDB Attacks -> 12 Dokkan Choreographies + 3 K.O. Finishers + VFX
 	var atks := GameDB.get_attacks()
-	_check("GameDB exposes all 39 attacks", atks.size() == 39, "count=%d" % atks.size())
+	_check("GameDB exposes >= 39 attacks", atks.size() >= 39, "count=%d" % atks.size())
 
 	_vfx_root = Node3D.new()
 	root.add_child(_vfx_root)
@@ -222,7 +222,7 @@ func _run_static_and_scene_checks() -> void:
 	for ek in EXPECTED_KO_STYLES:
 		if not seen_kos.has(ek):
 			all_3_ko = false
-	_check("All 12 Dokkan choreographies covered across 39 GameDB attacks", all_12 and vfx_ok == 39, "choreos=%d/12, vfx=%d/39" % [seen_choreos.size(), vfx_ok])
+	_check("All 12 Dokkan choreographies covered across all GameDB attacks", all_12 and vfx_ok == atks.size(), "choreos=%d/12, vfx=%d/%d" % [seen_choreos.size(), vfx_ok, atks.size()])
 	_check("All 3 K.O. finisher styles mapped (camera_smash, sky_launch, crater_blast)", all_3_ko, "styles=%s" % str(seen_kos.keys()))
 
 	# 5. CombatCamera + fx_overlay Dokkan API verification

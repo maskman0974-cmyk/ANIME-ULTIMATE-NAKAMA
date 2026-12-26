@@ -6,31 +6,26 @@ Update this file at the end of every milestone or session. Next sessions should 
 
 ## Current State
 - **Last Updated**: 2026-12-26
-- **Primary Branch**: `dev/anu-main` (checkpoints: `checkpoint/pre-character-production-v14` @ `845b5df`, `checkpoint/pre-gameplay-repair-vc16` @ `af1666d`, `checkpoint/pre-story-expansion-vc17` @ `b8d35f5`, `checkpoint/pre-expansion-v2-vc18` @ `b1f0caa`, `checkpoint/pre-world-overhaul-vc19` @ `ec06702`)
-- **Active Feature Branch**: `feat/world-quality-collision-overhaul` (PR targeting `dev/anu-main`, not auto-merged)
-- **Engine**: Godot `4.3.stable.official.77dcf97d8` (`GL Compatibility`), Blender `4.0.2`
-- **App Version (`export_presets.cfg`)**: `versionName = 14.0.0-v21-world-overhaul`, `versionCode = 20`, `com.anu.game`
+- **Primary Branch**: `dev/anu-main` (latest checkpoint: `checkpoint/pre-movement-baratie-combat-fix` @ `9fb11c3`)
+- **Active Feature Branch**: `fix/world-movement-baratie-combat-audit` (PR targeting `dev/anu-main`, not auto-merged)
+- **Engine**: Godot `4.3.stable.official.77dcf97d8` (`GL Compatibility`)
+- **App Version (`export_presets.cfg`)**: `versionName = 14.0.0-v21-world-overhaul`, `versionCode = 20`, `com.anu.game` (APK not rebuilt per user instruction; compact patch ZIP delivered)
 
-## Completed Work (V21 World Quality, Collision & Playability Overhaul)
-1. **Android GLES3 Overexposure & Lighting Repair (`docs/WORLD_VISUAL_QA_REPORT.md`)**:
-   - Switched `scripts/main.gd` default lighting and `_load_location()` runtime clamp + all 18 `.tscn` worlds (8 v7 + 10 story/expedition maps) to calibrated **`TONE_MAPPER_FILMIC`** (`tonemap_exposure = 0.84–0.86`, `tonemap_white = 1.48`, `glow_enabled = false`, `AMBIENT_SOURCE_COLOR <= 0.42`, `KeyLight <= 1.05`, `FillLight <= 0.25`, `shadow_distance <= 58.0m`).
-   - Lowered blown-out marble/ice/stone textures in `Enies_Lobby` and `Marineford_HQ` to mid-value contrasty albedos so architectural details no longer clip to solid white on Android GLES3.
-2. **Movement Wall-Sliding & Collision Repair (`docs/MAP_COLLISION_REPORT.md`)**:
-   - Added smooth tangent wall-sliding (`Vector3.slide` on `wall_normal`), tighter wall clearance (`0.38m`), and refined step/slope probes in `scripts/main.gd` so city blocks and alleys (especially Alabasta) never snag movement.
-   - Polished `Arlong_Park.tscn` and `Alabasta_Desert_City.tscn` with grounded visual-only inlays, stalls, palms, and banners (`det_cols == 0` preserved).
-3. **Architectural Reconstruction + 4 Brand-New Konoha-Scale Worlds (`docs/WORLD_QUALITY_AUDIT.md`)**:
-   - Reconstructed `Enies_Lobby`, `Marineford_HQ`, `Wano_Country`, and `Cell_Games_Plateau` with richer architecture, battlements, cannons, Edo stalls, lanterns, cypress/pine/sakura groves, and spectator staging.
-   - Built 4 brand-new Konoha-scale Blender + Godot `.tscn` worlds (`tools/build_story_maps_v21.py`, `tools/build_story_map_scenes_v21.gd`):
-     - `Sabaody_Archipelago.tscn` (`LOC_OP_SABAODY`, `988` NavMesh polys)
-     - `Dressrosa.tscn` (`LOC_OP_DRESSROSA`, `640` NavMesh polys)
-     - `Mount_Paozu.tscn` (`LOC_DB_PAOZU`, `562` NavMesh polys, safe river bridge — zero water traps)
-     - `Kame_House_Island.tscn` (`LOC_DB_KAME`, `836` NavMesh polys, expanded 3-islet boardwalk archipelago)
-4. **23/23 World Map Content Completeness (`docs/MAP_CONTENT_COMPLETENESS.md`)**:
-   - Added `scripts/story/story_db_world_overhaul.gd` (8 playable missions, +52m, earned-only recruitment) merged into `StoryManager` so **all 23/23 World Map destinations** have real playable gameplay (0 empty destinations).
-5. **Full 9-Suite QA Gate (`./tools/run_tests.sh all`)**:
-   - Added `scripts/tests/verify_world_overhaul.gd` (`./tools/run_tests.sh overhaul`, 14 checks including automated multi-waypoint traversal across all 10 priority maps).
-   - Full 9-suite regression passed: **232 PASSED | 0 FAILED** (`core` 16, `chars` 97, `combat` 15, `worlds` 43, `gameplay` 13, `cinematic` 13, `story` 13, `v2` 8, `overhaul` 14).
+## Completed Work (V22 World Movement, Spawn, Baratie-Nami & 21-Hero Combat Fix)
+1. **Post-Physics Spawn Sync, Character Grounding & Movement (`scripts/main.gd`, `docs/WORLD_MOVEMENT_AUDIT.md`)**:
+   - Added `_finalize_spawn_after_physics()` awaiting `physics_frame` after `_load_location()` so spawn raycasts, `_is_spawn_clear()` 4-direction torso clearance, and entity ground-snapping run against synced Godot 4.3 colliders.
+   - Added `_compute_local_min_y()` auto-grounding in `_load_glb()` so character feet never sink below the floor.
+   - Upgraded `_can_step_to()` ramp tolerance (`1.15m`) and `_process()` proximity detection (closest match within `4.8m` XZ / `3.2m` Y).
+2. **Baratie Ship Access & Nami Quest (`ST_OP_01`, `anu_worlds_v7/scenes/Baratie_Floating_Restaurant.tscn`, `scripts/story/story_db.gd`)**:
+   - Added flush walkable `FrontDiningDeck` (`19m × 3.0m`, top `Y = 5.25`) under `BaratieBoardingAccess` (`det_cols == 0`, re-baked `181` NavMesh polys).
+   - Relocated Sanji (`0, 5.5, 5.8`), Nami (`talk_nami_b`: `"Review Sea-Train charts with Nami"` at `-4.5, 5.5, 5.4`), and `manifest_1` (`4.5, 5.5, 5.4`) out of the solid restaurant building onto the open walkable Front Dining Deck.
+3. **Full 21-Character Attack Audit & Repair (`scripts/core/game_db.gd`, `scripts/combat/combat_sequencer.gd`, `docs/CHARACTER_ATTACK_AUDIT.md`)**:
+   - Fixed 15 of 21 heroes that had cross-character/wrong attacks (including removing Naruto's `ATK_TAIJUTSU` and Luffy's `ATK_RED_HAWK` from Sanji, `ATK_CHIDORI` from Nami, Zoro's `ATK_ONI_GIRI` from Shanks/Trunks, Sasuke's `ATK_KUSANAGI` from Law/Madara, Kakashi's `ATK_KAMUI` from Itachi, Naruto's `ATK_RASENGAN` from Gaara, and Goku's `ATK_KAMEHAMEHA`/`ATK_METEOR` from Android 18 and 5 others).
+   - Expanded `GameDB.get_attacks()` to 81 authentic attacks (preserving all 39 legacy IDs), giving all 21 heroes 4 character-specific moves (`84/84`, `0` cross-character leaks) wired with authentic choreographies & 3D VFX in `CombatSequencer`.
+4. **Full 10-Suite Automated Regression (`./tools/run_tests.sh all`)**:
+   - Added `scripts/tests/verify_movement_baratie_combat.gd` (`./tools/run_tests.sh fixpack`, 14/14 checks).
+   - All 10 suites passed: **246 PASSED | 0 FAILED**.
 
 ## Next Steps
-1. Review PR on `feat/world-quality-collision-overhaul` targeting `dev/anu-main`.
-2. Install `versionCode 20` (`14.0.0-v21-world-overhaul`) debug APK on your Android tablet and complete the real-device validation checklist.
+1. Review PR on `fix/world-movement-baratie-combat-audit` targeting `dev/anu-main`.
+2. When ready for an updated Android tablet build, request a `vc21` APK export from this branch.

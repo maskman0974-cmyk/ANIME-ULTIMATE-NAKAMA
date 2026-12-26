@@ -19,44 +19,99 @@ static func get_attacks() -> Dictionary:
 		"ATK_TATSUMAKI":   {"id": "ATK_TATSUMAKI",   "name": "Dragon Twister",       "sp": 28, "power": 1.60, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.15, "unlock_lv": 1,  "desc": "Rising dragon vortex slicing all enemies."},
 		"ATK_ASHURA":      {"id": "ATK_ASHURA",      "name": "Ashura: Ichibugin",    "sp": 58, "power": 2.75, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.30, "unlock_lv": 10, "desc": "Nine-Sword illusion finisher."},
 
-		"ATK_DIABLE":      {"id": "ATK_DIABLE",      "name": "Diable Jambe",         "sp": 24, "power": 1.85, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.20, "unlock_lv": 1,  "desc": "Superheated flaming spinning kick."},
-		"ATK_CLIMA_BOLT":  {"id": "ATK_CLIMA_BOLT",  "name": "Thunderbolt Tempo",    "sp": 26, "power": 1.70, "target": "AOE",    "anim": "attack", "fx": "lightning", "sfx": "zap",   "crit": 0.16, "unlock_lv": 1,  "desc": "Storm cloud lightning strike across all enemies."},
-		"ATK_ZEUS_TEMP":   {"id": "ATK_ZEUS_TEMP",   "name": "Zeus Breeze Tempo",    "sp": 52, "power": 2.40, "target": "AOE",    "anim": "attack", "fx": "lightning", "sfx": "zap",   "crit": 0.22, "unlock_lv": 1,  "desc": "Massive thunderbolt discharge from Zeus."},
-		"ATK_DIVINE_DEP":  {"id": "ATK_DIVINE_DEP",  "name": "Divine Departure",     "sp": 56, "power": 2.85, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.28, "unlock_lv": 1,  "desc": "Conqueror's Haki shockwave slash."},
-		"ATK_GURA_QUAKE":  {"id": "ATK_GURA_QUAKE",  "name": "Seaquake Shatter",     "sp": 54, "power": 2.80, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Cracks the air itself with Tremor-Tremor shockwaves."},
-		"ATK_ROOM_SHAM":   {"id": "ATK_ROOM_SHAM",   "name": "ROOM: Gamma Knife",    "sp": 42, "power": 2.35, "target": "SINGLE", "anim": "attack", "fx": "chidori",   "sfx": "zap",   "crit": 0.25, "unlock_lv": 1,  "desc": "Surgical Ope-Ope energy blade."},
+		"ATK_DIABLE":      {"id": "ATK_DIABLE",      "name": "Diable Jambe: Concassé", "sp": 34, "power": 2.05, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.22, "unlock_lv": 1,  "desc": "Superheated blazing spinning heel drop from mid-air."},
+		"ATK_SANJI_MOUTON":{"id": "ATK_SANJI_MOUTON","name": "Mouton Shot",            "sp": 0,  "power": 1.22, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.16, "unlock_lv": 1,  "desc": "Black Leg rapid-fire spinning kick combination."},
+		"ATK_SANJI_PARTY": {"id": "ATK_SANJI_PARTY", "name": "Party Table Kick Course","sp": 22, "power": 1.58, "target": "AOE",    "anim": "attack", "fx": "gatling",   "sfx": "hit",   "crit": 0.16, "unlock_lv": 1,  "desc": "Handstand whirlwind kick sweeping every foe."},
+		"ATK_IFRIT_BOEUF": {"id": "ATK_IFRIT_BOEUF", "name": "Ifrit Jambe: Boeuf Burst","sp": 56,"power": 2.75, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 5,  "desc": "Blue-white plasma flame kick shattering defenses."},
+
+		"ATK_NAMI_GUST":   {"id": "ATK_NAMI_GUST",   "name": "Gust Sword",             "sp": 0,  "power": 1.18, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.14, "unlock_lv": 1,  "desc": "Clima-Tact pressurized wind jet strike."},
+		"ATK_NAMI_CYCLONE":{"id": "ATK_NAMI_CYCLONE","name": "Cyclone Tempo",          "sp": 22, "power": 1.56, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.15, "unlock_lv": 1,  "desc": "Whirling Clima-Tact gale tossing all enemies."},
+		"ATK_CLIMA_BOLT":  {"id": "ATK_CLIMA_BOLT",  "name": "Thunderbolt Tempo",      "sp": 30, "power": 1.85, "target": "AOE",    "anim": "attack", "fx": "lightning", "sfx": "zap",   "crit": 0.18, "unlock_lv": 1,  "desc": "Storm cloud lightning strike across all enemies."},
+		"ATK_ZEUS_TEMP":   {"id": "ATK_ZEUS_TEMP",   "name": "Zeus Breeze Tempo",      "sp": 54, "power": 2.55, "target": "AOE",    "anim": "attack", "fx": "lightning", "sfx": "zap",   "crit": 0.24, "unlock_lv": 1,  "desc": "Massive thunderbolt discharge from Zeus."},
+
+		"ATK_SHANKS_GRYPHON":{"id":"ATK_SHANKS_GRYPHON","name":"Gryphon Cleave",       "sp": 0,  "power": 1.32, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.20, "unlock_lv": 1,  "desc": "Haki-infused saber slash with Gryphon."},
+		"ATK_SHANKS_HAKI": {"id": "ATK_SHANKS_HAKI", "name": "Conqueror's Haki Burst", "sp": 28, "power": 1.85, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Crimson Haoshoku shockwave overwhelming all foes."},
+		"ATK_SHANKS_CRIMSON":{"id":"ATK_SHANKS_CRIMSON","name":"Red Hair Flash",       "sp": 40, "power": 2.35, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.26, "unlock_lv": 1,  "desc": "Instantaneous Emperor dash-through cleave."},
+		"ATK_DIVINE_DEP":  {"id": "ATK_DIVINE_DEP",  "name": "Divine Departure",       "sp": 58, "power": 2.90, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.28, "unlock_lv": 1,  "desc": "Conqueror's Haki shockwave slash."},
+
+		"ATK_WB_NAGINATA": {"id": "ATK_WB_NAGINATA", "name": "Murakumogiri Sweep",     "sp": 0,  "power": 1.34, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.16, "unlock_lv": 1,  "desc": "Colossal supreme-grade bisento cleave."},
+		"ATK_WB_AIRCRACK": {"id": "ATK_WB_AIRCRACK", "name": "Air-Crack Quake Punch",  "sp": 28, "power": 1.95, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.20, "unlock_lv": 1,  "desc": "Tremor-Tremor fist shattering the atmosphere."},
+		"ATK_WB_HELM":     {"id": "ATK_WB_HELM",     "name": "Helm Splitter Quake",    "sp": 42, "power": 2.35, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Downward bisento slam unleashing ground tremors."},
+		"ATK_GURA_QUAKE":  {"id": "ATK_GURA_QUAKE",  "name": "Seaquake Shatter",       "sp": 58, "power": 2.90, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.22, "unlock_lv": 1,  "desc": "Cracks the air itself with Tremor-Tremor shockwaves."},
+
+		"ATK_LAW_AMPUTATE":{"id": "ATK_LAW_AMPUTATE","name": "Kikoku: Amputate",       "sp": 0,  "power": 1.26, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.18, "unlock_lv": 1,  "desc": "Precision Ope-Ope spatial nodachi slice."},
+		"ATK_LAW_SHAMBLES":{"id": "ATK_LAW_SHAMBLES","name": "ROOM: Tact & Shambles",  "sp": 26, "power": 1.75, "target": "AOE",    "anim": "attack", "fx": "chidori",   "sfx": "zap",   "crit": 0.18, "unlock_lv": 1,  "desc": "Spatial ROOM swap dropping boulders onto enemies."},
+		"ATK_LAW_INJECTION":{"id":"ATK_LAW_INJECTION","name":"Injection Shot",         "sp": 36, "power": 2.15, "target": "SINGLE", "anim": "attack", "fx": "chidori",   "sfx": "zap",   "crit": 0.24, "unlock_lv": 1,  "desc": "Focused Ope-Ope lunge piercing straight through guards."},
+		"ATK_ROOM_SHAM":   {"id": "ATK_ROOM_SHAM",   "name": "ROOM: Gamma Knife",      "sp": 52, "power": 2.65, "target": "SINGLE", "anim": "attack", "fx": "chidori",   "sfx": "zap",   "crit": 0.26, "unlock_lv": 1,  "desc": "Surgical Ope-Ope energy blade."},
 
 		# --- NARUTO ---
-		"ATK_TAIJUTSU":    {"id": "ATK_TAIJUTSU",    "name": "Uzumaki Barrage",      "sp": 0,  "power": 1.18, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.12, "unlock_lv": 1,  "desc": "Acrobatic Konoha taijutsu combo."},
-		"ATK_CLONES":      {"id": "ATK_CLONES",      "name": "Shadow Clone Jutsu",   "sp": 26, "power": 1.72, "target": "AOE",    "anim": "attack", "fx": "clones",    "sfx": "hit",   "crit": 0.16, "unlock_lv": 1,  "desc": "Summons 6 3D shadow clones to rush the enemy."},
-		"ATK_RASENGAN":    {"id": "ATK_RASENGAN",    "name": "Rasengan",             "sp": 34, "power": 2.15, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Spinning chakra sphere slamming into the target."},
-		"ATK_RASENSHUR":   {"id": "ATK_RASENSHUR",   "name": "Wind: Rasenshuriken",  "sp": 56, "power": 2.75, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.26, "unlock_lv": 10, "desc": "S-rank Wind Style chakra shuriken vortex."},
+		"ATK_TAIJUTSU":    {"id": "ATK_TAIJUTSU",    "name": "Uzumaki Barrage",        "sp": 0,  "power": 1.18, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.12, "unlock_lv": 1,  "desc": "Acrobatic Konoha taijutsu combo."},
+		"ATK_CLONES":      {"id": "ATK_CLONES",      "name": "Shadow Clone Jutsu",     "sp": 26, "power": 1.72, "target": "AOE",    "anim": "attack", "fx": "clones",    "sfx": "hit",   "crit": 0.16, "unlock_lv": 1,  "desc": "Summons 6 3D shadow clones to rush the enemy."},
+		"ATK_RASENGAN":    {"id": "ATK_RASENGAN",    "name": "Rasengan",               "sp": 34, "power": 2.15, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Spinning chakra sphere slamming into the target."},
+		"ATK_RASENSHUR":   {"id": "ATK_RASENSHUR",   "name": "Wind: Rasenshuriken",    "sp": 56, "power": 2.75, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.26, "unlock_lv": 10, "desc": "S-rank Wind Style chakra shuriken vortex."},
 
-		"ATK_KUNAI":       {"id": "ATK_KUNAI",       "name": "Kunai Flurry",         "sp": 0,  "power": 1.22, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.15, "unlock_lv": 1,  "desc": "Rapid tactical kunai strike."},
-		"ATK_CHIDORI":     {"id": "ATK_CHIDORI",     "name": "Chidori",              "sp": 28, "power": 1.95, "target": "SINGLE", "anim": "attack", "fx": "chidori",   "sfx": "zap",   "crit": 0.22, "unlock_lv": 1,  "desc": "High-speed lightning thrust with thousand-bird crackle."},
-		"ATK_RAIKIRI":     {"id": "ATK_RAIKIRI",     "name": "Lightning Blade",      "sp": 42, "power": 2.35, "target": "SINGLE", "anim": "attack", "fx": "chidori",   "sfx": "zap",   "crit": 0.26, "unlock_lv": 1,  "desc": "Perfected S-rank Raikiri piercing defenses."},
-		"ATK_KAMUI":       {"id": "ATK_KAMUI",       "name": "Kamui Vortex",         "sp": 56, "power": 2.65, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.22, "unlock_lv": 10, "desc": "Mangekyo Sharingan space-time distortion."},
+		"ATK_KUNAI":       {"id": "ATK_KUNAI",       "name": "Kunai Flurry",           "sp": 0,  "power": 1.22, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.15, "unlock_lv": 1,  "desc": "Rapid tactical kunai strike."},
+		"ATK_CHIDORI":     {"id": "ATK_CHIDORI",     "name": "Chidori",                "sp": 28, "power": 1.95, "target": "SINGLE", "anim": "attack", "fx": "chidori",   "sfx": "zap",   "crit": 0.22, "unlock_lv": 1,  "desc": "High-speed lightning thrust with thousand-bird crackle."},
+		"ATK_RAIKIRI":     {"id": "ATK_RAIKIRI",     "name": "Lightning Blade",        "sp": 42, "power": 2.35, "target": "SINGLE", "anim": "attack", "fx": "chidori",   "sfx": "zap",   "crit": 0.26, "unlock_lv": 1,  "desc": "Perfected S-rank Raikiri piercing defenses."},
+		"ATK_KAMUI":       {"id": "ATK_KAMUI",       "name": "Kamui Vortex",           "sp": 56, "power": 2.65, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.22, "unlock_lv": 10, "desc": "Mangekyo Sharingan space-time distortion."},
 
-		"ATK_KUSANAGI":    {"id": "ATK_KUSANAGI",    "name": "Kusanagi Slash",       "sp": 0,  "power": 1.25, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.16, "unlock_lv": 1,  "desc": "Sharingan-guided blade combo."},
-		"ATK_INDRA_ARROW": {"id": "ATK_INDRA_ARROW", "name": "Susanoo Indra Arrow",  "sp": 58, "power": 2.72, "target": "SINGLE", "anim": "attack", "fx": "lightning", "sfx": "zap",   "crit": 0.28, "unlock_lv": 1,  "desc": "Lightning arrow loosed from Susanoo."},
-		"ATK_CHERRY_SMASH":{"id": "ATK_CHERRY_SMASH","name": "Cherry Blossom Impact","sp": 22, "power": 1.85, "target": "AOE",    "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.18, "unlock_lv": 1,  "desc": "Chakra-enhanced ground-shattering punch."},
-		"ATK_AMATERASU":   {"id": "ATK_AMATERASU",   "name": "Amaterasu Flames",     "sp": 50, "power": 2.60, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Inextinguishable black Mangekyo flames."},
-		"ATK_SAND_COFFIN": {"id": "ATK_SAND_COFFIN", "name": "Sand Burial",          "sp": 34, "power": 2.05, "target": "AOE",    "anim": "attack", "fx": "gatling",   "sfx": "hit",   "crit": 0.15, "unlock_lv": 1,  "desc": "Crushing desert sand tsunami."},
-		"ATK_METEOR_DROP": {"id": "ATK_METEOR_DROP", "name": "Tengai Shinsei",       "sp": 64, "power": 2.95, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.26, "unlock_lv": 1,  "desc": "Summons a colossal meteor from the sky."},
+		"ATK_KUSANAGI":    {"id": "ATK_KUSANAGI",    "name": "Kusanagi Slash",         "sp": 0,  "power": 1.25, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.16, "unlock_lv": 1,  "desc": "Sharingan-guided blade combo."},
+		"ATK_INDRA_ARROW": {"id": "ATK_INDRA_ARROW", "name": "Susanoo Indra Arrow",    "sp": 58, "power": 2.72, "target": "SINGLE", "anim": "attack", "fx": "lightning", "sfx": "zap",   "crit": 0.28, "unlock_lv": 1,  "desc": "Lightning arrow loosed from Susanoo."},
+
+		"ATK_SAKURA_PALM": {"id": "ATK_SAKURA_PALM", "name": "Chakra Palm Strike",     "sp": 0,  "power": 1.22, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.15, "unlock_lv": 1,  "desc": "Focused chakra-enhanced kunoichi strike."},
+		"ATK_CHERRY_SMASH":{"id": "ATK_CHERRY_SMASH","name": "Cherry Blossom Impact",  "sp": 24, "power": 1.85, "target": "AOE",    "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.18, "unlock_lv": 1,  "desc": "Chakra-enhanced ground-shattering punch."},
+		"ATK_SAKURA_CRATER":{"id":"ATK_SAKURA_CRATER","name":"Heavenly Kick of Pain",  "sp": 36, "power": 2.20, "target": "AOE",    "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.20, "unlock_lv": 1,  "desc": "Crushing aerial heel drop cracking the battlefield."},
+		"ATK_SAKURA_BYAKUGO":{"id":"ATK_SAKURA_BYAKUGO","name":"Hundred Healings Smash","sp":52, "power": 2.65, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Byakugo seal unleashed in a pink chakra shockwave."},
+
+		"ATK_ITACHI_CROW": {"id": "ATK_ITACHI_CROW", "name": "Crow Shuriken Barrage",  "sp": 0,  "power": 1.26, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.18, "unlock_lv": 1,  "desc": "Uchiha shuriken weave masked by phantom crows."},
+		"ATK_ITACHI_FIRE": {"id": "ATK_ITACHI_FIRE", "name": "Fire Style: Great Fireball","sp":26,"power":1.80, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.18, "unlock_lv": 1,  "desc": "Blazing Uchiha fireball scorching the enemy line."},
+		"ATK_ITACHI_TSUKU":{"id": "ATK_ITACHI_TSUKU","name": "Tsukuyomi",              "sp": 42, "power": 2.35, "target": "SINGLE", "anim": "attack", "fx": "chidori",   "sfx": "zap",   "crit": 0.26, "unlock_lv": 1,  "desc": "Crimson Mangekyo genjutsu shattering the target's mind."},
+		"ATK_AMATERASU":   {"id": "ATK_AMATERASU",   "name": "Amaterasu Flames",       "sp": 54, "power": 2.70, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Inextinguishable black Mangekyo flames."},
+
+		"ATK_GAARA_SHUR":  {"id": "ATK_GAARA_SHUR",  "name": "Sand Shuriken",          "sp": 0,  "power": 1.20, "target": "SINGLE", "anim": "attack", "fx": "gatling",   "sfx": "hit",   "crit": 0.14, "unlock_lv": 1,  "desc": "Compressed desert sand blades hurled at high speed."},
+		"ATK_GAARA_WAVE":  {"id": "ATK_GAARA_WAVE",  "name": "Desert Wave",            "sp": 24, "power": 1.72, "target": "AOE",    "anim": "attack", "fx": "gatling",   "sfx": "hit",   "crit": 0.15, "unlock_lv": 1,  "desc": "Surging wall of Sunagakure sand sweeping all foes."},
+		"ATK_SAND_COFFIN": {"id": "ATK_SAND_COFFIN", "name": "Sand Burial",            "sp": 36, "power": 2.15, "target": "AOE",    "anim": "attack", "fx": "gatling",   "sfx": "hit",   "crit": 0.18, "unlock_lv": 1,  "desc": "Crushing desert sand tsunami."},
+		"ATK_GAARA_SPEAR": {"id": "ATK_GAARA_SPEAR", "name": "Shukaku Sand Spear",     "sp": 54, "power": 2.65, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Hyper-compressed sand lance piercing any defense."},
+
+		"ATK_MADARA_GUNBAI":{"id":"ATK_MADARA_GUNBAI","name":"Gunbai War Fan Strike",  "sp": 0,  "power": 1.32, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.18, "unlock_lv": 1,  "desc": "Heavy Uchiha war-fan counter shockwave."},
+		"ATK_MADARA_FLAME":{"id": "ATK_MADARA_FLAME","name": "Majestic Destroyer Flame","sp":30, "power": 2.05, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Colossal ocean of Uchiha Fire Release."},
+		"ATK_MADARA_SUSAN":{"id": "ATK_MADARA_SUSAN","name": "Susanoo: Yasaka Blades", "sp": 46, "power": 2.50, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.24, "unlock_lv": 1,  "desc": "Perfect Susanoo twin-blade shockwave cleave."},
+		"ATK_METEOR_DROP": {"id": "ATK_METEOR_DROP", "name": "Tengai Shinsei",         "sp": 64, "power": 2.95, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.26, "unlock_lv": 1,  "desc": "Summons a colossal meteor from the sky."},
 
 		# --- DRAGON BALL Z ---
-		"ATK_METEOR":      {"id": "ATK_METEOR",      "name": "Meteor Smash",         "sp": 0,  "power": 1.25, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.14, "unlock_lv": 1,  "desc": "High-speed Saiyan martial arts rush."},
-		"ATK_KAIOKEN":     {"id": "ATK_KAIOKEN",     "name": "Kaioken Assault",      "sp": 24, "power": 1.85, "target": "SINGLE", "anim": "attack", "fx": "gatling",   "sfx": "hit",   "crit": 0.22, "unlock_lv": 1,  "desc": "Crimson Kaioken burst combo."},
-		"ATK_KAMEHAMEHA":  {"id": "ATK_KAMEHAMEHA",  "name": "Kamehameha",           "sp": 34, "power": 2.25, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.22, "unlock_lv": 1,  "desc": "Iconic Turtle School blue Ki energy beam!"},
-		"ATK_SPIRIT_BOMB": {"id": "ATK_SPIRIT_BOMB", "name": "Super Spirit Bomb",    "sp": 62, "power": 2.95, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 10, "desc": "Gathers energy from all worlds into a mega-sphere!"},
+		"ATK_METEOR":      {"id": "ATK_METEOR",      "name": "Meteor Smash",           "sp": 0,  "power": 1.25, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.14, "unlock_lv": 1,  "desc": "High-speed Saiyan martial arts rush."},
+		"ATK_KAIOKEN":     {"id": "ATK_KAIOKEN",     "name": "Kaioken Assault",        "sp": 24, "power": 1.85, "target": "SINGLE", "anim": "attack", "fx": "gatling",   "sfx": "hit",   "crit": 0.22, "unlock_lv": 1,  "desc": "Crimson Kaioken burst combo."},
+		"ATK_KAMEHAMEHA":  {"id": "ATK_KAMEHAMEHA",  "name": "Kamehameha",             "sp": 34, "power": 2.25, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.22, "unlock_lv": 1,  "desc": "Iconic Turtle School blue Ki energy beam!"},
+		"ATK_SPIRIT_BOMB": {"id": "ATK_SPIRIT_BOMB", "name": "Super Spirit Bomb",      "sp": 62, "power": 2.95, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 10, "desc": "Gathers energy from all worlds into a mega-sphere!"},
 
-		"ATK_GALICK_GUN":  {"id": "ATK_GALICK_GUN",  "name": "Galick Gun",           "sp": 32, "power": 2.15, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Royal Saiyan purple energy wave."},
-		"ATK_FINAL_FLASH": {"id": "ATK_FINAL_FLASH", "name": "Final Flash",          "sp": 60, "power": 2.85, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 1,  "desc": "Blinding golden beam of pure Saiyan pride."},
-		"ATK_MASENKO":     {"id": "ATK_MASENKO",     "name": "Father-Son Kamehameha","sp": 52, "power": 2.65, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Unleashed hidden potential energy wave."},
-		"ATK_SPEC_BEAM":   {"id": "ATK_SPEC_BEAM",   "name": "Special Beam Cannon",  "sp": 38, "power": 2.35, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.26, "unlock_lv": 1,  "desc": "Spiral piercing beam focusing all Ki at two fingers."},
-		"ATK_DEATH_BEAM":  {"id": "ATK_DEATH_BEAM",  "name": "Emperor Death Beam",   "sp": 42, "power": 2.40, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Rapid crimson-violet energy rays."},
-		"ATK_BURNING_ATK": {"id": "ATK_BURNING_ATK", "name": "Burning Attack",       "sp": 34, "power": 2.15, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.22, "unlock_lv": 1,  "desc": "Sword slash into rapid Ki blast sphere."},
-		"ATK_POWER_BLITZ": {"id": "ATK_POWER_BLITZ", "name": "Infinity Power Blitz", "sp": 28, "power": 1.90, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.18, "unlock_lv": 1,  "desc": "Infinite-reactor golden energy barrage."}
+		"ATK_VEG_PRIDE":   {"id": "ATK_VEG_PRIDE",   "name": "Saiyan Pride Combo",     "sp": 0,  "power": 1.28, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.16, "unlock_lv": 1,  "desc": "Relentless royal Saiyan knee-and-elbow rush."},
+		"ATK_GALICK_GUN":  {"id": "ATK_GALICK_GUN",  "name": "Galick Gun",             "sp": 30, "power": 2.10, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Royal Saiyan purple energy wave."},
+		"ATK_VEG_BIGBANG": {"id": "ATK_VEG_BIGBANG", "name": "Big Bang Attack",        "sp": 42, "power": 2.40, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Condenses azure Ki into an explosive palm sphere."},
+		"ATK_FINAL_FLASH": {"id": "ATK_FINAL_FLASH", "name": "Final Flash",            "sp": 60, "power": 2.85, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 1,  "desc": "Blinding golden beam of pure Saiyan pride."},
+
+		"ATK_GOHAN_RUSH":  {"id": "ATK_GOHAN_RUSH",  "name": "Potential Unleashed Rush","sp": 0, "power": 1.26, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.16, "unlock_lv": 1,  "desc": "Fierce hybrid Saiyan blitz combo."},
+		"ATK_GOHAN_MASENKO":{"id":"ATK_GOHAN_MASENKO","name":"Masenko",                "sp": 26, "power": 1.90, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Golden forehead Ki wave taught by Piccolo."},
+		"ATK_MASENKO":     {"id": "ATK_MASENKO",     "name": "Father-Son Kamehameha",  "sp": 56, "power": 2.75, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.26, "unlock_lv": 1,  "desc": "Unleashed hidden potential energy wave."},
+
+		"ATK_PIC_MYSTIC":  {"id": "ATK_PIC_MYSTIC",  "name": "Namekian Mystic Strike", "sp": 0,  "power": 1.24, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.15, "unlock_lv": 1,  "desc": "Extended-range Namekian martial arts strike."},
+		"ATK_PIC_HELLZONE":{"id": "ATK_PIC_HELLZONE","name": "Hellzone Grenade",       "sp": 28, "power": 1.85, "target": "AOE",    "anim": "attack", "fx": "gatling",   "sfx": "beam",  "crit": 0.18, "unlock_lv": 1,  "desc": "Converging sphere of hovering golden Ki orbs."},
+		"ATK_PIC_LIGHTGREN":{"id":"ATK_PIC_LIGHTGREN","name":"Light Grenade",          "sp": 40, "power": 2.25, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.22, "unlock_lv": 1,  "desc": "Concentrated Namekian golden-green Ki explosion."},
+		"ATK_SPEC_BEAM":   {"id": "ATK_SPEC_BEAM",   "name": "Special Beam Cannon",    "sp": 52, "power": 2.65, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 1,  "desc": "Spiral piercing beam focusing all Ki at two fingers."},
+
+		"ATK_FRI_TAIL":    {"id": "ATK_FRI_TAIL",    "name": "Emperor Tail Whip",      "sp": 0,  "power": 1.28, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.16, "unlock_lv": 1,  "desc": "Cruel high-speed tail lash and strike rush."},
+		"ATK_DEATH_BEAM":  {"id": "ATK_DEATH_BEAM",  "name": "Emperor Death Beam",     "sp": 28, "power": 1.95, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Rapid crimson-violet energy rays."},
+		"ATK_FRI_SAUCER":  {"id": "ATK_FRI_SAUCER",  "name": "Death Saucer",           "sp": 40, "power": 2.35, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.24, "unlock_lv": 1,  "desc": "Twin homing crimson-violet energy discs."},
+		"ATK_FRI_SUPERNOVA":{"id":"ATK_FRI_SUPERNOVA","name":"Supernova Death Ball",   "sp": 60, "power": 2.85, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 1,  "desc": "Planet-shattering crimson star dropped from above."},
+
+		"ATK_TRK_SHINING": {"id": "ATK_TRK_SHINING", "name": "Shining Sword Slash",    "sp": 0,  "power": 1.28, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.18, "unlock_lv": 1,  "desc": "Blinding Future Sword multi-slash combo."},
+		"ATK_TRK_BUSTER":  {"id": "ATK_TRK_BUSTER",  "name": "Finish Buster",          "sp": 26, "power": 1.85, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Overhead golden Ki sphere hurled at high velocity."},
+		"ATK_BURNING_ATK": {"id": "ATK_BURNING_ATK", "name": "Burning Attack",         "sp": 36, "power": 2.20, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.22, "unlock_lv": 1,  "desc": "Sword slash into rapid Ki blast sphere."},
+		"ATK_TRK_HEATDOME":{"id": "ATK_TRK_HEATDOME","name": "Heat Dome Attack",       "sp": 56, "power": 2.75, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.26, "unlock_lv": 1,  "desc": "Towering golden Super Saiyan dome eruption."},
+
+		"ATK_A18_COMBO":   {"id": "ATK_A18_COMBO",   "name": "Infinite Reactor Combo", "sp": 0,  "power": 1.24, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.16, "unlock_lv": 1,  "desc": "Relentless infinite-energy kick and elbow rush."},
+		"ATK_POWER_BLITZ": {"id": "ATK_POWER_BLITZ", "name": "Infinity Power Blitz",   "sp": 26, "power": 1.85, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.18, "unlock_lv": 1,  "desc": "Infinite-reactor cyan energy barrage."},
+		"ATK_A18_SADISTIC":{"id": "ATK_A18_SADISTIC","name": "Sadistic Dance",         "sp": 38, "power": 2.25, "target": "SINGLE", "anim": "attack", "fx": "gatling",   "sfx": "hit",   "crit": 0.22, "unlock_lv": 1,  "desc": "Acrobatic high-speed android martial assault."},
+		"ATK_A18_ACCEL":   {"id": "ATK_A18_ACCEL",   "name": "Accel Dance Barrage",    "sp": 54, "power": 2.65, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Full-output infinite-energy storm volley."}
 	}
 
 static func get_characters() -> Array:
@@ -98,9 +153,9 @@ static func get_characters() -> Array:
 			"base_hp": 205, "base_atk": 37, "base_def": 16, "base_spd": 96,
 			"growth_hp": 13.0, "growth_atk": 2.7, "growth_def": 1.2, "growth_spd": 1.4,
 			"color": Color(0.98, 0.78, 0.16),
-			"attacks": ["ATK_TAIJUTSU", "ATK_DIABLE", "ATK_RED_HAWK"],
+			"attacks": ["ATK_SANJI_MOUTON", "ATK_SANJI_PARTY", "ATK_DIABLE", "ATK_IFRIT_BOEUF"],
 			"transforms": [
-				{"id": "TF_IFRIT", "name": "Ifrit Jambe", "unlock_lv": 5, "sp_cost": 40, "atk_mult": 1.38, "spd_mult": 1.35, "aura": Color(0.32, 0.72, 1.0), "bonus_atk": "ATK_DIABLE"}
+				{"id": "TF_IFRIT", "name": "Ifrit Jambe", "unlock_lv": 5, "sp_cost": 40, "atk_mult": 1.38, "spd_mult": 1.35, "aura": Color(0.32, 0.72, 1.0), "bonus_atk": "ATK_IFRIT_BOEUF"}
 			],
 			"bio": "Straw Hat chef searching for the All Blue. Fights exclusively with blazing kicks to protect his hands for cooking.",
 			"recruit_hint": "Complete the Ichiraku Ramen / Cooking Challenge in Konoha"
@@ -111,7 +166,7 @@ static func get_characters() -> Array:
 			"base_hp": 185, "base_atk": 33, "base_def": 14, "base_spd": 92,
 			"growth_hp": 11.5, "growth_atk": 2.5, "growth_def": 1.1, "growth_spd": 1.3,
 			"color": Color(0.98, 0.56, 0.14),
-			"attacks": ["ATK_CLIMA_BOLT", "ATK_ZEUS_TEMP", "ATK_CHIDORI"],
+			"attacks": ["ATK_NAMI_GUST", "ATK_NAMI_CYCLONE", "ATK_CLIMA_BOLT", "ATK_ZEUS_TEMP"],
 			"transforms": [],
 			"bio": "Brilliant navigator who commands storms and lightning through her Clima-Tact.",
 			"recruit_hint": "Defeat Arlong in Arlong Park Climax"
@@ -122,7 +177,7 @@ static func get_characters() -> Array:
 			"base_hp": 265, "base_atk": 46, "base_def": 21, "base_spd": 94,
 			"growth_hp": 16.0, "growth_atk": 3.2, "growth_def": 1.6, "growth_spd": 1.3,
 			"color": Color(0.84, 0.14, 0.18),
-			"attacks": ["ATK_ONI_GIRI", "ATK_3000_WORLDS", "ATK_DIVINE_DEP"],
+			"attacks": ["ATK_SHANKS_GRYPHON", "ATK_SHANKS_HAKI", "ATK_SHANKS_CRIMSON", "ATK_DIVINE_DEP"],
 			"transforms": [],
 			"bio": "Captain of the Red Hair Pirates and the Yonko who entrusted his straw hat to Luffy.",
 			"recruit_hint": "Complete the Nexus Crossover Finale"
@@ -133,7 +188,7 @@ static func get_characters() -> Array:
 			"base_hp": 310, "base_atk": 48, "base_def": 24, "base_spd": 72,
 			"growth_hp": 19.0, "growth_atk": 3.3, "growth_def": 1.8, "growth_spd": 0.8,
 			"color": Color(0.88, 0.90, 0.96),
-			"attacks": ["ATK_METEOR", "ATK_GURA_QUAKE"],
+			"attacks": ["ATK_WB_NAGINATA", "ATK_WB_AIRCRACK", "ATK_WB_HELM", "ATK_GURA_QUAKE"],
 			"transforms": [],
 			"bio": "Legendary Yonko wielding the Gura Gura no Mi who cherished his crew as family.",
 			"recruit_hint": "Collect all 7 Dragon Balls & make Shenron's Wish"
@@ -144,7 +199,7 @@ static func get_characters() -> Array:
 			"base_hp": 215, "base_atk": 39, "base_def": 17, "base_spd": 91,
 			"growth_hp": 13.0, "growth_atk": 2.8, "growth_def": 1.3, "growth_spd": 1.2,
 			"color": Color(0.96, 0.82, 0.22),
-			"attacks": ["ATK_KUSANAGI", "ATK_ROOM_SHAM"],
+			"attacks": ["ATK_LAW_AMPUTATE", "ATK_LAW_SHAMBLES", "ATK_LAW_INJECTION", "ATK_ROOM_SHAM"],
 			"transforms": [],
 			"bio": "Captain of the Heart Pirates and master of the Ope Ope no Mi spatial ROOM.",
 			"recruit_hint": "Complete the Grand Line Anime Quiz in The Nexus"
@@ -184,7 +239,7 @@ static func get_characters() -> Array:
 			"base_hp": 215, "base_atk": 35, "base_def": 18, "base_spd": 86,
 			"growth_hp": 14.0, "growth_atk": 2.6, "growth_def": 1.5, "growth_spd": 1.1,
 			"color": Color(0.98, 0.48, 0.68),
-			"attacks": ["ATK_TAIJUTSU", "ATK_CHERRY_SMASH"],
+			"attacks": ["ATK_SAKURA_PALM", "ATK_CHERRY_SMASH", "ATK_SAKURA_CRATER", "ATK_SAKURA_BYAKUGO"],
 			"transforms": [],
 			"bio": "Medical-nin apprentice of Tsunade with earth-shattering chakra-enhanced strength.",
 			"recruit_hint": "Pass Kakashi's Bell Test in Konoha"
@@ -208,7 +263,7 @@ static func get_characters() -> Array:
 			"base_hp": 225, "base_atk": 44, "base_def": 18, "base_spd": 98,
 			"growth_hp": 13.5, "growth_atk": 3.1, "growth_def": 1.4, "growth_spd": 1.5,
 			"color": Color(0.86, 0.14, 0.18),
-			"attacks": ["ATK_KUNAI", "ATK_AMATERASU", "ATK_KAMUI"],
+			"attacks": ["ATK_ITACHI_CROW", "ATK_ITACHI_FIRE", "ATK_ITACHI_TSUKU", "ATK_AMATERASU"],
 			"transforms": [],
 			"bio": "Prodigy of the Uchiha clan who protected Konoha from the shadows with Tsukuyomi and Amaterasu.",
 			"recruit_hint": "Complete Konoha Akatsuki Encounter"
@@ -219,7 +274,7 @@ static func get_characters() -> Array:
 			"base_hp": 250, "base_atk": 36, "base_def": 23, "base_spd": 80,
 			"growth_hp": 16.0, "growth_atk": 2.5, "growth_def": 1.9, "growth_spd": 0.9,
 			"color": Color(0.84, 0.42, 0.24),
-			"attacks": ["ATK_SAND_COFFIN", "ATK_RASENGAN"],
+			"attacks": ["ATK_GAARA_SHUR", "ATK_GAARA_WAVE", "ATK_SAND_COFFIN", "ATK_GAARA_SPEAR"],
 			"transforms": [],
 			"bio": "Protector of Sunagakure shielded by Absolute Defense sand.",
 			"recruit_hint": "Win the Chunin Exams Showcase in Konoha"
@@ -230,7 +285,7 @@ static func get_characters() -> Array:
 			"base_hp": 280, "base_atk": 48, "base_def": 22, "base_spd": 96,
 			"growth_hp": 17.0, "growth_atk": 3.4, "growth_def": 1.6, "growth_spd": 1.4,
 			"color": Color(0.68, 0.14, 0.24),
-			"attacks": ["ATK_KUSANAGI", "ATK_AMATERASU", "ATK_METEOR_DROP"],
+			"attacks": ["ATK_MADARA_GUNBAI", "ATK_MADARA_FLAME", "ATK_MADARA_SUSAN", "ATK_METEOR_DROP"],
 			"transforms": [],
 			"bio": "Co-founder of Konoha whose Susanoo and Rinnegan rival the gods.",
 			"recruit_hint": "Reach Level 15 with any hero or finish Nexus Finale"
@@ -257,7 +312,7 @@ static func get_characters() -> Array:
 			"base_hp": 245, "base_atk": 46, "base_def": 20, "base_spd": 93,
 			"growth_hp": 16.0, "growth_atk": 3.3, "growth_def": 1.5, "growth_spd": 1.3,
 			"color": Color(0.18, 0.38, 0.95),
-			"attacks": ["ATK_METEOR", "ATK_GALICK_GUN", "ATK_FINAL_FLASH"],
+			"attacks": ["ATK_VEG_PRIDE", "ATK_GALICK_GUN", "ATK_VEG_BIGBANG", "ATK_FINAL_FLASH"],
 			"transforms": [
 				{"id": "TF_SSJ_VEG", "name": "Super Saiyan Prince", "unlock_lv": 1, "sp_cost": 40, "atk_mult": 1.45, "spd_mult": 1.32, "aura": Color(1.0, 0.88, 0.16), "bonus_atk": "ATK_FINAL_FLASH"}
 			],
@@ -270,7 +325,7 @@ static func get_characters() -> Array:
 			"base_hp": 230, "base_atk": 44, "base_def": 18, "base_spd": 92,
 			"growth_hp": 15.0, "growth_atk": 3.2, "growth_def": 1.4, "growth_spd": 1.3,
 			"color": Color(0.56, 0.24, 0.88),
-			"attacks": ["ATK_METEOR", "ATK_KAMEHAMEHA", "ATK_MASENKO"],
+			"attacks": ["ATK_GOHAN_RUSH", "ATK_GOHAN_MASENKO", "ATK_KAMEHAMEHA", "ATK_MASENKO"],
 			"transforms": [],
 			"bio": "Eldest son of Goku whose dormant power surpassed even Super Saiyan against Cell.",
 			"recruit_hint": "Complete 100x Gravity Ki-Training in West City"
@@ -281,7 +336,7 @@ static func get_characters() -> Array:
 			"base_hp": 245, "base_atk": 39, "base_def": 21, "base_spd": 88,
 			"growth_hp": 16.0, "growth_atk": 2.7, "growth_def": 1.7, "growth_spd": 1.1,
 			"color": Color(0.20, 0.72, 0.34),
-			"attacks": ["ATK_METEOR", "ATK_SPEC_BEAM"],
+			"attacks": ["ATK_PIC_MYSTIC", "ATK_PIC_HELLZONE", "ATK_PIC_LIGHTGREN", "ATK_SPEC_BEAM"],
 			"transforms": [],
 			"bio": "Wise Namekian warrior and mentor to Gohan, creator of the Special Beam Cannon.",
 			"recruit_hint": "Defeat Prince Vegeta in West City"
@@ -292,7 +347,7 @@ static func get_characters() -> Array:
 			"base_hp": 240, "base_atk": 45, "base_def": 19, "base_spd": 96,
 			"growth_hp": 15.0, "growth_atk": 3.2, "growth_def": 1.4, "growth_spd": 1.4,
 			"color": Color(0.68, 0.24, 0.88),
-			"attacks": ["ATK_METEOR", "ATK_DEATH_BEAM"],
+			"attacks": ["ATK_FRI_TAIL", "ATK_DEATH_BEAM", "ATK_FRI_SAUCER", "ATK_FRI_SUPERNOVA"],
 			"transforms": [],
 			"bio": "Galactic emperor in his sleek Final Form, devastating foes with pinpoint Death Beams.",
 			"recruit_hint": "Defeat Perfect Cell & Frieza in Nexus Finale"
@@ -303,7 +358,7 @@ static func get_characters() -> Array:
 			"base_hp": 225, "base_atk": 42, "base_def": 18, "base_spd": 95,
 			"growth_hp": 14.5, "growth_atk": 3.0, "growth_def": 1.4, "growth_spd": 1.4,
 			"color": Color(0.62, 0.52, 0.96),
-			"attacks": ["ATK_ONI_GIRI", "ATK_BURNING_ATK"],
+			"attacks": ["ATK_TRK_SHINING", "ATK_TRK_BUSTER", "ATK_BURNING_ATK", "ATK_TRK_HEATDOME"],
 			"transforms": [],
 			"bio": "Warrior from a ruined future who crossed time to save Earth from the Androids.",
 			"recruit_hint": "Defeat Android 18 in West City"
@@ -314,7 +369,7 @@ static func get_characters() -> Array:
 			"base_hp": 230, "base_atk": 39, "base_def": 21, "base_spd": 91,
 			"growth_hp": 15.0, "growth_atk": 2.8, "growth_def": 1.7, "growth_spd": 1.2,
 			"color": Color(0.20, 0.64, 0.98),
-			"attacks": ["ATK_METEOR", "ATK_POWER_BLITZ", "ATK_KAMEHAMEHA"],
+			"attacks": ["ATK_A18_COMBO", "ATK_POWER_BLITZ", "ATK_A18_SADISTIC", "ATK_A18_ACCEL"],
 			"transforms": [],
 			"bio": "Powered by an infinite energy reactor, combining cool precision with relentless strikes.",
 			"recruit_hint": "Defeat Android 18 at West City Tournament"

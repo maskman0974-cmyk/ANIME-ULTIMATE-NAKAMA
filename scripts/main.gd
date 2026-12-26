@@ -108,6 +108,7 @@ var world_escort_wp_idx := 0
 var nearby_story_obj = null
 var active_story_combat_obj: Dictionary = {}
 var stealth_alert_cd := 0.0
+var _world_load_seq: int = 0
 
 # Combat UI
 var combat_party_box: VBoxContainer
@@ -1057,6 +1058,24 @@ func _resolve_model_path(model_key: String) -> String:
 		return model_key
 	return "res://models/%s.glb" % model_key
 
+func _compute_local_min_y(node: Node, acc_xform: Transform3D) -> float:
+	var best := 9999.0
+	var cur_xf := acc_xform
+	if node is Node3D:
+		cur_xf = acc_xform * (node as Node3D).transform
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		if mi.mesh != null:
+			var aabb := mi.mesh.get_aabb()
+			for ix in [0.0, 1.0]:
+				for iy in [0.0, 1.0]:
+					for iz in [0.0, 1.0]:
+						var corner := aabb.position + Vector3(aabb.size.x * ix, aabb.size.y * iy, aabb.size.z * iz)
+						best = minf(best, (cur_xf * corner).y)
+	for ch in node.get_children():
+		best = minf(best, _compute_local_min_y(ch, cur_xf))
+	return best
+
 func _load_glb(res_path: String, add_outline := true, tint := Color.WHITE) -> Node3D:
 	var packed = load(res_path)
 	if packed is PackedScene:
@@ -1066,6 +1085,15 @@ func _load_glb(res_path: String, add_outline := true, tint := Color.WHITE) -> No
 			if res_path.find(sk) != -1:
 				use_out = false; break
 		_apply_anime_style(inst, use_out, tint)
+		# Auto-ground character models so feet never sink partially underground
+		if add_outline and res_path.find("map_") == -1:
+			var min_y := _compute_local_min_y(inst, Transform3D.IDENTITY)
+			if min_y < -0.05 and min_y > -2.5:
+				var wrap := Node3D.new()
+				wrap.name = inst.name + "_Grounded"
+				inst.position.y += -min_y
+				wrap.add_child(inst)
+				return wrap
 		return inst
 	var fb := MeshInstance3D.new(); fb.mesh = CapsuleMesh.new(); return fb
 
@@ -1134,18 +1162,18 @@ func _can_step_to(cur_pos: Vector3, next_xz: Vector3) -> Dictionary:
 	var pr := _probe_ground(next_xz, cur_pos.y, dir_xz)
 	if not pr["ok"]: return {"ok": false}
 	var next_y: float = float(pr["y"])
-	if next_y - cur_pos.y > 0.98 and is_grounded: return {"ok": false}
+	if next_y - cur_pos.y > 1.15 and is_grounded: return {"ok": false}
 	if dir_xz.length() > 0.001:
 		var fwd_dir := dir_xz.normalized()
-		var ray_y := maxf(cur_pos.y, next_y) + 0.58
+		var ray_y := maxf(cur_pos.y, next_y) + 0.62
 		var w_from := Vector3(cur_pos.x, ray_y, cur_pos.z)
-		var w_to := w_from + fwd_dir * (dir_xz.length() + 0.38)
+		var w_to := w_from + fwd_dir * (dir_xz.length() + 0.36)
 		var whit := space.intersect_ray(PhysicsRayQueryParameters3D.create(w_from, w_to))
-		if whit and whit.has("normal") and absf(float(whit["normal"].y)) < 0.38:
+		if whit and whit.has("normal") and absf(float(whit["normal"].y)) < 0.36:
 			# Distinguish a true wall from a traversable step/ramp lip just ahead of the ray
 			var hpos: Vector3 = whit["position"]
-			var top_probe := _probe_ground(Vector3(hpos.x + fwd_dir.x * 0.16, cur_pos.y, hpos.z + fwd_dir.z * 0.16), cur_pos.y, fwd_dir)
-			var is_step_lip: bool = (top_probe["ok"] and float(top_probe["y"]) - cur_pos.y <= 0.98)
+			var top_probe := _probe_ground(Vector3(hpos.x + fwd_dir.x * 0.18, cur_pos.y, hpos.z + fwd_dir.z * 0.18), cur_pos.y, fwd_dir)
+			var is_step_lip: bool = (top_probe["ok"] and float(top_probe["y"]) - cur_pos.y <= 1.15)
 			if not is_step_lip:
 				return {"ok": false, "wall_normal": whit["normal"]}
 	return pr
@@ -1175,26 +1203,85 @@ func _snap_to_ground(node: Node3D, weight: float, max_up := 1.6) -> void:
 	if hit and hit.has("position") and float(hit["position"].y) >= world_water_y - 0.15:
 		node.position.y = lerpf(node.position.y, float(hit["position"].y), clampf(weight, 0.0, 1.0))
 
+func _is_spawn_clear(space: PhysicsDirectSpaceState3D, pos: Vector3) -> bool:
+	for sz in world_solid_zones:
+		var dx: float = pos.x - float(sz["x"])
+		var dz: float = pos.z - float(sz["z"])
+		if dx * dx + dz * dz < (float(sz["r"]) + 0.45) * (float(sz["r"]) + 0.45):
+			return false
+	# Verify at least 2 cardinal directions have free 0.85m clearance at torso height
+	var free_dirs := 0
+	var waist := pos + Vector3(0.0, 0.72, 0.0)
+	for d in [Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1)]:
+		var h := space.intersect_ray(PhysicsRayQueryParameters3D.create(waist, waist + d * 0.85))
+		if h.is_empty() or absf(float(h["normal"].y)) >= 0.42:
+			free_dirs += 1
+	return free_dirs >= 2
+
 func _resolve_safe_spawn(desired: Vector3) -> Vector3:
 	var space := get_world_3d().direct_space_state
 	if space == null:
 		return desired
 	var probe := _probe_ground(desired, desired.y)
 	if probe["ok"]:
-		return Vector3(desired.x, float(probe["y"]), desired.z)
-	# Try wide vertical ray from above desired spawn
-	var hi := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(desired.x, desired.y + 8.0, desired.z), Vector3(desired.x, desired.y - 8.0, desired.z)))
-	if hi and hi.has("position") and float(hi["normal"].y) >= 0.48 and float(hi["position"].y) >= world_water_y:
-		return Vector3(desired.x, float(hi["position"].y), desired.z)
-	# Radial search around desired spawn if obstructed or over water
-	for rad: float in [1.5, 3.0, 5.0]:
+		var cand := Vector3(desired.x, float(probe["y"]) + 0.02, desired.z)
+		if _is_spawn_clear(space, cand):
+			return cand
+	# Wide vertical ray from well above desired spawn to catch elevated decks/terraces
+	var hi := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(desired.x, desired.y + 12.0, desired.z), Vector3(desired.x, desired.y - 12.0, desired.z)))
+	if hi and hi.has("position") and float(hi["normal"].y) >= 0.42 and float(hi["position"].y) >= world_water_y:
+		var cand_hi := Vector3(desired.x, float(hi["position"].y) + 0.02, desired.z)
+		if _is_spawn_clear(space, cand_hi):
+			return cand_hi
+	# Radial search around desired spawn if obstructed, embedded, or over water
+	for rad: float in [1.5, 3.0, 5.0, 8.0]:
 		for ai in range(8):
 			var a := float(ai) * PI * 0.25
-			var cand := Vector3(desired.x + cos(a) * rad, desired.y, desired.z + sin(a) * rad)
-			var cpr := _probe_ground(cand, desired.y)
-			if cpr["ok"]:
-				return Vector3(cand.x, float(cpr["y"]), cand.z)
+			var cx := desired.x + cos(a) * rad
+			var cz := desired.z + sin(a) * rad
+			if absf(cx) > world_bound_x - 1.0 or absf(cz) > world_bound_z - 1.0:
+				continue
+			var rhit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(cx, desired.y + 10.0, cz), Vector3(cx, desired.y - 10.0, cz)))
+			if rhit and rhit.has("position") and float(rhit["normal"].y) >= 0.42 and float(rhit["position"].y) >= world_water_y:
+				var rcand := Vector3(cx, float(rhit["position"].y) + 0.02, cz)
+				if _is_spawn_clear(space, rcand):
+					return rcand
 	return desired
+
+func _finalize_spawn_after_physics(seq: int, desired: Vector3) -> void:
+	if not is_inside_tree():
+		return
+	await get_tree().physics_frame
+	if seq != _world_load_seq or not is_inside_tree():
+		return
+	var safe := _resolve_safe_spawn(desired)
+	current_spawn_pos = safe
+	if player_node != null and is_instance_valid(player_node):
+		player_node.position = safe
+		vel_y = 0.0
+		vel_xz = Vector2.ZERO
+		is_grounded = true
+		gs.player_pos = safe
+	for fn in follower_nodes:
+		if is_instance_valid(fn):
+			_snap_to_ground(fn, 1.0, 3.5)
+	for n in world_npcs:
+		if is_instance_valid(n["node"]):
+			_snap_to_ground(n["node"], 1.0, 3.5)
+	for sobj in world_story_objs:
+		var sn = sobj.get("node")
+		if is_instance_valid(sn):
+			_snap_to_ground(sn, 1.0, 3.5)
+	for p in world_portals:
+		if is_instance_valid(p["node"]):
+			_snap_to_ground(p["node"], 1.0, 3.5)
+	for db in world_dbs:
+		if is_instance_valid(db["node"]):
+			_snap_to_ground(db["node"], 1.0, 3.5)
+	for tr in world_treasures:
+		if is_instance_valid(tr["node"]):
+			_snap_to_ground(tr["node"], 1.0, 3.5)
+	_snap_explore_camera()
 
 func _snap_explore_camera() -> void:
 	if cam == null or player_node == null or not is_instance_valid(player_node):
@@ -1372,6 +1459,8 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 		world_portals.append({"data": p, "node": pnode})
 
 	_spawn_story_world_entities(loc_id)
+	_world_load_seq += 1
+	var load_seq := _world_load_seq
 	var safe_spawn := _resolve_safe_spawn(spawn_pos)
 	current_spawn_pos = safe_spawn
 	_spawn_party_in_world(safe_spawn)
@@ -1379,6 +1468,7 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 	gs.player_pos = safe_spawn
 	gs.save_game()
 	_update_explore_hud()
+	call_deferred("_finalize_spawn_after_physics", load_seq, spawn_pos)
 
 func _spawn_party_in_world(pos: Vector3) -> void:
 	if player_node != null and is_instance_valid(player_node):
@@ -1700,19 +1790,35 @@ func _process(delta: float) -> void:
 		# Story Expansion: Stealth Patrols, Escort Ally & Proximity Objectives
 		_tick_story_world(delta)
 
-		# Proximity Interactions
+		# Proximity Interactions (closest match with generous horizontal & vertical deck tolerance)
 		nearby_story_obj = null; nearby_npc = null; nearby_portal = null
+		var best_sobj_d := 4.8
 		for sobj in world_story_objs:
 			var snode = sobj.get("node")
-			if is_instance_valid(snode) and player_node.position.distance_to(snode.position) < 4.6:
-				nearby_story_obj = sobj
-				break
+			if is_instance_valid(snode):
+				var diff_s: Vector3 = player_node.position - snode.position
+				var dh_s := Vector2(diff_s.x, diff_s.z).length()
+				if dh_s < best_sobj_d and absf(diff_s.y) < 3.2:
+					best_sobj_d = dh_s
+					nearby_story_obj = sobj
 		if nearby_story_obj == null:
+			var best_npc_d := 4.6
 			for n in world_npcs:
-				if player_node.position.distance_to(n["node"].position) < 4.5: nearby_npc = n["data"]; break
+				if is_instance_valid(n["node"]):
+					var diff_n: Vector3 = player_node.position - n["node"].position
+					var dh_n := Vector2(diff_n.x, diff_n.z).length()
+					if dh_n < best_npc_d and absf(diff_n.y) < 3.2:
+						best_npc_d = dh_n
+						nearby_npc = n["data"]
 		if nearby_story_obj == null and nearby_npc == null:
+			var best_p_d := 4.6
 			for p in world_portals:
-				if player_node.position.distance_to(p["node"].position) < 4.5: nearby_portal = p["data"]; break
+				if is_instance_valid(p["node"]):
+					var diff_p: Vector3 = player_node.position - p["node"].position
+					var dh_p := Vector2(diff_p.x, diff_p.z).length()
+					if dh_p < best_p_d and absf(diff_p.y) < 3.2:
+						best_p_d = dh_p
+						nearby_portal = p["data"]
 
 		if nearby_story_obj != null:
 			action_btn.text = str(nearby_story_obj.get("prompt", "INTERACT"))
