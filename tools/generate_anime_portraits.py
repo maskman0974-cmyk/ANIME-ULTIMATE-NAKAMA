@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "assets", "portraits")
-EXPRESSIONS = ["neutral", "happy", "angry", "surprised", "serious", "worried", "determined"]
+EXPRESSIONS = ["neutral", "happy", "angry", "surprised", "serious", "worried", "determined", "sad"]
 
 # Canonical character specs (matching in-game models & anime designs)
 CHARS = {
@@ -53,6 +53,7 @@ MOOD_TINT = {
     "serious":    (0.76, 0.80, 0.92),
     "worried":    (0.78, 0.86, 1.08),
     "determined": (1.18, 0.96, 0.74),
+    "sad":        (0.66, 0.76, 1.06),
 }
 
 

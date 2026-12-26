@@ -9,7 +9,7 @@ extends RefCounted
 # ==============================================================================
 
 const BASE_DIR := "res://assets/portraits"
-const VALID_EXPRS := ["neutral", "happy", "angry", "surprised", "serious", "worried", "determined"]
+const VALID_EXPRS := ["neutral", "happy", "angry", "surprised", "serious", "worried", "determined", "sad"]
 const MAX_CACHED := 16
 
 static var _cache: Dictionary = {}   # path -> Texture2D
