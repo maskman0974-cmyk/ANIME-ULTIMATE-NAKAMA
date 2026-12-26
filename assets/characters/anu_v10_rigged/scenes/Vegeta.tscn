@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/Vegeta.glb" id="1_model"]
+
+[node name="Vegeta" type="Node3D"]
+metadata/anu_character_pack = "v10.0_rigged"
+metadata/rigged = true
+metadata/animation_mode = "skeleton_animation_player"
+metadata/signature_animation = "sig_energy_beam"
+
+[node name="BodyPivot" type="Node3D" parent="."]
+
+[node name="Model" parent="BodyPivot" instance=ExtResource("1_model")]
+transform = Transform3D(0.54, 0, 0, 0, 0.54, 0, 0, 0, 0.54, 0, 0, 0)

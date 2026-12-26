@@ -94,7 +94,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_SANJI", "name": "Vinsmoke Sanji", "title": "Black Leg Cook", "franchise": "One Piece",
-			"role": "Speedster", "element": "Fire", "model": "res://assets/characters/anu_v9/scenes/Sanji.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Speedster", "element": "Fire", "model": "res://assets/characters/anu_v10_rigged/scenes/Sanji.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 205, "base_atk": 37, "base_def": 16, "base_spd": 96,
 			"growth_hp": 13.0, "growth_atk": 2.7, "growth_def": 1.2, "growth_spd": 1.4,
 			"color": Color(0.98, 0.78, 0.16),
@@ -107,7 +107,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_NAMI", "name": "Nami", "title": "Cat Burglar & Navigator", "franchise": "One Piece",
-			"role": "Tactician", "element": "Lightning", "model": "res://assets/characters/anu_v9/scenes/Nami.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Tactician", "element": "Lightning", "model": "res://assets/characters/anu_v10_rigged/scenes/Nami.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 185, "base_atk": 33, "base_def": 14, "base_spd": 92,
 			"growth_hp": 11.5, "growth_atk": 2.5, "growth_def": 1.1, "growth_spd": 1.3,
 			"color": Color(0.98, 0.56, 0.14),
@@ -118,7 +118,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_SHANKS", "name": "Red-Haired Shanks", "title": "Emperor of the Sea", "franchise": "One Piece",
-			"role": "Emperor", "element": "Conqueror Haki", "model": "res://assets/characters/anu_v9/scenes/Shanks.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Emperor", "element": "Conqueror Haki", "model": "res://assets/characters/anu_v10_rigged/scenes/Shanks.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 265, "base_atk": 46, "base_def": 21, "base_spd": 94,
 			"growth_hp": 16.0, "growth_atk": 3.2, "growth_def": 1.6, "growth_spd": 1.3,
 			"color": Color(0.84, 0.14, 0.18),
@@ -129,7 +129,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_WHITEBEARD", "name": "Edward Newgate (Whitebeard)", "title": "Strongest Man in the World", "franchise": "One Piece",
-			"role": "Juggernaut", "element": "Quake", "model": "res://assets/characters/anu_v9/scenes/Whitebeard.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Juggernaut", "element": "Quake", "model": "res://assets/characters/anu_v10_rigged/scenes/Whitebeard.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 310, "base_atk": 48, "base_def": 24, "base_spd": 72,
 			"growth_hp": 19.0, "growth_atk": 3.3, "growth_def": 1.8, "growth_spd": 0.8,
 			"color": Color(0.88, 0.90, 0.96),
@@ -140,7 +140,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_LAW", "name": "Trafalgar D. Water Law", "title": "Surgeon of Death", "franchise": "One Piece",
-			"role": "Tactician", "element": "Ope-Ope", "model": "res://assets/characters/anu_v9/scenes/Trafalgar_Law.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Tactician", "element": "Ope-Ope", "model": "res://assets/characters/anu_v10_rigged/scenes/Trafalgar_Law.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 215, "base_atk": 39, "base_def": 17, "base_spd": 91,
 			"growth_hp": 13.0, "growth_atk": 2.8, "growth_def": 1.3, "growth_spd": 1.2,
 			"color": Color(0.96, 0.82, 0.22),
@@ -167,7 +167,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_SASUKE", "name": "Sasuke Uchiha", "title": "Shadow Hokage Prodigy", "franchise": "Naruto",
-			"role": "Assassin", "element": "Lightning / Fire", "model": "res://assets/characters/anu_v9/scenes/Sasuke.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Assassin", "element": "Lightning / Fire", "model": "res://assets/characters/anu_v10_rigged/scenes/Sasuke.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 210, "base_atk": 42, "base_def": 16, "base_spd": 96,
 			"growth_hp": 13.0, "growth_atk": 3.1, "growth_def": 1.2, "growth_spd": 1.4,
 			"color": Color(0.52, 0.28, 0.94),
@@ -180,7 +180,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_SAKURA", "name": "Sakura Haruno", "title": "Hundred Healings Kunoichi", "franchise": "Naruto",
-			"role": "Brawler / Support", "element": "Chakra", "model": "res://assets/characters/anu_v9/scenes/Sakura.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Brawler / Support", "element": "Chakra", "model": "res://assets/characters/anu_v10_rigged/scenes/Sakura.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 215, "base_atk": 35, "base_def": 18, "base_spd": 86,
 			"growth_hp": 14.0, "growth_atk": 2.6, "growth_def": 1.5, "growth_spd": 1.1,
 			"color": Color(0.98, 0.48, 0.68),
@@ -204,7 +204,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_ITACHI", "name": "Itachi Uchiha", "title": "Mangekyo Master", "franchise": "Naruto",
-			"role": "Illusionist", "element": "Fire / Genjutsu", "model": "res://assets/characters/anu_v9/scenes/Itachi.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Illusionist", "element": "Fire / Genjutsu", "model": "res://assets/characters/anu_v10_rigged/scenes/Itachi.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 225, "base_atk": 44, "base_def": 18, "base_spd": 98,
 			"growth_hp": 13.5, "growth_atk": 3.1, "growth_def": 1.4, "growth_spd": 1.5,
 			"color": Color(0.86, 0.14, 0.18),
@@ -215,7 +215,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_GAARA", "name": "Gaara of the Sand", "title": "Fifth Kazekage", "franchise": "Naruto",
-			"role": "Tank", "element": "Sand", "model": "res://assets/characters/anu_v9/scenes/Gaara.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Tank", "element": "Sand", "model": "res://assets/characters/anu_v10_rigged/scenes/Gaara.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 250, "base_atk": 36, "base_def": 23, "base_spd": 80,
 			"growth_hp": 16.0, "growth_atk": 2.5, "growth_def": 1.9, "growth_spd": 0.9,
 			"color": Color(0.84, 0.42, 0.24),
@@ -226,7 +226,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_MADARA", "name": "Madara Uchiha", "title": "Ghost of the Uchiha", "franchise": "Naruto",
-			"role": "Warlord", "element": "Rinnegan / Fire", "model": "res://assets/characters/anu_v9/scenes/Madara.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Warlord", "element": "Rinnegan / Fire", "model": "res://assets/characters/anu_v10_rigged/scenes/Madara.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 280, "base_atk": 48, "base_def": 22, "base_spd": 96,
 			"growth_hp": 17.0, "growth_atk": 3.4, "growth_def": 1.6, "growth_spd": 1.4,
 			"color": Color(0.68, 0.14, 0.24),
@@ -253,7 +253,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_VEGETA", "name": "Vegeta", "title": "Prince of All Saiyans", "franchise": "Dragon Ball Z",
-			"role": "Powerhouse", "element": "Ki / Pride", "model": "res://assets/characters/anu_v9/scenes/Vegeta.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Powerhouse", "element": "Ki / Pride", "model": "res://assets/characters/anu_v10_rigged/scenes/Vegeta.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 245, "base_atk": 46, "base_def": 20, "base_spd": 93,
 			"growth_hp": 16.0, "growth_atk": 3.3, "growth_def": 1.5, "growth_spd": 1.3,
 			"color": Color(0.18, 0.38, 0.95),
@@ -266,7 +266,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_GOHAN", "name": "Son Gohan", "title": "Awakened Hybrid Saiyan", "franchise": "Dragon Ball Z",
-			"role": "Burst Striker", "element": "Ki", "model": "res://assets/characters/anu_v9/scenes/Gohan.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Burst Striker", "element": "Ki", "model": "res://assets/characters/anu_v10_rigged/scenes/Gohan.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 230, "base_atk": 44, "base_def": 18, "base_spd": 92,
 			"growth_hp": 15.0, "growth_atk": 3.2, "growth_def": 1.4, "growth_spd": 1.3,
 			"color": Color(0.56, 0.24, 0.88),
@@ -277,7 +277,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_PICCOLO", "name": "Piccolo", "title": "Namekian Strategist", "franchise": "Dragon Ball Z",
-			"role": "Tactician / Tank", "element": "Namekian Ki", "model": "res://assets/characters/anu_v9/scenes/Piccolo.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Tactician / Tank", "element": "Namekian Ki", "model": "res://assets/characters/anu_v10_rigged/scenes/Piccolo.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 245, "base_atk": 39, "base_def": 21, "base_spd": 88,
 			"growth_hp": 16.0, "growth_atk": 2.7, "growth_def": 1.7, "growth_spd": 1.1,
 			"color": Color(0.20, 0.72, 0.34),
@@ -288,7 +288,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_FRIEZA", "name": "Frieza", "title": "Emperor of Universe 7", "franchise": "Dragon Ball Z",
-			"role": "Tyrant", "element": "Death Ki", "model": "res://assets/characters/anu_v9/scenes/Frieza.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Tyrant", "element": "Death Ki", "model": "res://assets/characters/anu_v10_rigged/scenes/Frieza.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 240, "base_atk": 45, "base_def": 19, "base_spd": 96,
 			"growth_hp": 15.0, "growth_atk": 3.2, "growth_def": 1.4, "growth_spd": 1.4,
 			"color": Color(0.68, 0.24, 0.88),
@@ -299,7 +299,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_TRUNKS", "name": "Future Trunks", "title": "Time-Traveling Swordsman", "franchise": "Dragon Ball Z",
-			"role": "Swordsman", "element": "Ki / Steel", "model": "res://assets/characters/anu_v9/scenes/Future_Trunks.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Swordsman", "element": "Ki / Steel", "model": "res://assets/characters/anu_v10_rigged/scenes/Future_Trunks.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 225, "base_atk": 42, "base_def": 18, "base_spd": 95,
 			"growth_hp": 14.5, "growth_atk": 3.0, "growth_def": 1.4, "growth_spd": 1.4,
 			"color": Color(0.62, 0.52, 0.96),
@@ -310,7 +310,7 @@ static func get_characters() -> Array:
 		},
 		{
 			"id": "CHAR_A18", "name": "Android 18", "title": "Infinite Energy Android", "franchise": "Dragon Ball Z",
-			"role": "Tank / Striker", "element": "Cyber Ki", "model": "res://assets/characters/anu_v9/scenes/Android_18.tscn", "has_custom_model": true, "rigged": false, "priority": false,
+			"role": "Tank / Striker", "element": "Cyber Ki", "model": "res://assets/characters/anu_v10_rigged/scenes/Android_18.tscn", "has_custom_model": true, "rigged": true, "priority": false,
 			"base_hp": 230, "base_atk": 39, "base_def": 21, "base_spd": 91,
 			"growth_hp": 15.0, "growth_atk": 2.8, "growth_def": 1.7, "growth_spd": 1.2,
 			"color": Color(0.20, 0.64, 0.98),
@@ -366,7 +366,7 @@ static func get_enemies() -> Dictionary:
 			"color": Color(0.24, 0.68, 0.92), "move": "Lightning Blade Test", "fx": "chidori"
 		},
 		"EN_GAARA": {
-			"id": "EN_GAARA", "name": "Gaara (Chunin Exam)", "franchise": "Naruto", "model": "res://assets/characters/anu_v9/scenes/Gaara.tscn",
+			"id": "EN_GAARA", "name": "Gaara (Chunin Exam)", "franchise": "Naruto", "model": "res://assets/characters/anu_v10_rigged/scenes/Gaara.tscn",
 			"archetype": "DEFENSIVE", "hp": 275, "atk": 28, "def": 22, "spd": 80, "xp": 260,
 			"color": Color(0.84, 0.42, 0.24), "move": "Sand Burial", "fx": "gatling"
 		},
@@ -382,24 +382,24 @@ static func get_enemies() -> Dictionary:
 			"color": Color(0.68, 0.92, 1.0), "move": "Crystal Ice Needles", "fx": "slash"
 		},
 		"EN_ITACHI": {
-			"id": "EN_ITACHI", "name": "Itachi Uchiha", "franchise": "Naruto", "model": "res://assets/characters/anu_v9/scenes/Itachi.tscn",
+			"id": "EN_ITACHI", "name": "Itachi Uchiha", "franchise": "Naruto", "model": "res://assets/characters/anu_v10_rigged/scenes/Itachi.tscn",
 			"archetype": "ELITE", "hp": 340, "atk": 36, "def": 18, "spd": 98, "xp": 370,
 			"color": Color(0.86, 0.14, 0.18), "move": "Tsukuyomi Amaterasu", "fx": "beam"
 		},
 
 		# --- DRAGON BALL Z ENEMIES & MULTI-PHASE BOSSES ---
 		"EN_VEGETA": {
-			"id": "EN_VEGETA", "name": "Vegeta (Saiyan)", "franchise": "Dragon Ball Z", "model": "res://assets/characters/anu_v9/scenes/Vegeta.tscn",
+			"id": "EN_VEGETA", "name": "Vegeta (Saiyan)", "franchise": "Dragon Ball Z", "model": "res://assets/characters/anu_v10_rigged/scenes/Vegeta.tscn",
 			"archetype": "RANGED", "hp": 320, "atk": 35, "def": 18, "spd": 92, "xp": 360,
 			"color": Color(0.18, 0.38, 0.95), "move": "Galick Gun", "fx": "beam"
 		},
 		"EN_A18": {
-			"id": "EN_A18", "name": "Android 18", "franchise": "Dragon Ball Z", "model": "res://assets/characters/anu_v9/scenes/Android_18.tscn",
+			"id": "EN_A18", "name": "Android 18", "franchise": "Dragon Ball Z", "model": "res://assets/characters/anu_v10_rigged/scenes/Android_18.tscn",
 			"archetype": "FAST", "hp": 310, "atk": 33, "def": 19, "spd": 93, "xp": 380,
 			"color": Color(0.20, 0.64, 0.98), "move": "Infinity Power Blitz", "fx": "beam"
 		},
 		"EN_FRIEZA": {
-			"id": "EN_FRIEZA", "name": "Frieza (Final Form)", "franchise": "Dragon Ball Z", "model": "res://assets/characters/anu_v9/scenes/Frieza.tscn",
+			"id": "EN_FRIEZA", "name": "Frieza (Final Form)", "franchise": "Dragon Ball Z", "model": "res://assets/characters/anu_v10_rigged/scenes/Frieza.tscn",
 			"archetype": "BOSS", "hp": 380, "atk": 38, "def": 19, "spd": 95, "xp": 480,
 			"color": Color(0.68, 0.24, 0.88), "move": "Emperor Death Beam", "fx": "beam",
 			"phase2": {"hp_ratio": 0.50, "name": "100% FULL POWER FRIEZA!", "line": "Frieza unleashes violet lightning: 'Planet Namek will be dust!'", "move": "Death Ball Supernova", "power": 1.82, "fx": "beam", "aura": Color(0.86, 0.28, 1.0)}
@@ -606,26 +606,26 @@ static func get_npcs() -> Array:
 	return [
 		# NEXUS HUB
 		{"id": "NPC_TRAINER",       "name": "Nexus Sparring Bot",     "model": "enemy_buggy",  "location": "LOC_NEXUS",       "pos": Vector3(-11.0, 0, -9.0), "type": "QUEST", "quest_id": "QST_NEX_TRAIN"},
-		{"id": "NPC_VEGETA",        "name": "Vegeta (Crossover)",     "model": "res://assets/characters/anu_v9/scenes/Vegeta.tscn",  "location": "LOC_NEXUS",       "pos": Vector3(0.0, 0, -10.0),  "type": "QUEST", "quest_id": "QST_CROSS_FINAL"},
-		{"id": "MG_QUIZ",           "name": "Grand Line Anime Quiz",  "model": "res://assets/characters/anu_v9/scenes/Nami.tscn",    "location": "LOC_NEXUS",       "pos": Vector3(11.0, 0, 9.0),   "type": "MINIGAME_QUIZ"},
+		{"id": "NPC_VEGETA",        "name": "Vegeta (Crossover)",     "model": "res://assets/characters/anu_v10_rigged/scenes/Vegeta.tscn",  "location": "LOC_NEXUS",       "pos": Vector3(0.0, 0, -10.0),  "type": "QUEST", "quest_id": "QST_CROSS_FINAL"},
+		{"id": "MG_QUIZ",           "name": "Grand Line Anime Quiz",  "model": "res://assets/characters/anu_v10_rigged/scenes/Nami.tscn",    "location": "LOC_NEXUS",       "pos": Vector3(11.0, 0, 9.0),   "type": "MINIGAME_QUIZ"},
 		# ONE PIECE WORLDS
-		{"id": "NPC_FOOSHA_SHANKS", "name": "Shanks (Party's Bar)",   "model": "res://assets/characters/anu_v9/scenes/Shanks.tscn",    "location": "LOC_OP_FOOSHA",   "pos": Vector3(-4.0, 0, 4.0),   "type": "QUEST", "quest_id": "QST_OP_FOOSHA"},
+		{"id": "NPC_FOOSHA_SHANKS", "name": "Shanks (Party's Bar)",   "model": "res://assets/characters/anu_v10_rigged/scenes/Shanks.tscn",    "location": "LOC_OP_FOOSHA",   "pos": Vector3(-4.0, 0, 4.0),   "type": "QUEST", "quest_id": "QST_OP_FOOSHA"},
 		{"id": "NPC_SHELLS_ZORO",   "name": "Zoro (Execution Yard)",  "model": "hero_zoro",    "location": "LOC_OP_SHELLS",   "pos": Vector3(0.0, 0, -3.5),   "type": "QUEST", "quest_id": "QST_OP_SHELLS"},
 		{"id": "NPC_ZORO",          "name": "Roronoa Zoro",           "model": "hero_zoro",    "location": "LOC_OP_ARLONG",   "pos": Vector3(-7.0, 0, 5.0),   "type": "QUEST", "quest_id": "QST_OP_1"},
-		{"id": "NPC_NAMI",          "name": "Nami",                   "model": "res://assets/characters/anu_v9/scenes/Nami.tscn",    "location": "LOC_OP_ARLONG",   "pos": Vector3(6.5, 0, -5.0),   "type": "QUEST", "quest_id": "QST_OP_2"},
-		{"id": "NPC_ALABASTA_LAW",  "name": "Trafalgar Law",          "model": "res://assets/characters/anu_v9/scenes/Trafalgar_Law.tscn",    "location": "LOC_OP_ALABASTA", "pos": Vector3(0.0, 0, -8.0),   "type": "QUEST", "quest_id": "QST_OP_ALABASTA"},
-		{"id": "NPC_WANO_WB",       "name": "Whitebeard (Wano)",      "model": "res://assets/characters/anu_v9/scenes/Whitebeard.tscn",    "location": "LOC_OP_WANO",     "pos": Vector3(0.0, 0, -8.0),   "type": "QUEST", "quest_id": "QST_OP_WANO"},
+		{"id": "NPC_NAMI",          "name": "Nami",                   "model": "res://assets/characters/anu_v10_rigged/scenes/Nami.tscn",    "location": "LOC_OP_ARLONG",   "pos": Vector3(6.5, 0, -5.0),   "type": "QUEST", "quest_id": "QST_OP_2"},
+		{"id": "NPC_ALABASTA_LAW",  "name": "Trafalgar Law",          "model": "res://assets/characters/anu_v10_rigged/scenes/Trafalgar_Law.tscn",    "location": "LOC_OP_ALABASTA", "pos": Vector3(0.0, 0, -8.0),   "type": "QUEST", "quest_id": "QST_OP_ALABASTA"},
+		{"id": "NPC_WANO_WB",       "name": "Whitebeard (Wano)",      "model": "res://assets/characters/anu_v10_rigged/scenes/Whitebeard.tscn",    "location": "LOC_OP_WANO",     "pos": Vector3(0.0, 0, -8.0),   "type": "QUEST", "quest_id": "QST_OP_WANO"},
 		# NARUTO WORLDS
 		{"id": "NPC_KAKASHI",       "name": "Kakashi (Bell Test)",    "model": "hero_kakashi", "location": "LOC_NAR_KONOHA",  "pos": Vector3(-10.0, 0, -8.0), "type": "QUEST", "quest_id": "QST_NAR_1"},
-		{"id": "NPC_SASUKE",        "name": "Sasuke (Akatsuki)",      "model": "res://assets/characters/anu_v9/scenes/Sasuke.tscn",  "location": "LOC_NAR_KONOHA",  "pos": Vector3(4.0, 0, -24.0),  "type": "QUEST", "quest_id": "QST_NAR_ITACHI"},
+		{"id": "NPC_SASUKE",        "name": "Sasuke (Akatsuki)",      "model": "res://assets/characters/anu_v10_rigged/scenes/Sasuke.tscn",  "location": "LOC_NAR_KONOHA",  "pos": Vector3(4.0, 0, -24.0),  "type": "QUEST", "quest_id": "QST_NAR_ITACHI"},
 		{"id": "MG_RAMEN",          "name": "Ichiraku Ramen Challenge","model": "hero_naruto", "location": "LOC_NAR_KONOHA",  "pos": Vector3(-18.0, 0, 12.0), "type": "MINIGAME_RAMEN"},
 		{"id": "NPC_ZABUZA_KAKASHI","name": "Kakashi (Great Bridge)", "model": "hero_kakashi", "location": "LOC_NAR_WAVES",   "pos": Vector3(0.0, 0, -4.0),   "type": "QUEST", "quest_id": "QST_NAR_WAVES"},
 		{"id": "NPC_CHUNIN_NARUTO", "name": "Naruto (Chunin Finals)", "model": "hero_naruto",  "location": "LOC_NAR_CHUNIN",  "pos": Vector3(0.0, 0, -8.0),   "type": "QUEST", "quest_id": "QST_NAR_CHUNIN"},
 		# DRAGON BALL Z WORLDS
 		{"id": "NPC_GOKU",          "name": "Son Goku",               "model": "hero_goku",    "location": "LOC_DB_WESTCITY", "pos": Vector3(-8.0, 0, 8.0),   "type": "QUEST", "quest_id": "QST_DBZ_1"},
-		{"id": "NPC_A18",           "name": "Android 18",             "model": "res://assets/characters/anu_v9/scenes/Android_18.tscn",     "location": "LOC_DB_WESTCITY", "pos": Vector3(9.0, 0, -9.0),   "type": "QUEST", "quest_id": "QST_DBZ_2"},
+		{"id": "NPC_A18",           "name": "Android 18",             "model": "res://assets/characters/anu_v10_rigged/scenes/Android_18.tscn",     "location": "LOC_DB_WESTCITY", "pos": Vector3(9.0, 0, -9.0),   "type": "QUEST", "quest_id": "QST_DBZ_2"},
 		{"id": "MG_GRAVITY",        "name": "100x Gravity Training",  "model": "hero_goku",    "location": "LOC_DB_WESTCITY", "pos": Vector3(-14.0, 0, -8.0), "type": "MINIGAME_KI"},
-		{"id": "NPC_NAMEK_GOHAN",   "name": "Son Gohan (Namek)",      "model": "res://assets/characters/anu_v9/scenes/Gohan.tscn",    "location": "LOC_DB_NAMEK",    "pos": Vector3(0.0, 0, -8.0),   "type": "QUEST", "quest_id": "QST_DBZ_NAMEK"}
+		{"id": "NPC_NAMEK_GOHAN",   "name": "Son Gohan (Namek)",      "model": "res://assets/characters/anu_v10_rigged/scenes/Gohan.tscn",    "location": "LOC_DB_NAMEK",    "pos": Vector3(0.0, 0, -8.0),   "type": "QUEST", "quest_id": "QST_DBZ_NAMEK"}
 	]
 
 static func get_portals() -> Array:

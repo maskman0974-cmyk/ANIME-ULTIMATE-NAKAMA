@@ -2,15 +2,17 @@ class_name CombatSequencer
 extends Node
 
 # ==============================================================================
-# REUSABLE 7-STAGE CINEMATIC ATTACK & TRANSFORMATION SEQUENCER (v12)
-# Stages:
-#   1. Preparation   -> charge stance, camera focus, prep VFX & SFX
-#   2. Movement      -> attack-type positioning (melee dash, ranged stance, AoE center)
-#   3. Attack Anim   -> procedural animation (windup, strike, multi-hit flurry)
-#   4. Visual Effect -> franchise-specific VFX from CombatVFX
-#   5. Impact        -> synchronized damage callback, hitstop, camera shake, impact burst
-#   6. Target React  -> knockback slide, recoil tilt, guard bubble / KO tilt
-#   7. Recovery      -> guaranteed smooth return to home slot (zero overlap/stuck)
+# DOKKAN BATTLE 3D ANGLED CINEMATIC ATTACK & K.O. FINISHER SEQUENCER (v14+)
+# Animates EVERY attack in GameDB (all 41+ hero attacks + enemy/Phase 2 moves)
+# with fluid anime fight choreography from a slightly angled 3D perspective:
+#   1. Dokkan Cut-In & Charge-Up (angled low close-up + diagonal banner)
+#   2. Fluid Anime Motion (12 choreographies: Z-vanish, iaijutsu dash-through,
+#      aerial sky-slam, flurry combo, spin vortex, beam cannon, sky summon, etc.)
+#   3. Signature 3D VFX + Multi-Hit Combo Beats
+#   4. Synchronized Impact + Sakuga Hitstop + Flash Frame
+#   5. Dramatic K.O. Finishing Blow Highlight (Blasted INTO the Camera Lens /
+#      Skyward Launch Star-Glint / Crater Obliteration!)
+#   6. Guaranteed Clean Return to Home Slot
 # ==============================================================================
 
 static func play_attack_sequence(
@@ -24,119 +26,437 @@ static func play_attack_sequence(
 	atk: Dictionary,
 	on_impact: Callable,
 	on_complete: Callable,
-	speed_scale := 1.0
+	speed_scale := 1.0,
+	fx_overlay: Control = null
 ) -> void:
 	var a_node: Node3D = attacker["node"]
 	var home_pos: Vector3 = attacker.get("home_pos", a_node.position)
 	var home_rot_y: float = attacker.get("home_rot_y", a_node.rotation.y)
 	var side: String = attacker.get("side", "HERO")
-	var atk_type: String = atk.get("range_type", _infer_range_type(atk))
-	var fx_kind: String = atk.get("fx", "impact")
+	var aid: String = str(atk.get("id", ""))
+	var fx_kind: String = str(atk.get("fx", "punch"))
 	var col: Color = atk.get("color", Color(1.0, 0.72, 0.18))
 	var spd: float = maxf(0.5, speed_scale)
-	var is_finisher: bool = float(atk.get("power", 1.0)) >= 1.95 or (atk.get("target", "SINGLE") == "AOE" or bool(atk.get("aoe", false)))
+	var is_aoe: bool = (atk.get("target", "SINGLE") == "AOE" or bool(atk.get("aoe", false)))
+	var is_ultimate: bool = float(atk.get("power", 1.0)) >= 2.20 or int(atk.get("sp", 0)) >= 48
+	var choreo: String = _get_choreography(aid, fx_kind, is_aoe)
 
 	var primary_target: Dictionary = targets[0] if not targets.is_empty() else {}
-	var t_pos: Vector3 = primary_target["node"].position if not primary_target.is_empty() and is_instance_valid(primary_target["node"]) else (arena_center + Vector3(0, 0, -2.5))
+	var t_pos: Vector3 = primary_target["node"].position if (not primary_target.is_empty() and is_instance_valid(primary_target["node"])) else (arena_center + Vector3(0, 0, -2.5))
 	var target_center: Vector3 = _compute_center(targets, t_pos)
 
-	# --- STAGE 1: PREPARATION ---
+	var dir_to_t: Vector3 = (target_center - home_pos)
+	dir_to_t.y = 0.0
+	if dir_to_t.length() < 0.08:
+		dir_to_t = Vector3(0, 0, -1 if side == "HERO" else 1)
+	var dir_n: Vector3 = dir_to_t.normalized()
+	var side_vec: Vector3 = Vector3(-dir_n.z, 0.0, dir_n.x)
+	var face_yaw: float = atan2(dir_n.x, dir_n.z)
+	var melee_pos: Vector3 = t_pos - dir_n * 1.85
+	var past_pos: Vector3 = t_pos + dir_n * 2.65
+
+	# --- STAGE 1: DOKKAN CUT-IN & CHARGE-UP ---
 	if combat_cam:
-		if (atk.get("target", "SINGLE") == "AOE" or bool(atk.get("aoe", false))):
-			combat_cam.focus_attacker(a_node.global_position, side, true)
-		else:
-			combat_cam.focus_attacker(a_node.global_position, side, is_finisher)
+		combat_cam.focus_cutin(a_node.global_position, side, is_ultimate)
+	if fx_overlay and fx_overlay.has_method("trigger_dokkan_cutin"):
+		var speaker: String = str(attacker.get("data", {}).get("name", ""))
+		fx_overlay.trigger_dokkan_cutin(speaker, str(atk.get("name", "Attack")), col, is_ultimate, (0.95 if is_ultimate else 0.72) / spd)
 	if audio_mgr:
-		if fx_kind in ["beam", "spirit", "rasenshuriken"]:
-			audio_mgr.play_sfx("charge", -6.0)
-		elif fx_kind in ["zap", "chidori"]:
-			audio_mgr.play_sfx("zap", -7.0)
+		if choreo in ["beam_cannon", "sky_summon", "rasengan_charge"]:
+			audio_mgr.play_sfx("charge", -5.0)
+		elif choreo in ["lightning_thrust"]:
+			audio_mgr.play_sfx("zap", -6.0)
 		else:
-			audio_mgr.play_sfx("click", -9.0)
-
-	# Compute movement destination without overlapping target
-	var dest_pos: Vector3 = home_pos
-	if atk_type == "melee" and not primary_target.is_empty():
-		var dir_to_t: Vector3 = (t_pos - home_pos)
-		dir_to_t.y = 0.0
-		if dir_to_t.length() > 0.1:
-			dest_pos = t_pos - dir_to_t.normalized() * 1.95
-	elif atk_type == "aoe":
-		dest_pos = arena_center + Vector3(0.0, 0.0, 2.2 if side == "HERO" else -2.2)
-	elif atk_type == "ranged":
-		var step_dir: Vector3 = (target_center - home_pos)
-		step_dir.y = 0.0
-		if step_dir.length() > 0.1:
-			dest_pos = home_pos + step_dir.normalized() * 1.25
-
-	var face_vec: Vector3 = target_center - dest_pos
-	var face_yaw: float = atan2(face_vec.x, face_vec.z)
+			audio_mgr.play_sfx("click", -8.0)
 
 	var tw := host.create_tween()
-	# Stage 1: Prep windup crouch/tilt
-	tw.tween_property(a_node, "scale", Vector3(1.06, 0.90, 1.06), 0.14 / spd)
-	tw.parallel().tween_property(a_node, "rotation:y", face_yaw, 0.14 / spd)
+	var combat_clip: String = CharAnimController.pick_combat_clip(a_node, atk, choreo)
+	CharAnimController.set_expression(a_node, "expr_determined", 1.0)
+	CharAnimController.play_clip(a_node, combat_clip, 0.08, true, spd)
+	# Heroic crouch / squash charge-up
+	tw.tween_property(a_node, "scale", Vector3(1.10, 0.86, 1.10), 0.14 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(a_node, "rotation:y", face_yaw, 0.12 / spd)
 
-	# --- STAGE 2: MOVEMENT ---
-	tw.tween_property(a_node, "position", dest_pos, (0.24 if atk_type == "melee" else 0.16) / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
+	# --- STAGE 2 & 3: FLUID ANIME CHOREOGRAPHY (12 DISTINCT FIGHT STYLES) ---
+	match choreo:
+		"z_vanish_combo":
+			# Dokkan Z-Vanish: Vanish -> Strike Left -> Vanish Above -> Blazing Dive Smash!
+			var flank_pos := t_pos + side_vec * 2.1 - dir_n * 0.9
+			var sky_pos := t_pos + Vector3(0.0, 3.6, 0.0) - dir_n * 1.4
+			tw.tween_callback(func():
+				if is_instance_valid(a_node):
+					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, a_node.rotation.y, col)
+				if combat_cam: combat_cam.focus_dash_track(home_pos, t_pos, side)
+			)
+			tw.tween_property(a_node, "position", flank_pos, 0.10 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "scale", Vector3(0.92, 1.12, 0.92), 0.08 / spd)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.32, 0.08 / spd)
+			tw.tween_callback(func():
+				if is_instance_valid(a_node):
+					CombatVFX.spawn_impact_burst(host, arena_root, t_pos, col, 0.85)
+					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, a_node.rotation.y, col)
+				if fx_overlay and fx_overlay.has_method("trigger_combo_hit"): fx_overlay.trigger_combo_hit(2)
+				if audio_mgr: audio_mgr.play_sfx("hit", -5.0)
+				if combat_cam: combat_cam.focus_aerial(t_pos, 3.8)
+			)
+			tw.tween_property(a_node, "position", sky_pos, 0.11 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.55, 0.10 / spd)
+			tw.tween_property(a_node, "position", melee_pos, 0.13 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.10 / spd)
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_impact(t_pos, true)
+				if fx_overlay and fx_overlay.has_method("trigger_combo_hit"): fx_overlay.trigger_combo_hit(3)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+			)
 
-	# --- STAGE 3 & 4: ATTACK ANIMATION + FRANCHISE VFX ---
-	tw.tween_callback(func():
-		if not is_instance_valid(a_node): return
-		# Camera shift for AoE / Beam / Melee strike
-		if combat_cam:
-			if (atk.get("target", "SINGLE") == "AOE" or bool(atk.get("aoe", false))):
-				combat_cam.focus_wide_aoe(arena_center)
-			elif fx_kind in ["beam", "galick", "final_flash", "spirit"]:
-				combat_cam.focus_beam(a_node.global_position, target_center)
+		"iaijutsu_dash":
+			# Blinding Anime Sword Dash-Through -> Brief Pause -> Delayed Slash Detonation!
+			tw.tween_callback(func():
+				if is_instance_valid(a_node):
+					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, a_node.rotation.y, col)
+				if combat_cam: combat_cam.focus_dash_track(home_pos, past_pos, side)
+			)
+			tw.tween_property(a_node, "rotation:x", 0.42, 0.08 / spd)
+			tw.parallel().tween_property(a_node, "scale", Vector3(0.88, 1.08, 1.25), 0.08 / spd)
+			tw.tween_property(a_node, "position", past_pos, 0.16 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			tw.tween_callback(func():
+				if is_instance_valid(a_node):
+					CombatVFX.spawn_afterimage(host, arena_root, t_pos, face_yaw, col)
+				if combat_cam: combat_cam.focus_impact(target_center, is_ultimate)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, home_pos, target_center, atk, fx_kind, col)
+			)
+			tw.tween_property(a_node, "scale", Vector3.ONE, 0.08 / spd)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.0, 0.10 / spd)
+			tw.tween_interval(0.14 / spd)
+
+		"sky_slam":
+			# High Aerial Leap (Camera Tilts Up!) -> Hang Charge -> Vertical Meteor Slam!
+			var apex := target_center + Vector3(0.0, 5.2, 0.0) - dir_n * 1.2
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_aerial(target_center, 5.4)
+				if is_instance_valid(a_node):
+					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, face_yaw, col)
+			)
+			tw.tween_property(a_node, "position", apex, 0.24 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "scale", Vector3(0.92, 1.18, 0.92), 0.18 / spd)
+			tw.parallel().tween_property(a_node, "rotation:x", -0.35, 0.18 / spd)
+			tw.tween_callback(func():
+				_spawn_signature_vfx(host, arena_root, audio_mgr, apex, target_center, atk, fx_kind, col)
+			)
+			tw.tween_interval(0.14 / spd)
+			tw.tween_property(a_node, "position", melee_pos, 0.16 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.48, 0.14 / spd)
+			tw.parallel().tween_property(a_node, "scale", Vector3(1.16, 0.85, 1.16), 0.14 / spd)
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_impact(target_center, true)
+			)
+
+		"flurry_rush":
+			# High-Speed Multi-Hit Anime Rush (4 rapid combo beats with micro-shakes!)
+			tw.tween_callback(func():
+				if is_instance_valid(a_node):
+					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, face_yaw, col)
+				if combat_cam: combat_cam.focus_dash_track(home_pos, t_pos, side)
+			)
+			tw.tween_property(a_node, "position", melee_pos, 0.17 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
+			for beat in range(3):
+				var b_idx := beat + 1
+				var jit := side_vec * (0.45 if beat % 2 == 0 else -0.45)
+				tw.tween_property(a_node, "position", melee_pos + jit, 0.06 / spd)
+				tw.parallel().tween_property(a_node, "rotation:x", 0.34 if beat % 2 == 0 else -0.15, 0.06 / spd)
+				tw.tween_callback(func():
+					CombatVFX.spawn_impact_burst(host, arena_root, t_pos + Vector3(randf_range(-0.35, 0.35), randf_range(0.0, 0.5), 0), col, 0.72)
+					if fx_overlay and fx_overlay.has_method("trigger_combo_hit"): fx_overlay.trigger_combo_hit(b_idx + 1)
+					if combat_cam: combat_cam.add_shake(0.26)
+					if audio_mgr: audio_mgr.play_sfx("hit", -6.0)
+				)
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_impact(target_center, is_ultimate)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+			)
+			tw.tween_interval(0.12 / spd)
+
+		"spin_vortex":
+			# 720-degree Spinning Aerial Kick / Dragon Twister Vortex!
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_dash_track(home_pos, t_pos, side)
+			)
+			tw.tween_property(a_node, "position", melee_pos + Vector3(0, 1.25, 0), 0.18 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "rotation:y", face_yaw + TAU * 2.0, 0.34 / spd)
+			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_impact(target_center, is_ultimate)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+			)
+			tw.tween_property(a_node, "position:y", home_pos.y, 0.14 / spd)
+
+		"lightning_thrust":
+			# Low Lightning Charge -> Instant Blink-Thrust Piercing Strike!
+			tw.tween_callback(func():
+				CombatVFX.spawn_lightning_strike(host, arena_root, a_node.position, col, false)
+			)
+			tw.tween_interval(0.14 / spd)
+			tw.tween_callback(func():
+				if is_instance_valid(a_node):
+					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, face_yaw, col)
+				if combat_cam: combat_cam.focus_dash_track(home_pos, t_pos, side)
+			)
+			tw.tween_property(a_node, "position", melee_pos, 0.11 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.38, 0.10 / spd)
+			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.10 / spd)
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_impact(target_center, true)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+			)
+			tw.tween_interval(0.14 / spd)
+
+		"beam_cannon":
+			# Classic Dokkan 3-Beat Beam Sequence: Charge Stance -> Step-In Thrust -> 3/4 Diagonal Beam Sweep!
+			var step_pos := home_pos + dir_n * 1.35
+			tw.tween_property(a_node, "rotation:x", -0.18, 0.16 / spd)
+			tw.tween_property(a_node, "position", step_pos, 0.14 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.24, 0.12 / spd)
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_beam(a_node.global_position, target_center, side)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+			)
+			tw.tween_interval(0.34 / spd)
+
+		"sky_summon":
+			# Dramatic Charge Cut-In -> Camera Pans High/Wide as Sky Phenomenon Crashes Down!
+			var cast_pos := home_pos + dir_n * 0.95
+			tw.tween_property(a_node, "position", cast_pos, 0.16 / spd)
+			tw.parallel().tween_property(a_node, "scale", Vector3(1.06, 1.06, 1.06), 0.16 / spd)
+			tw.parallel().tween_property(a_node, "rotation:x", -0.22, 0.16 / spd)
+			tw.tween_callback(func():
+				if combat_cam:
+					if aid in ["ATK_SPIRIT_BOMB", "ATK_METEOR_DROP", "ATK_INDRA_ARROW", "ATK_ZEUS_TEMP", "ATK_CLIMA_BOLT"]:
+						combat_cam.focus_aerial(target_center, 5.2)
+					else:
+						combat_cam.focus_wide_aoe(arena_center)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+			)
+			tw.tween_interval(0.36 / spd)
+			tw.tween_property(a_node, "scale", Vector3.ONE, 0.10 / spd)
+
+		"rasengan_charge":
+			# Close-up Chakra Sphere Charge -> High-Speed Dash Slam (or Aerial Shuriken Throw)!
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_dash_track(home_pos, t_pos, side)
+			)
+			if aid == "ATK_RASENSHUR":
+				var leap_pos := home_pos + dir_n * 1.8 + Vector3(0, 2.2, 0)
+				tw.tween_property(a_node, "position", leap_pos, 0.18 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+				tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
+				tw.tween_callback(func():
+					if combat_cam: combat_cam.focus_wide_aoe(arena_center)
+					_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+				)
+				tw.tween_interval(0.32 / spd)
 			else:
-				combat_cam.focus_impact(target_center, is_finisher)
-		_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
-	)
-	# Procedural attack lunge / flurry pose
-	tw.tween_property(a_node, "rotation:x", 0.28, 0.10 / spd)
-	tw.tween_interval((0.26 if fx_kind in ["beam", "galick", "final_flash", "spirit", "rasenshuriken"] else 0.14) / spd)
+				tw.tween_property(a_node, "position", melee_pos, 0.18 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+				tw.parallel().tween_property(a_node, "rotation:x", 0.34, 0.14 / spd)
+				tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
+				tw.tween_callback(func():
+					if combat_cam: combat_cam.focus_impact(target_center, true)
+					_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+				)
+				tw.tween_interval(0.20 / spd)
 
-	# --- STAGE 5 & 6: IMPACT (SYNCHRONIZED DAMAGE) + TARGET REACTION ---
+		"clone_assault":
+			# Mid-Arena Leap + 6 Shadow Clones Rushing From All Angles!
+			var mid_pos := arena_center + Vector3(0.0, 0.0, 2.0 if side == "HERO" else -2.0)
+			tw.tween_property(a_node, "position", mid_pos + Vector3(0, 1.4, 0), 0.16 / spd)
+			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_wide_aoe(arena_center)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, mid_pos, target_center, atk, fx_kind, col)
+				if fx_overlay and fx_overlay.has_method("trigger_combo_hit"): fx_overlay.trigger_combo_hit(6)
+			)
+			tw.tween_property(a_node, "position", mid_pos, 0.16 / spd)
+			tw.tween_interval(0.20 / spd)
+
+		"barrage_volley":
+			# Agile Step-In + Rapid Multi-Projectile / Laser / Tremor Barrage!
+			var cast_pos := home_pos + dir_n * 1.15
+			tw.tween_property(a_node, "position", cast_pos, 0.14 / spd)
+			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.18, 0.12 / spd)
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_beam(a_node.global_position, target_center, side)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+				if fx_overlay and fx_overlay.has_method("trigger_combo_hit"): fx_overlay.trigger_combo_hit(5)
+			)
+			tw.tween_interval(0.28 / spd)
+
+		_:
+			# "rubber_stretch" / crisp melee strike
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_dash_track(home_pos, t_pos, side)
+			)
+			tw.tween_property(a_node, "position", melee_pos if aid != "ATK_GUM_PISTOL" else (home_pos + dir_n * 1.5), 0.18 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.30, 0.12 / spd)
+			tw.tween_callback(func():
+				if combat_cam: combat_cam.focus_impact(target_center, is_ultimate)
+				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+			)
+			tw.tween_interval(0.16 / spd)
+
+	# --- STAGE 4 & 5: SYNCHRONIZED IMPACT + SAKUGA HITSTOP + K.O. FINISHER HIGHLIGHT ---
+	var ko_extra_hold := {"extra": 0.0}
 	tw.tween_callback(func():
+		# Track who was alive BEFORE damage so we detect fresh K.O.s accurately!
+		var alive_before: Dictionary = {}
+		for tgt in targets:
+			alive_before[tgt] = int(tgt.get("hp", 1)) > 0
+
 		if on_impact.is_valid():
 			on_impact.call()
+
+		var freshly_ko: Array = []
+		for tgt in targets:
+			if bool(alive_before.get(tgt, false)) and int(tgt.get("hp", 0)) <= 0:
+				freshly_ko.append(tgt)
+
+		var any_ko: bool = not freshly_ko.is_empty()
 		if combat_cam:
-			combat_cam.add_shake(0.85 if is_finisher else 0.45)
+			combat_cam.trigger_hitstop(0.16 if any_ko else (0.10 if is_ultimate else 0.05))
+			combat_cam.add_shake(1.0 if any_ko else (0.85 if is_ultimate else 0.48))
+		if fx_overlay and fx_overlay.has_method("trigger_flash"):
+			fx_overlay.trigger_flash(Color.WHITE if any_ko else col.lightened(0.45), 0.24 if any_ko else 0.14)
+
 		if audio_mgr:
-			if fx_kind in ["slash", "onigiri", "sanzen"]:
-				audio_mgr.play_sfx("slash", -4.0)
-			elif fx_kind in ["beam", "galick", "final_flash", "spirit"]:
-				audio_mgr.play_sfx("beam", -4.0)
-			elif fx_kind in ["zap", "chidori"]:
-				audio_mgr.play_sfx("zap", -4.0)
+			if choreo in ["iaijutsu_dash", "spin_vortex"]:
+				audio_mgr.play_sfx("slash", -3.0)
+			elif choreo in ["beam_cannon", "sky_summon"]:
+				audio_mgr.play_sfx("beam", -3.0)
+			elif choreo in ["lightning_thrust"]:
+				audio_mgr.play_sfx("zap", -3.0)
 			else:
-				audio_mgr.play_sfx("hit", -3.0)
+				audio_mgr.play_sfx("hit", -2.5)
+			if any_ko:
+				audio_mgr.play_sfx("boss_roar", -6.0)
+
+		var ko_style := _pick_ko_style(choreo)
+		var killer_name: String = str(attacker.get("data", {}).get("name", "Hero"))
+
 		for tgt in targets:
 			if not is_instance_valid(tgt["node"]): continue
 			var tn: Node3D = tgt["node"]
-			CombatVFX.spawn_impact_burst(host, arena_root, tn.position, col, 1.45 if is_finisher else 1.0)
-			_play_target_hit_reaction(host, tn, dest_pos, int(tgt.get("hp", 1)) <= 0, spd)
+			var is_ko: bool = int(tgt.get("hp", 1)) <= 0
+			if is_ko and freshly_ko.has(tgt):
+				CombatVFX.spawn_ko_shockwave(host, arena_root, tn.position, col)
+				var victim_name: String = str(tgt.get("data", {}).get("name", "Enemy"))
+				_play_ko_finisher(host, arena_root, combat_cam, fx_overlay, tn, a_node.position, ko_style, killer_name, victim_name, col, spd)
+				ko_extra_hold["extra"] = 0.72
+			else:
+				CombatVFX.spawn_impact_burst(host, arena_root, tn.position, col, 1.45 if is_ultimate else 1.0)
+				_play_target_hit_reaction(host, tn, a_node.position, is_ko, spd)
 	)
 
-	# Hitstop + reaction window
-	tw.tween_interval(0.28 / spd)
+	# Reaction / K.O. dramatic showcase window
+	tw.tween_interval((0.46 if is_ultimate else 0.34) / spd)
+	tw.tween_callback(func():
+		if float(ko_extra_hold["extra"]) > 0.0:
+			var t_ko := host.get_tree().create_timer(float(ko_extra_hold["extra"]) / spd)
+			t_ko.timeout.connect(func():
+				_recover_attacker(host, a_node, home_pos, home_rot_y, combat_cam, on_complete, spd)
+			)
+		else:
+			_recover_attacker(host, a_node, home_pos, home_rot_y, combat_cam, on_complete, spd)
+	)
 
-	# --- STAGE 7: GUARANTEED RECOVERY TO HOME SLOT ---
+static func _recover_attacker(
+	host: Node,
+	a_node: Node3D,
+	home_pos: Vector3,
+	home_rot_y: float,
+	combat_cam: CombatCamera,
+	on_complete: Callable,
+	spd: float
+) -> void:
+	if not is_instance_valid(a_node):
+		if combat_cam: combat_cam.set_overview(5.0)
+		if on_complete.is_valid(): on_complete.call()
+		return
+	var tw := host.create_tween()
 	tw.tween_property(a_node, "rotation:x", 0.0, 0.12 / spd)
-	tw.parallel().tween_property(a_node, "position", home_pos, 0.24 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	tw.parallel().tween_property(a_node, "rotation:y", home_rot_y, 0.20 / spd)
+	tw.parallel().tween_property(a_node, "position", home_pos, 0.22 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tw.parallel().tween_property(a_node, "rotation:y", home_rot_y, 0.18 / spd)
+	tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.14 / spd)
 	tw.tween_callback(func():
 		if is_instance_valid(a_node):
 			a_node.position = home_pos
 			a_node.rotation = Vector3(0.0, home_rot_y, 0.0)
 			a_node.scale = Vector3.ONE
+			CharAnimController.set_expression(a_node, "neutral", 0.0)
+			CharAnimController.play_clip(a_node, "idle", 0.14)
 		if combat_cam:
-			combat_cam.set_overview(5.2)
+			combat_cam.set_overview(5.0)
 		if on_complete.is_valid():
 			on_complete.call()
 	)
+
+# --- DRAMATIC K.O. FINISHING BLOW HIGHLIGHTS (CAMERA SMASH / SKY LAUNCH / CRATER BLAST) ---
+static func _play_ko_finisher(
+	host: Node,
+	arena_root: Node3D,
+	combat_cam: CombatCamera,
+	fx_overlay: Control,
+	tn: Node3D,
+	from_pos: Vector3,
+	style: String,
+	killer_name: String,
+	victim_name: String,
+	col: Color,
+	spd: float
+) -> void:
+	var orig_pos: Vector3 = tn.position
+	CharAnimController.play_clip(tn, "knockdown", 0.05, true, spd)
+	if fx_overlay and fx_overlay.has_method("trigger_ko_finish"):
+		fx_overlay.trigger_ko_finish(style, killer_name, victim_name, col, 1.35 / spd)
+
+	var tw := host.create_tween()
+	if style == "camera_smash":
+		# Highlight: Enemy is BLASTED STRAIGHT TOWARD THE CAMERA LENS with tumbling spin!
+		var cam_pos := orig_pos + Vector3(1.5, 1.38, 5.2)
+		if combat_cam:
+			cam_pos = combat_cam.focus_ko_camera_smash(tn.global_position)
+		var smash_dest := cam_pos - Vector3(0.15, 0.45, 0.95)
+		tw.tween_property(tn, "position", smash_dest, 0.28 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_property(tn, "rotation", Vector3(-3.8, 4.6, 2.4), 0.28 / spd)
+		tw.tween_callback(func():
+			if combat_cam:
+				combat_cam.trigger_hitstop(0.14)
+				combat_cam.add_shake(1.0)
+			if is_instance_valid(tn):
+				CombatVFX.spawn_impact_burst(host, arena_root, tn.position, Color.WHITE, 1.35)
+		)
+		# Slide down off-lens after slamming into the camera!
+		tw.tween_property(tn, "position:y", orig_pos.y - 1.2, 0.42 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	elif style == "sky_launch":
+		# Highlight: Sent spiraling diagonally into the sky with star-glint!
+		if combat_cam:
+			combat_cam.focus_ko_sky_launch(tn.global_position)
+		var sky_dest := orig_pos + Vector3(-5.5, 14.5, -9.5)
+		tw.tween_property(tn, "position", sky_dest, 0.58 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(tn, "rotation", Vector3(6.2, 8.4, -4.5), 0.58 / spd)
+		tw.parallel().tween_property(tn, "scale", Vector3.ONE * 0.12, 0.58 / spd)
+	else:
+		# Highlight: Crater obliteration slam with heavy recoil!
+		var kb_dir: Vector3 = (orig_pos - from_pos)
+		kb_dir.y = 0.0
+		if kb_dir.length() < 0.05: kb_dir = Vector3(0, 0, -1)
+		var crater_pos := orig_pos + kb_dir.normalized() * 3.8 + Vector3(0, -0.32, 0)
+		tw.tween_property(tn, "position", crater_pos, 0.24 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(tn, "rotation:x", -1.52, 0.24 / spd)
+		tw.tween_callback(func():
+			if combat_cam: combat_cam.add_shake(0.95)
+			CombatVFX.spawn_ko_shockwave(host, arena_root, crater_pos, col)
+		)
 
 static func play_transformation_sequence(
 	host: Node,
@@ -151,20 +471,25 @@ static func play_transformation_sequence(
 	var col: Color = tf_data.get("aura", tf_data.get("color", Color(1.0, 0.85, 0.15)))
 	var with_bolts: bool = str(tf_data.get("name", "")).contains("Super Saiyan") or str(tf_data.get("name", "")).contains("Gear 5") or str(tf_data.get("name", "")).contains("Blue")
 
+	CharAnimController.play_clip(node, "victory", 0.08, true)
+	CharAnimController.set_expression(node, "expr_angry", 1.0)
 	if combat_cam:
-		combat_cam.start_transform_orbit(node.global_position, 4.0, 1.9)
-		combat_cam.add_shake(0.55)
+		combat_cam.start_transform_orbit(node.global_position, 3.8, 1.75)
+		combat_cam.add_shake(0.65)
 	if audio_mgr:
 		audio_mgr.play_sfx("transform", -4.0)
 
 	CombatVFX.attach_aura(node, col, with_bolts)
-	CombatVFX.spawn_impact_burst(host, arena_root, node.position, col, 1.55)
+	CombatVFX.spawn_ko_shockwave(host, arena_root, node.position, col)
 
 	var tw := host.create_tween()
-	tw.tween_property(node, "scale", Vector3(1.12, 1.12, 1.12), 0.30).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(node, "scale", Vector3(1.14, 1.14, 1.14), 0.30).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(0.55)
 	tw.tween_property(node, "scale", Vector3.ONE, 0.18)
 	tw.tween_callback(func():
+		if is_instance_valid(node):
+			CharAnimController.set_expression(node, "neutral", 0.0)
+			CharAnimController.play_clip(node, "idle", 0.14)
 		if combat_cam:
 			combat_cam.set_overview(5.0)
 		if on_complete.is_valid():
@@ -173,79 +498,169 @@ static func play_transformation_sequence(
 
 static func _play_target_hit_reaction(host: Node, tn: Node3D, from_pos: Vector3, is_ko: bool, spd: float) -> void:
 	var orig_pos: Vector3 = tn.position
+	CharAnimController.play_clip(tn, "knockdown" if is_ko else "hit_react", 0.05, true, spd)
 	var kb_dir: Vector3 = (orig_pos - from_pos)
 	kb_dir.y = 0.0
 	if kb_dir.length() < 0.05: kb_dir = Vector3(0, 0, -1)
-	kb_dir = kb_dir.normalized() * 0.55
+	kb_dir = kb_dir.normalized() * 0.65
 
 	var tw := host.create_tween()
 	tw.tween_property(tn, "position", orig_pos + kb_dir, 0.09 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(tn, "rotation:x", -0.32, 0.09 / spd)
+	tw.parallel().tween_property(tn, "rotation:x", -0.36, 0.09 / spd)
 	if is_ko:
-		tw.tween_property(tn, "rotation:x", -1.45, 0.28 / spd)
+		tw.tween_property(tn, "rotation:x", -1.48, 0.28 / spd)
 		tw.parallel().tween_property(tn, "position:y", orig_pos.y - 0.35, 0.28 / spd)
 	else:
 		tw.tween_property(tn, "position", orig_pos, 0.18 / spd)
 		tw.parallel().tween_property(tn, "rotation:x", 0.0, 0.18 / spd)
+		tw.tween_callback(func():
+			if is_instance_valid(tn):
+				CharAnimController.play_clip(tn, "idle", 0.12)
+		)
+
+static func _pick_ko_style(choreo: String) -> String:
+	match choreo:
+		"z_vanish_combo", "flurry_rush", "iaijutsu_dash", "rubber_stretch", "lightning_thrust", "rasengan_charge":
+			return "camera_smash"
+		"spin_vortex", "clone_assault":
+			return "sky_launch"
+		_:
+			return "crater_blast"
+
+static func _get_choreography(aid: String, fx: String, is_aoe: bool) -> String:
+	match aid:
+		"ATK_GUM_PISTOL":
+			return "rubber_stretch"
+		"ATK_GUM_GATLING", "ATK_TAIJUTSU", "ATK_METEOR":
+			return "flurry_rush"
+		"ATK_RED_HAWK", "ATK_KAIOKEN":
+			return "z_vanish_combo"
+		"ATK_BAJRANG", "ATK_CHERRY_SMASH":
+			return "sky_slam"
+		"ATK_ONI_GIRI", "ATK_3000_WORLDS", "ATK_ASHURA", "ATK_KUSANAGI", "ATK_DIVINE_DEP":
+			return "iaijutsu_dash"
+		"ATK_TATSUMAKI", "ATK_DIABLE":
+			return "spin_vortex"
+		"ATK_CHIDORI", "ATK_RAIKIRI", "ATK_ROOM_SHAM":
+			return "lightning_thrust"
+		"ATK_CLONES":
+			return "clone_assault"
+		"ATK_RASENGAN", "ATK_RASENSHUR":
+			return "rasengan_charge"
+		"ATK_CLIMA_BOLT", "ATK_ZEUS_TEMP", "ATK_INDRA_ARROW", "ATK_METEOR_DROP", "ATK_SPIRIT_BOMB", "ATK_SAND_COFFIN", "ATK_AMATERASU", "ATK_KAMUI":
+			return "sky_summon"
+		"ATK_KAMEHAMEHA", "ATK_GALICK_GUN", "ATK_FINAL_FLASH", "ATK_MASENKO", "ATK_SPEC_BEAM":
+			return "beam_cannon"
+		"ATK_KUNAI", "ATK_DEATH_BEAM", "ATK_BURNING_ATK", "ATK_POWER_BLITZ", "ATK_GURA_QUAKE":
+			return "barrage_volley"
+		_:
+			if fx in ["beam", "galick", "final_flash", "spirit"]:
+				return "beam_cannon"
+			elif fx == "slash":
+				return "iaijutsu_dash"
+			elif fx in ["zap", "chidori", "lightning"]:
+				return "lightning_thrust"
+			elif fx == "gatling":
+				return "flurry_rush"
+			elif fx == "clones":
+				return "clone_assault"
+			elif is_aoe:
+				return "sky_summon"
+			return "z_vanish_combo"
 
 static func _spawn_signature_vfx(host: Node, arena_root: Node3D, audio_mgr: AudioMgr, from_pos: Vector3, to_pos: Vector3, atk: Dictionary, fx: String, col: Color) -> void:
-	var aid: String = atk.get("id", "")
+	var aid: String = str(atk.get("id", ""))
 	match aid:
 		"ATK_GUM_PISTOL":
 			CombatVFX.spawn_rubber_punch(host, arena_root, from_pos, to_pos, false, false)
 		"ATK_GUM_GATLING":
-			for i in range(4):
-				var off := Vector3(randf_range(-0.55, 0.55), randf_range(-0.25, 0.45), 0)
+			for i in range(5):
+				var off := Vector3(randf_range(-0.6, 0.6), randf_range(-0.25, 0.5), 0)
 				CombatVFX.spawn_rubber_punch(host, arena_root, from_pos, to_pos + off, false, true)
-		"ATK_RED_HAWK", "ATK_BAJRANG":
+		"ATK_RED_HAWK":
 			CombatVFX.spawn_rubber_punch(host, arena_root, from_pos, to_pos, true, true)
+		"ATK_BAJRANG":
+			CombatVFX.spawn_colossal_fist(host, arena_root, to_pos)
 		"ATK_ONI_GIRI":
-			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.22, 0.96, 0.48), true, 2)
-		"ATK_3000_WORLDS", "ATK_ASHURA", "ATK_TATSUMAKI":
-			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.75, 0.25, 1.0), false, 5)
-		"ATK_RASENGAN":
-			CombatVFX.spawn_rasengan(host, arena_root, from_pos, to_pos, false)
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.22, 0.96, 0.48), true, 3)
+		"ATK_3000_WORLDS", "ATK_ASHURA":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.75, 0.25, 1.0), false, 6)
+		"ATK_TATSUMAKI":
+			CombatVFX.spawn_vortex_column(host, arena_root, to_pos, Color(0.24, 0.94, 0.56), 5.4)
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.24, 0.94, 0.56), false, 4)
+		"ATK_DIABLE":
+			CombatVFX.spawn_vortex_column(host, arena_root, to_pos, Color(1.0, 0.42, 0.10), 4.2)
+		"ATK_CLIMA_BOLT":
+			CombatVFX.spawn_storm_pillar(host, arena_root, to_pos, Color(0.35, 0.88, 1.0), false)
+		"ATK_ZEUS_TEMP":
+			CombatVFX.spawn_storm_pillar(host, arena_root, to_pos, Color(0.75, 0.94, 1.0), true)
+		"ATK_DIVINE_DEP":
+			CombatVFX.spawn_haki_cleave(host, arena_root, from_pos, to_pos)
+		"ATK_GURA_QUAKE":
+			CombatVFX.spawn_air_crack_quake(host, arena_root, from_pos, to_pos)
+		"ATK_ROOM_SHAM":
+			CombatVFX.spawn_room_dome(host, arena_root, to_pos)
+		"ATK_TAIJUTSU", "ATK_METEOR":
+			CombatVFX.spawn_impact_burst(host, arena_root, to_pos, col, 1.35)
 		"ATK_CLONES":
 			CombatVFX.spawn_shadow_clones(host, arena_root, from_pos, to_pos, Color(1.0, 0.62, 0.15))
+		"ATK_RASENGAN":
+			CombatVFX.spawn_rasengan(host, arena_root, from_pos, to_pos, false)
 		"ATK_RASENSHUR":
 			CombatVFX.spawn_rasengan(host, arena_root, from_pos, to_pos, true)
+		"ATK_KUNAI":
+			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(0.82, 0.90, 1.0), 7, true)
 		"ATK_CHIDORI":
 			CombatVFX.spawn_lightning_strike(host, arena_root, to_pos, Color(0.35, 0.88, 1.0), false)
-		"ATK_RAIKIRI", "ATK_INDRA_ARROW", "ATK_CLIMA_BOLT", "ATK_ZEUS_TEMP":
-			CombatVFX.spawn_lightning_strike(host, arena_root, to_pos, Color(0.65, 0.94, 1.0), true)
+		"ATK_RAIKIRI":
+			CombatVFX.spawn_lightning_strike(host, arena_root, to_pos, Color(0.65, 0.96, 1.0), true)
+		"ATK_KAMUI":
+			CombatVFX.spawn_kamui_vortex(host, arena_root, to_pos)
+		"ATK_KUSANAGI":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.45, 0.62, 1.0), true, 3)
+		"ATK_INDRA_ARROW":
+			CombatVFX.spawn_indra_arrow(host, arena_root, from_pos, to_pos)
+		"ATK_CHERRY_SMASH":
+			CombatVFX.spawn_cherry_quake(host, arena_root, to_pos)
+		"ATK_AMATERASU":
+			CombatVFX.spawn_black_flames(host, arena_root, to_pos)
+		"ATK_SAND_COFFIN":
+			CombatVFX.spawn_sand_tsunami(host, arena_root, to_pos)
+		"ATK_METEOR_DROP":
+			CombatVFX.spawn_sky_meteor(host, arena_root, to_pos)
 		"ATK_KAIOKEN":
-			CombatVFX.spawn_impact_burst(host, arena_root, from_pos, Color(1.0, 0.16, 0.12), 1.35)
-			CombatVFX.spawn_impact_burst(host, arena_root, to_pos, Color(1.0, 0.22, 0.14), 1.45)
+			CombatVFX.spawn_impact_burst(host, arena_root, from_pos, Color(1.0, 0.16, 0.12), 1.4)
+			CombatVFX.spawn_impact_burst(host, arena_root, to_pos, Color(1.0, 0.22, 0.14), 1.6)
 		"ATK_KAMEHAMEHA", "ATK_MASENKO":
-			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.75, 0.96, 1.0), Color(0.15, 0.55, 1.0), 0.58)
-		"ATK_GALICK_GUN", "ATK_DEATH_BEAM", "ATK_SPEC_BEAM":
-			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.95, 0.68, 1.0), Color(0.62, 0.18, 0.96), 0.56)
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.78, 0.97, 1.0), Color(0.14, 0.54, 1.0), 0.64)
+		"ATK_GALICK_GUN":
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.96, 0.68, 1.0), Color(0.62, 0.16, 0.98), 0.60)
 		"ATK_FINAL_FLASH":
-			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(1.0, 0.98, 0.70), Color(1.0, 0.78, 0.10), 0.76)
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(1.0, 0.98, 0.72), Color(1.0, 0.78, 0.08), 0.80)
 		"ATK_SPIRIT_BOMB":
 			CombatVFX.spawn_spirit_bomb(host, arena_root, from_pos, to_pos)
+		"ATK_SPEC_BEAM":
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(1.0, 0.96, 0.55), Color(0.84, 0.26, 0.96), 0.36)
+		"ATK_DEATH_BEAM":
+			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(0.95, 0.20, 0.85), 7, true)
+		"ATK_BURNING_ATK":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.65, 0.55, 1.0), true, 2)
+			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(1.0, 0.78, 0.20), 5, false)
+		"ATK_POWER_BLITZ":
+			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(0.24, 0.78, 1.0), 7, false)
 		_:
 			if fx == "beam":
-				CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, col.lightened(0.35), col, 0.52)
+				CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, col.lightened(0.35), col, 0.54)
 			elif fx == "slash":
-				CombatVFX.spawn_sword_slash(host, arena_root, to_pos, col, true, 2)
-			elif fx == "zap":
-				CombatVFX.spawn_lightning_strike(host, arena_root, to_pos, col, false)
-			elif fx == "rasengan":
-				CombatVFX.spawn_rasengan(host, arena_root, from_pos, to_pos, false)
+				CombatVFX.spawn_sword_slash(host, arena_root, to_pos, col, true, 3)
+			elif fx in ["zap", "chidori", "lightning"]:
+				CombatVFX.spawn_lightning_strike(host, arena_root, to_pos, col, true)
 			elif fx == "clones":
 				CombatVFX.spawn_shadow_clones(host, arena_root, from_pos, to_pos, col)
 			else:
-				CombatVFX.spawn_impact_burst(host, arena_root, to_pos, col, 1.0)
-	if audio_mgr and aid in ["ATK_RED_HAWK", "ATK_BAJRANG", "ATK_FINAL_FLASH", "ATK_RASENSHUR", "ATK_SPIRIT_BOMB"]:
+				CombatVFX.spawn_impact_burst(host, arena_root, to_pos, col, 1.2)
+	if audio_mgr and aid in ["ATK_RED_HAWK", "ATK_BAJRANG", "ATK_FINAL_FLASH", "ATK_RASENSHUR", "ATK_SPIRIT_BOMB", "ATK_METEOR_DROP", "ATK_DIVINE_DEP", "ATK_GURA_QUAKE"]:
 		audio_mgr.play_sfx("boss_roar", -8.0)
-
-static func _infer_range_type(atk: Dictionary) -> String:
-	if (atk.get("target", "SINGLE") == "AOE" or bool(atk.get("aoe", false))): return "aoe"
-	var fx: String = atk.get("fx", "impact")
-	if fx in ["beam", "galick", "final_flash", "spirit", "rasenshuriken", "fire", "water"]:
-		return "ranged"
-	return "melee"
 
 static func _compute_center(targets: Array, fallback: Vector3) -> Vector3:
 	if targets.is_empty(): return fallback

@@ -2,9 +2,9 @@ class_name CombatVFX
 extends RefCounted
 
 # ==============================================================================
-# REUSABLE FRANCHISE-SPECIFIC 3D ANIME VFX LIBRARY (v12)
-# Shared material cache, zero duplicated VFX code. Covers One Piece, Naruto,
-# Dragon Ball Z, transformations, impact shockwaves, and boss telegraphs.
+# DOKKAN-STYLE 3D ANIME VFX LIBRARY (v14+)
+# Shared material cache + dedicated 3D signature VFX for all 41+ attacks across
+# One Piece, Naruto, and Dragon Ball Z, plus Z-vanish afterimages & K.O. bursts.
 # ==============================================================================
 static var _mat_cache: Dictionary = {}
 
@@ -41,40 +41,79 @@ static func _auto_free(host: Node, node: Node, dur: float) -> void:
 			node.queue_free()
 	)
 
+# --- Z-VANISH / DASH AFTERIMAGE SILHOUETTE ---
+static func spawn_afterimage(host: Node, parent: Node3D, pos: Vector3, rot_y: float, col: Color, dur := 0.24) -> void:
+	var root := Node3D.new()
+	root.position = pos
+	root.rotation.y = rot_y
+	parent.add_child(root)
+
+	var body := CapsuleMesh.new()
+	body.radius = 0.32
+	body.height = 1.48
+	var mi := _spawn_mesh(root, body, Vector3(0, 0.98, 0), _emissive_mat(col.lightened(0.25), 2.6, 0.55))
+
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.25
+	ring.outer_radius = 0.55
+	var r := _spawn_mesh(root, ring, Vector3(0, 0.95, 0), _emissive_mat(col.lightened(0.45), 3.4, 0.72), Vector3(PI * 0.5, 0, 0))
+
+	var tw := host.create_tween()
+	tw.tween_property(mi, "scale", Vector3(1.25, 1.05, 0.65), dur)
+	tw.parallel().tween_property(r, "scale", Vector3(2.4, 2.4, 0.2), dur)
+	_auto_free(host, root, dur + 0.04)
+
 # --- IMPACT SHOCKWAVE & GROUND CRATER ---
 static func spawn_impact_burst(host: Node, parent: Node3D, pos: Vector3, col: Color, scale_mult := 1.0) -> void:
 	var root := Node3D.new()
 	root.position = pos
 	parent.add_child(root)
 
-	# Expanding shockwave ring
 	var torus := TorusMesh.new()
 	torus.inner_radius = 0.35
-	torus.outer_radius = 0.65
-	var ring := _spawn_mesh(root, torus, Vector3(0, 0.25, 0), _emissive_mat(col, 3.4, 0.85))
-	ring.scale = Vector3.ONE * 0.4 * scale_mult
+	torus.outer_radius = 0.68
+	var ring := _spawn_mesh(root, torus, Vector3(0, 0.28, 0), _emissive_mat(col, 3.6, 0.88))
+	ring.scale = Vector3.ONE * 0.35 * scale_mult
 
-	# Core flash sphere
+	var ring2 := _spawn_mesh(root, torus, Vector3(0, 1.05, 0), _emissive_mat(col.lightened(0.4), 4.0, 0.78), Vector3(0.6, 0.4, 0.8))
+	ring2.scale = Vector3.ONE * 0.25 * scale_mult
+
 	var sph := SphereMesh.new()
 	sph.radius = 0.55 * scale_mult
 	sph.height = 1.1 * scale_mult
-	var flash := _spawn_mesh(root, sph, Vector3(0, 0.9, 0), _emissive_mat(col.lightened(0.45), 4.0, 0.90))
+	var flash := _spawn_mesh(root, sph, Vector3(0, 0.95, 0), _emissive_mat(col.lightened(0.5), 4.5, 0.92))
 
-	# Radial debris/spark streaks
-	for i in range(6):
-		var ang: float = float(i) * (TAU / 6.0)
+	for i in range(8):
+		var ang: float = float(i) * (TAU / 8.0)
 		var bm := BoxMesh.new()
-		bm.size = Vector3(0.14, 0.14, 0.85) * scale_mult
-		var sp := _spawn_mesh(root, bm, Vector3(0, 0.9, 0), _emissive_mat(col.lightened(0.3), 3.0, 0.9), Vector3(0, ang, 0))
+		bm.size = Vector3(0.12, 0.12, 0.95) * scale_mult
+		var sp := _spawn_mesh(root, bm, Vector3(0, 0.95, 0), _emissive_mat(col.lightened(0.35), 3.4, 0.92), Vector3(randf_range(-0.3, 0.3), ang, 0))
 		var tw_s := host.create_tween()
-		tw_s.tween_property(sp, "position", Vector3(sin(ang) * 2.4 * scale_mult, 0.9 + randf_range(-0.3, 0.8), cos(ang) * 2.4 * scale_mult), 0.32)
-		tw_s.parallel().tween_property(sp, "scale", Vector3.ONE * 0.05, 0.32)
+		tw_s.tween_property(sp, "position", Vector3(sin(ang) * 2.8 * scale_mult, 0.95 + randf_range(-0.2, 1.1), cos(ang) * 2.8 * scale_mult), 0.30)
+		tw_s.parallel().tween_property(sp, "scale", Vector3.ONE * 0.04, 0.30)
 
 	var tw := host.create_tween()
-	tw.tween_property(ring, "scale", Vector3(3.4, 0.45, 3.4) * scale_mult, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(flash, "scale", Vector3.ONE * 2.1 * scale_mult, 0.16)
+	tw.tween_property(ring, "scale", Vector3(3.8, 0.45, 3.8) * scale_mult, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(ring2, "scale", Vector3(2.8, 0.2, 2.8) * scale_mult, 0.30)
+	tw.parallel().tween_property(flash, "scale", Vector3.ONE * 2.2 * scale_mult, 0.14)
 	tw.tween_property(flash, "scale", Vector3.ONE * 0.02, 0.18)
-	_auto_free(host, root, 0.45)
+	_auto_free(host, root, 0.48)
+
+# --- MASSIVE K.O. FINISHER SHOCKWAVE ---
+static func spawn_ko_shockwave(host: Node, parent: Node3D, pos: Vector3, col: Color) -> void:
+	spawn_impact_burst(host, parent, pos, col, 2.1)
+	var root := Node3D.new()
+	root.position = pos + Vector3(0, 0.2, 0)
+	parent.add_child(root)
+	for i in range(3):
+		var tm := TorusMesh.new()
+		tm.inner_radius = 0.55
+		tm.outer_radius = 0.95
+		var r := _spawn_mesh(root, tm, Vector3(0, float(i) * 0.45, 0), _emissive_mat(col.lightened(0.35 * float(i)), 4.6, 0.88))
+		r.scale = Vector3.ONE * 0.3
+		var tw := host.create_tween()
+		tw.tween_property(r, "scale", Vector3(5.5 + float(i) * 1.4, 0.4, 5.5 + float(i) * 1.4), 0.55).set_delay(float(i) * 0.07).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_auto_free(host, root, 0.85)
 
 # --- ONE PIECE: RUBBER STRETCH PUNCH / RED HAWK / GATLING ---
 static func spawn_rubber_punch(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, fiery := false, haki := false) -> void:
@@ -85,35 +124,56 @@ static func spawn_rubber_punch(host: Node, parent: Node3D, from_pos: Vector3, to
 	var dist: float = maxf(0.5, start.distance_to(end))
 	var mid: Vector3 = start.lerp(end, 0.5)
 
-	var arm_col: Color = Color(0.14, 0.08, 0.12) if haki else Color(0.95, 0.72, 0.56)
+	var arm_col: Color = Color(0.14, 0.08, 0.14) if haki else Color(0.95, 0.72, 0.56)
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.13
 	cyl.bottom_radius = 0.13
 	cyl.height = dist
-	var arm := _spawn_mesh(root, cyl, mid, _emissive_mat(arm_col, 1.4 if haki else 0.7, 1.0))
+	var arm := _spawn_mesh(root, cyl, mid, _emissive_mat(arm_col, 1.6 if haki else 0.8, 1.0))
 	arm.look_at_from_position(mid, end, Vector3.UP)
 	arm.rotate_object_local(Vector3.RIGHT, PI * 0.5)
 
 	var fist_m := SphereMesh.new()
-	fist_m.radius = 0.48 if fiery else 0.34
+	fist_m.radius = 0.52 if fiery else 0.36
 	fist_m.height = fist_m.radius * 2.0
-	var fist_col: Color = Color(1.0, 0.32, 0.06) if fiery else (Color(0.22, 0.08, 0.16) if haki else Color(0.96, 0.72, 0.56))
-	var fist := _spawn_mesh(root, fist_m, start, _emissive_mat(fist_col, 3.8 if fiery else 1.8, 0.98))
+	var fist_col: Color = Color(1.0, 0.30, 0.06) if fiery else (Color(0.24, 0.08, 0.18) if haki else Color(0.96, 0.72, 0.56))
+	var fist := _spawn_mesh(root, fist_m, start, _emissive_mat(fist_col, 4.2 if fiery else 2.0, 0.98))
 
 	var tw := host.create_tween()
-	tw.tween_property(fist, "position", end, 0.16).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_property(fist, "position", end, 0.15).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	if fiery:
-		# Flame spiral rings along arm
-		for i in range(4):
+		for i in range(5):
 			var tm := TorusMesh.new()
 			tm.inner_radius = 0.25
-			tm.outer_radius = 0.48
-			var fr := _spawn_mesh(root, tm, start.lerp(end, float(i + 1) / 5.0), _emissive_mat(Color(1.0, 0.42, 0.08), 3.6, 0.85))
+			tm.outer_radius = 0.52
+			var fr := _spawn_mesh(root, tm, start.lerp(end, float(i + 1) / 6.0), _emissive_mat(Color(1.0, 0.42, 0.06), 4.0, 0.88))
 			fr.look_at(end, Vector3.UP)
 			fr.rotate_object_local(Vector3.RIGHT, PI * 0.5)
-	_auto_free(host, root, 0.38)
+	_auto_free(host, root, 0.42)
 
-# --- ONE PIECE: SWORD CRESCENT SLASHES (ONI GIRI / THREE THOUSAND WORLDS) ---
+# --- ONE PIECE: GEAR 5 BAJRANG GUN (COLOSSAL SKY FIST) ---
+static func spawn_colossal_fist(host: Node, parent: Node3D, target_center: Vector3) -> void:
+	var root := Node3D.new()
+	root.position = target_center + Vector3(0, 7.8, 0)
+	parent.add_child(root)
+	var fist := SphereMesh.new()
+	fist.radius = 2.05
+	fist.height = 4.1
+	_spawn_mesh(root, fist, Vector3.ZERO, _emissive_mat(Color(0.18, 0.06, 0.14), 2.2, 0.98))
+	var halo := TorusMesh.new()
+	halo.inner_radius = 2.1
+	halo.outer_radius = 2.65
+	_spawn_mesh(root, halo, Vector3(0, -0.4, 0), _emissive_mat(Color(1.0, 0.22, 0.18), 4.8, 0.88))
+	var cloud := TorusMesh.new()
+	cloud.inner_radius = 1.6
+	cloud.outer_radius = 2.2
+	_spawn_mesh(root, cloud, Vector3(0, 1.4, 0), _emissive_mat(Color(1.0, 0.96, 0.88), 3.6, 0.85))
+	var tw := host.create_tween()
+	tw.tween_property(root, "position", target_center + Vector3(0, 1.4, 0), 0.34).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	tw.tween_property(root, "scale", Vector3(1.5, 0.65, 1.5), 0.14)
+	_auto_free(host, root, 0.72)
+
+# --- ONE PIECE: SWORD CRESCENT SLASHES & DIVINE DEPARTURE ---
 static func spawn_sword_slash(host: Node, parent: Node3D, pos: Vector3, col: Color, cross_x := false, count := 1) -> void:
 	var root := Node3D.new()
 	root.position = pos + Vector3(0, 1.25, 0)
@@ -121,18 +181,106 @@ static func spawn_sword_slash(host: Node, parent: Node3D, pos: Vector3, col: Col
 	var n_slashes: int = max(1, count)
 	for i in range(n_slashes):
 		var arc := TorusMesh.new()
-		arc.inner_radius = 1.15
-		arc.outer_radius = 1.55
-		var s_col: Color = col if i % 2 == 0 else col.lightened(0.35)
-		var sl := _spawn_mesh(root, arc, Vector3.ZERO, _emissive_mat(s_col, 3.8, 0.90))
-		sl.scale = Vector3(1.25, 0.12, 1.25)
+		arc.inner_radius = 1.2
+		arc.outer_radius = 1.65
+		var s_col: Color = col if i % 2 == 0 else col.lightened(0.38)
+		var sl := _spawn_mesh(root, arc, Vector3.ZERO, _emissive_mat(s_col, 4.2, 0.92))
+		sl.scale = Vector3(1.3, 0.10, 1.3)
 		if cross_x:
-			sl.rotation = Vector3(0.4, 0.0, 0.72 if i % 2 == 0 else -0.72)
+			sl.rotation = Vector3(0.35, 0.0, 0.75 if i % 2 == 0 else -0.75)
 		else:
-			sl.rotation = Vector3(randf_range(-0.6, 0.6), randf_range(-0.5, 0.5), randf_range(-0.8, 0.8))
+			sl.rotation = Vector3(randf_range(-0.65, 0.65), randf_range(-0.55, 0.55), randf_range(-0.85, 0.85))
 		var tw := host.create_tween()
-		tw.tween_property(sl, "scale", Vector3(2.2, 0.04, 2.2), 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_auto_free(host, root, 0.36)
+		tw.tween_property(sl, "scale", Vector3(2.45, 0.03, 2.45), 0.26).set_delay(float(i) * 0.03).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_auto_free(host, root, 0.45)
+
+static func spawn_haki_cleave(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3) -> void:
+	var root := Node3D.new()
+	root.position = from_pos + Vector3(0, 1.35, 0)
+	parent.add_child(root)
+	var arc := TorusMesh.new()
+	arc.inner_radius = 1.6
+	arc.outer_radius = 2.4
+	var wave := _spawn_mesh(root, arc, Vector3.ZERO, _emissive_mat(Color(0.95, 0.12, 0.16), 4.8, 0.92), Vector3(0.25, 0.0, 0.55))
+	var dark := _spawn_mesh(root, arc, Vector3(0, 0.1, 0), _emissive_mat(Color(0.12, 0.02, 0.06), 2.5, 0.95), Vector3(0.25, 0.0, 0.55))
+	dark.scale = Vector3(0.92, 0.5, 0.92)
+	var tw := host.create_tween()
+	tw.tween_property(root, "position", to_pos + Vector3(0, 1.25, 0), 0.28).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(wave, "scale", Vector3(2.6, 0.25, 2.6), 0.28)
+	_auto_free(host, root, 0.48)
+
+# --- ONE PIECE: DRAGON TWISTER / DIABLE JAMBE FLAME VORTEX ---
+static func spawn_vortex_column(host: Node, parent: Node3D, pos: Vector3, col: Color, height := 5.2) -> void:
+	var root := Node3D.new()
+	root.position = pos
+	parent.add_child(root)
+	for i in range(6):
+		var tm := TorusMesh.new()
+		var r_base := 0.75 + float(i) * 0.28
+		tm.inner_radius = r_base * 0.72
+		tm.outer_radius = r_base
+		var ring := _spawn_mesh(root, tm, Vector3(0, 0.35 + float(i) * (height / 6.0), 0), _emissive_mat(col.lightened(0.08 * float(i)), 4.0, 0.85), Vector3(0.18, float(i) * 0.7, -0.18))
+		var tw := host.create_tween()
+		tw.tween_property(ring, "rotation:y", ring.rotation.y + TAU * 3.0, 0.48)
+		tw.parallel().tween_property(ring, "scale", Vector3(1.85, 1.15, 1.85), 0.48)
+	_auto_free(host, root, 0.56)
+
+# --- ONE PIECE: WHITEBEARD SEAQUAKE AIR-CRACK SHATTER ---
+static func spawn_air_crack_quake(host: Node, parent: Node3D, from_pos: Vector3, target_center: Vector3) -> void:
+	var root := Node3D.new()
+	parent.add_child(root)
+	var dome := SphereMesh.new()
+	dome.radius = 1.1
+	dome.height = 2.2
+	var bubble := _spawn_mesh(root, dome, from_pos + Vector3(0, 1.35, 0), _emissive_mat(Color(0.92, 0.97, 1.0), 4.4, 0.65))
+	for i in range(10):
+		var shard := BoxMesh.new()
+		shard.size = Vector3(0.08, 1.8, 0.16)
+		var ang := float(i) * (TAU / 10.0)
+		var sh := _spawn_mesh(root, shard, target_center + Vector3(cos(ang) * 1.6, 1.2, sin(ang) * 1.6), _emissive_mat(Color(0.85, 0.94, 1.0), 4.0, 0.88), Vector3(randf_range(-0.6, 0.6), ang, randf_range(-0.6, 0.6)))
+		var tw_s := host.create_tween()
+		tw_s.tween_property(sh, "position", target_center + Vector3(cos(ang) * 4.2, 2.2, sin(ang) * 4.2), 0.38)
+	var tw := host.create_tween()
+	tw.tween_property(bubble, "scale", Vector3.ONE * 3.2, 0.24)
+	spawn_ko_shockwave(host, parent, target_center, Color(0.82, 0.94, 1.0))
+	_auto_free(host, root, 0.60)
+
+# --- ONE PIECE: TRAFALGAR LAW ROOM + GAMMA KNIFE ---
+static func spawn_room_dome(host: Node, parent: Node3D, target_center: Vector3) -> void:
+	var root := Node3D.new()
+	root.position = target_center + Vector3(0, 1.0, 0)
+	parent.add_child(root)
+	var sph := SphereMesh.new()
+	sph.radius = 4.6
+	sph.height = 9.2
+	var dome := _spawn_mesh(root, sph, Vector3.ZERO, _emissive_mat(Color(0.18, 0.86, 1.0), 2.4, 0.22))
+	dome.scale = Vector3.ONE * 0.1
+	var tw := host.create_tween()
+	tw.tween_property(dome, "scale", Vector3.ONE * 1.15, 0.24).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.25)
+	tw.tween_property(dome, "scale", Vector3.ONE * 0.05, 0.16)
+	spawn_sword_slash(host, parent, target_center, Color(0.24, 1.0, 0.56), true, 3)
+	_auto_free(host, root, 0.70)
+
+# --- ONE PIECE / NARUTO: STORM CLOUD & SKY LIGHTNING PILLARS ---
+static func spawn_storm_pillar(host: Node, parent: Node3D, target_center: Vector3, col := Color(0.35, 0.88, 1.0), big := false) -> void:
+	var root := Node3D.new()
+	root.position = target_center
+	parent.add_child(root)
+	var cloud := SphereMesh.new()
+	cloud.radius = 2.6 if big else 1.8
+	cloud.height = 1.6
+	_spawn_mesh(root, cloud, Vector3(0, 6.2, 0), _emissive_mat(Color(0.25, 0.30, 0.42), 1.4, 0.88))
+	var bolt := CylinderMesh.new()
+	bolt.top_radius = 0.42 if big else 0.24
+	bolt.bottom_radius = 0.65 if big else 0.36
+	bolt.height = 6.2
+	var b := _spawn_mesh(root, bolt, Vector3(0, 3.1, 0), _emissive_mat(col.lightened(0.35), 5.0, 0.94))
+	var tw := host.create_tween()
+	tw.tween_property(b, "scale", Vector3(1.6, 1.0, 1.6), 0.14)
+	tw.tween_property(b, "scale", Vector3(0.05, 1.0, 0.05), 0.24)
+	spawn_lightning_strike(host, parent, target_center, col, big)
+	_auto_free(host, root, 0.55)
 
 # --- NARUTO: RASENGAN / RASENSHURIKEN ---
 static func spawn_rasengan(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, shuriken := false) -> void:
@@ -141,53 +289,51 @@ static func spawn_rasengan(host: Node, parent: Node3D, from_pos: Vector3, to_pos
 	parent.add_child(root)
 
 	var core_m := SphereMesh.new()
-	core_m.radius = 0.55 if shuriken else 0.42
+	core_m.radius = 0.58 if shuriken else 0.45
 	core_m.height = core_m.radius * 2.0
-	_spawn_mesh(root, core_m, Vector3.ZERO, _emissive_mat(Color(0.35, 0.85, 1.0), 4.2, 0.94))
+	_spawn_mesh(root, core_m, Vector3.ZERO, _emissive_mat(Color(0.35, 0.85, 1.0), 4.6, 0.95))
 
 	var ring_m := TorusMesh.new()
-	ring_m.inner_radius = 0.50
-	ring_m.outer_radius = 0.68
-	var r1 := _spawn_mesh(root, ring_m, Vector3.ZERO, _emissive_mat(Color(0.75, 0.96, 1.0), 3.6, 0.85))
-	var r2 := _spawn_mesh(root, ring_m, Vector3.ZERO, _emissive_mat(Color(0.20, 0.72, 1.0), 3.2, 0.85), Vector3(PI * 0.5, 0, 0))
+	ring_m.inner_radius = 0.52
+	ring_m.outer_radius = 0.72
+	var r1 := _spawn_mesh(root, ring_m, Vector3.ZERO, _emissive_mat(Color(0.78, 0.97, 1.0), 3.8, 0.88))
+	var r2 := _spawn_mesh(root, ring_m, Vector3.ZERO, _emissive_mat(Color(0.20, 0.72, 1.0), 3.4, 0.88), Vector3(PI * 0.5, 0, 0))
 
 	if shuriken:
 		for i in range(4):
 			var blade := BoxMesh.new()
-			blade.size = Vector3(2.1, 0.08, 0.45)
-			var b := _spawn_mesh(root, blade, Vector3.ZERO, _emissive_mat(Color(0.86, 0.98, 1.0), 4.0, 0.88), Vector3(0, float(i) * PI * 0.25, 0))
+			blade.size = Vector3(2.4, 0.08, 0.48)
+			var b := _spawn_mesh(root, blade, Vector3.ZERO, _emissive_mat(Color(0.88, 0.99, 1.0), 4.4, 0.90), Vector3(0, float(i) * PI * 0.25, 0))
 			var tw_b := host.create_tween()
-			tw_b.tween_property(b, "rotation:y", b.rotation.y + TAU * 3.0, 0.48)
+			tw_b.tween_property(b, "rotation:y", b.rotation.y + TAU * 4.0, 0.48)
 
 	var tw := host.create_tween()
-	tw.tween_property(root, "position", to_pos + Vector3(0, 1.25, 0), 0.34 if shuriken else 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.parallel().tween_property(r1, "rotation:y", TAU * 4.0, 0.34)
-	tw.parallel().tween_property(r2, "rotation:x", TAU * 4.0, 0.34)
+	tw.tween_property(root, "position", to_pos + Vector3(0, 1.25, 0), 0.30 if shuriken else 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(r1, "rotation:y", TAU * 5.0, 0.30)
+	tw.parallel().tween_property(r2, "rotation:x", TAU * 5.0, 0.30)
 	if shuriken:
-		tw.tween_property(root, "scale", Vector3.ONE * 3.8, 0.25)
-	_auto_free(host, root, 0.68 if shuriken else 0.38)
+		tw.tween_property(root, "scale", Vector3.ONE * 4.2, 0.26)
+	_auto_free(host, root, 0.68 if shuriken else 0.40)
 
 # --- NARUTO: SHADOW CLONE SMOKE + DECOY RUSH ---
 static func spawn_shadow_clones(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, col: Color) -> void:
 	var root := Node3D.new()
 	parent.add_child(root)
-	var offsets: Array = [Vector3(-1.4, 0, 0.7), Vector3(1.4, 0, 0.7), Vector3(-0.9, 0, -0.6), Vector3(0.9, 0, -0.6)]
+	var offsets: Array = [Vector3(-1.8, 0, 0.9), Vector3(1.8, 0, 0.9), Vector3(-1.3, 0, -0.7), Vector3(1.3, 0, -0.7), Vector3(-0.6, 0, 1.4), Vector3(0.6, 0, 1.4)]
 	for i in range(offsets.size()):
 		var off: Vector3 = offsets[i]
-		# Smoke puff
 		var puff := SphereMesh.new()
 		puff.radius = 0.65
 		puff.height = 1.3
-		var sm := _spawn_mesh(root, puff, from_pos + off + Vector3(0, 1.0, 0), _emissive_mat(Color(0.92, 0.94, 0.98), 1.2, 0.75))
-		# Translucent clone silhouette rushing target
+		var sm := _spawn_mesh(root, puff, from_pos + off + Vector3(0, 1.0, 0), _emissive_mat(Color(0.94, 0.96, 1.0), 1.4, 0.78))
 		var cap := CapsuleMesh.new()
 		cap.radius = 0.34
-		cap.height = 1.45
-		var clone := _spawn_mesh(root, cap, from_pos + off + Vector3(0, 1.0, 0), _emissive_mat(col, 2.2, 0.78))
+		cap.height = 1.48
+		var clone := _spawn_mesh(root, cap, from_pos + off + Vector3(0, 1.0, 0), _emissive_mat(col, 2.5, 0.82))
 		var tw := host.create_tween()
-		tw.tween_property(sm, "scale", Vector3.ONE * 1.9, 0.18)
-		tw.parallel().tween_property(clone, "position", to_pos + Vector3(randf_range(-0.6, 0.6), 1.0, randf_range(-0.5, 0.5)), 0.28).set_delay(float(i) * 0.05)
-	_auto_free(host, root, 0.55)
+		tw.tween_property(sm, "scale", Vector3.ONE * 2.0, 0.16)
+		tw.parallel().tween_property(clone, "position", to_pos + Vector3(randf_range(-0.65, 0.65), 1.0, randf_range(-0.55, 0.55)), 0.25).set_delay(float(i) * 0.04)
+	_auto_free(host, root, 0.60)
 
 # --- NARUTO: CHIDORI / LIGHTNING BLADE ---
 static func spawn_lightning_strike(host: Node, parent: Node3D, pos: Vector3, col := Color(0.35, 0.82, 1.0), heavy := false) -> void:
@@ -195,21 +341,112 @@ static func spawn_lightning_strike(host: Node, parent: Node3D, pos: Vector3, col
 	root.position = pos + Vector3(0, 1.2, 0)
 	parent.add_child(root)
 	var core := SphereMesh.new()
-	core.radius = 0.48 if heavy else 0.34
+	core.radius = 0.52 if heavy else 0.36
 	core.height = core.radius * 2.0
-	_spawn_mesh(root, core, Vector3.ZERO, _emissive_mat(col.lightened(0.3), 4.5, 0.95))
-	var bolt_count: int = 10 if heavy else 6
+	_spawn_mesh(root, core, Vector3.ZERO, _emissive_mat(col.lightened(0.35), 4.8, 0.96))
+	var bolt_count: int = 12 if heavy else 7
 	for i in range(bolt_count):
 		var bm := BoxMesh.new()
-		bm.size = Vector3(0.08, 0.08, 2.1 if heavy else 1.4)
-		var bolt := _spawn_mesh(root, bm, Vector3.ZERO, _emissive_mat(col, 4.2, 0.92), Vector3(randf_range(-1.2, 1.2), randf_range(0, TAU), randf_range(-1.2, 1.2)))
+		bm.size = Vector3(0.08, 0.08, 2.3 if heavy else 1.5)
+		var bolt := _spawn_mesh(root, bm, Vector3.ZERO, _emissive_mat(col, 4.4, 0.94), Vector3(randf_range(-1.2, 1.2), randf_range(0, TAU), randf_range(-1.2, 1.2)))
 		var tw := host.create_tween()
-		tw.tween_property(bolt, "scale", Vector3(0.4, 0.4, 1.6), 0.14)
+		tw.tween_property(bolt, "scale", Vector3(0.4, 0.4, 1.7), 0.14)
 		tw.tween_property(bolt, "scale", Vector3(1.2, 1.2, 0.2), 0.14)
-	_auto_free(host, root, 0.38)
+	_auto_free(host, root, 0.40)
 
-# --- DRAGON BALL Z: BEAM (KAMEHAMEHA / GALICK GUN / FINAL FLASH) ---
-static func spawn_energy_beam(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, core_col: Color, outer_col: Color, radius := 0.55) -> void:
+# --- NARUTO: KAMUI VORTEX / AMATERASU / SAND BURIAL / TENGAI SHINSEI / INDRA ARROW / CHERRY QUAKE ---
+static func spawn_kamui_vortex(host: Node, parent: Node3D, target_center: Vector3) -> void:
+	var root := Node3D.new()
+	root.position = target_center + Vector3(0, 1.5, 0)
+	parent.add_child(root)
+	for i in range(5):
+		var tm := TorusMesh.new()
+		tm.inner_radius = 0.5 + float(i) * 0.45
+		tm.outer_radius = 0.72 + float(i) * 0.48
+		var c := Color(0.92, 0.14, 0.22) if i % 2 == 0 else Color(0.10, 0.04, 0.16)
+		var r := _spawn_mesh(root, tm, Vector3.ZERO, _emissive_mat(c, 4.2, 0.90), Vector3(PI * 0.5, 0, float(i) * 0.6))
+		var tw := host.create_tween()
+		tw.tween_property(r, "rotation:z", r.rotation.z + TAU * 3.0, 0.45)
+		tw.parallel().tween_property(r, "scale", Vector3.ONE * 0.08, 0.45)
+	_auto_free(host, root, 0.52)
+
+static func spawn_black_flames(host: Node, parent: Node3D, target_center: Vector3) -> void:
+	var root := Node3D.new()
+	root.position = target_center
+	parent.add_child(root)
+	for i in range(7):
+		var ang := float(i) * (TAU / 7.0)
+		var r_off := 0.0 if i == 0 else 1.45
+		var cone := CylinderMesh.new()
+		cone.top_radius = 0.12
+		cone.bottom_radius = 0.68
+		cone.height = 3.2
+		var p := Vector3(cos(ang) * r_off, 1.6, sin(ang) * r_off)
+		_spawn_mesh(root, cone, p, _emissive_mat(Color(0.05, 0.02, 0.08), 1.4, 0.96))
+		var rim := _spawn_mesh(root, cone, p, _emissive_mat(Color(0.92, 0.14, 0.18), 4.2, 0.42))
+		rim.scale = Vector3(1.18, 1.05, 1.18)
+	var tw := host.create_tween()
+	root.scale = Vector3(0.4, 0.1, 0.4)
+	tw.tween_property(root, "scale", Vector3(1.25, 1.35, 1.25), 0.24).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.25)
+	tw.tween_property(root, "scale", Vector3(0.1, 0.05, 0.1), 0.18)
+	_auto_free(host, root, 0.72)
+
+static func spawn_sand_tsunami(host: Node, parent: Node3D, target_center: Vector3) -> void:
+	var root := Node3D.new()
+	root.position = target_center
+	parent.add_child(root)
+	for i in range(8):
+		var ang := float(i) * (TAU / 8.0)
+		var col_m := CylinderMesh.new()
+		col_m.top_radius = 0.45
+		col_m.bottom_radius = 0.85
+		col_m.height = 3.6
+		var pillar := _spawn_mesh(root, col_m, Vector3(cos(ang) * 3.4, 1.6, sin(ang) * 3.4), _emissive_mat(Color(0.84, 0.66, 0.34), 1.8, 0.92))
+		var tw := host.create_tween()
+		tw.tween_property(pillar, "position", Vector3(cos(ang) * 0.45, 1.6, sin(ang) * 0.45), 0.32).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	_auto_free(host, root, 0.56)
+
+static func spawn_sky_meteor(host: Node, parent: Node3D, target_center: Vector3) -> void:
+	var root := Node3D.new()
+	root.position = target_center + Vector3(-2.5, 9.5, -2.0)
+	parent.add_child(root)
+	var rock := SphereMesh.new()
+	rock.radius = 2.45
+	rock.height = 4.9
+	_spawn_mesh(root, rock, Vector3.ZERO, _emissive_mat(Color(0.32, 0.18, 0.14), 1.6, 1.0))
+	var aura := SphereMesh.new()
+	aura.radius = 2.85
+	aura.height = 5.7
+	_spawn_mesh(root, aura, Vector3.ZERO, _emissive_mat(Color(1.0, 0.38, 0.08), 4.2, 0.46))
+	var tw := host.create_tween()
+	tw.tween_property(root, "position", target_center + Vector3(0, 1.3, 0), 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(root, "rotation", Vector3(2.2, 3.1, 1.4), 0.42)
+	tw.tween_property(root, "scale", Vector3.ONE * 2.2, 0.18)
+	_auto_free(host, root, 0.72)
+
+static func spawn_indra_arrow(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3) -> void:
+	var start := from_pos + Vector3(0, 4.4, 0)
+	var end := to_pos + Vector3(0, 1.2, 0)
+	spawn_energy_beam(host, parent, start - Vector3(0, 1.35, 0), end - Vector3(0, 1.25, 0), Color(0.86, 0.72, 1.0), Color(0.48, 0.16, 1.0), 0.48)
+	spawn_lightning_strike(host, parent, to_pos, Color(0.66, 0.45, 1.0), true)
+
+static func spawn_cherry_quake(host: Node, parent: Node3D, target_center: Vector3) -> void:
+	spawn_ko_shockwave(host, parent, target_center, Color(1.0, 0.48, 0.72))
+	var root := Node3D.new()
+	root.position = target_center + Vector3(0, 0.5, 0)
+	parent.add_child(root)
+	for i in range(12):
+		var pet := BoxMesh.new()
+		pet.size = Vector3(0.28, 0.05, 0.18)
+		var p := _spawn_mesh(root, pet, Vector3.ZERO, _emissive_mat(Color(1.0, 0.62, 0.80), 3.2, 0.92), Vector3(randf(), randf(), randf()))
+		var ang := float(i) * (TAU / 12.0)
+		var tw := host.create_tween()
+		tw.tween_property(p, "position", Vector3(cos(ang) * 3.8, randf_range(1.2, 3.4), sin(ang) * 3.8), 0.45)
+	_auto_free(host, root, 0.55)
+
+# --- DRAGON BALL Z: BEAMS, SPIRAL BEAM, BARRAGE & SPIRIT BOMB ---
+static func spawn_energy_beam(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, core_col: Color, outer_col: Color, radius := 0.58) -> void:
 	var root := Node3D.new()
 	parent.add_child(root)
 	var start: Vector3 = from_pos + Vector3(0, 1.35, 0)
@@ -217,18 +454,16 @@ static func spawn_energy_beam(host: Node, parent: Node3D, from_pos: Vector3, to_
 	var dist: float = maxf(1.0, start.distance_to(end))
 	var mid: Vector3 = start.lerp(end, 0.5)
 
-	# Charge sphere at hands
 	var charge_m := SphereMesh.new()
-	charge_m.radius = radius * 1.45
-	charge_m.height = radius * 2.9
-	var charge := _spawn_mesh(root, charge_m, start, _emissive_mat(core_col, 4.8, 0.96))
+	charge_m.radius = radius * 1.55
+	charge_m.height = radius * 3.1
+	var charge := _spawn_mesh(root, charge_m, start, _emissive_mat(core_col, 5.0, 0.96))
 
-	# Inner bright beam core + outer plasma sleeve
 	var c_in := CylinderMesh.new()
 	c_in.top_radius = radius * 0.55
 	c_in.bottom_radius = radius * 0.55
 	c_in.height = dist
-	var b_in := _spawn_mesh(root, c_in, mid, _emissive_mat(core_col.lightened(0.45), 5.0, 0.98))
+	var b_in := _spawn_mesh(root, c_in, mid, _emissive_mat(core_col.lightened(0.45), 5.4, 0.98))
 	b_in.look_at_from_position(mid, end, Vector3.UP)
 	b_in.rotate_object_local(Vector3.RIGHT, PI * 0.5)
 
@@ -236,41 +471,71 @@ static func spawn_energy_beam(host: Node, parent: Node3D, from_pos: Vector3, to_
 	c_out.top_radius = radius
 	c_out.bottom_radius = radius
 	c_out.height = dist
-	var b_out := _spawn_mesh(root, c_out, mid, _emissive_mat(outer_col, 3.4, 0.62))
+	var b_out := _spawn_mesh(root, c_out, mid, _emissive_mat(outer_col, 3.8, 0.66))
 	b_out.look_at_from_position(mid, end, Vector3.UP)
 	b_out.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+
+	# Shockwave rings along beam barrel (classic Dokkan beam visual!)
+	for i in range(4):
+		var rm := TorusMesh.new()
+		rm.inner_radius = radius * 1.05
+		rm.outer_radius = radius * 1.45
+		var rr := _spawn_mesh(root, rm, start.lerp(end, float(i + 1) / 5.0), _emissive_mat(outer_col.lightened(0.25), 4.0, 0.80))
+		rr.look_at(end, Vector3.UP)
+		rr.rotate_object_local(Vector3.RIGHT, PI * 0.5)
 
 	b_in.scale = Vector3(0.05, 1.0, 0.05)
 	b_out.scale = Vector3(0.05, 1.0, 0.05)
 	var tw := host.create_tween()
-	tw.tween_property(b_in, "scale", Vector3(1.25, 1.0, 1.25), 0.14).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(b_out, "scale", Vector3(1.45, 1.0, 1.45), 0.16)
-	tw.tween_interval(0.28)
+	tw.tween_property(b_in, "scale", Vector3(1.3, 1.0, 1.3), 0.14).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(b_out, "scale", Vector3(1.55, 1.0, 1.55), 0.16)
+	tw.tween_interval(0.32)
 	tw.tween_property(b_in, "scale", Vector3(0.02, 1.0, 0.02), 0.18)
 	tw.parallel().tween_property(b_out, "scale", Vector3(0.02, 1.0, 0.02), 0.18)
 	tw.parallel().tween_property(charge, "scale", Vector3.ONE * 0.05, 0.18)
-	_auto_free(host, root, 0.65)
+	_auto_free(host, root, 0.72)
 
-# --- DRAGON BALL Z: SPIRIT BOMB (GIANT DESCENDING SPHERE) ---
+static func spawn_projectile_barrage(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, col: Color, count := 6, thin_laser := false) -> void:
+	var root := Node3D.new()
+	parent.add_child(root)
+	var start := from_pos + Vector3(0, 1.35, 0)
+	for i in range(count):
+		var off := Vector3(randf_range(-0.9, 0.9), randf_range(-0.2, 0.8), randf_range(-0.6, 0.6))
+		var mesh: Mesh
+		if thin_laser:
+			var bm := BoxMesh.new()
+			bm.size = Vector3(0.10, 0.10, 1.85)
+			mesh = bm
+		else:
+			var sm := SphereMesh.new()
+			sm.radius = 0.28
+			sm.height = 0.56
+			mesh = sm
+		var p := _spawn_mesh(root, mesh, start + Vector3(randf_range(-0.3, 0.3), randf_range(-0.1, 0.3), 0), _emissive_mat(col, 4.4, 0.95))
+		p.look_at(to_pos + off + Vector3(0, 1.1, 0), Vector3.UP)
+		var tw := host.create_tween()
+		tw.tween_property(p, "position", to_pos + off + Vector3(0, 1.1, 0), 0.20).set_delay(float(i) * 0.045)
+	_auto_free(host, root, 0.58)
+
 static func spawn_spirit_bomb(host: Node, parent: Node3D, from_pos: Vector3, target_center: Vector3) -> void:
 	var root := Node3D.new()
-	root.position = from_pos + Vector3(0, 4.6, 0)
+	root.position = from_pos + Vector3(0, 5.2, 0)
 	parent.add_child(root)
 	var core := SphereMesh.new()
-	core.radius = 1.45
-	core.height = 2.9
-	_spawn_mesh(root, core, Vector3.ZERO, _emissive_mat(Color(0.55, 0.90, 1.0), 4.6, 0.94))
+	core.radius = 1.65
+	core.height = 3.3
+	_spawn_mesh(root, core, Vector3.ZERO, _emissive_mat(Color(0.55, 0.92, 1.0), 4.8, 0.95))
 	var shell := SphereMesh.new()
-	shell.radius = 1.85
-	shell.height = 3.7
-	_spawn_mesh(root, shell, Vector3.ZERO, _emissive_mat(Color(0.20, 0.62, 1.0), 3.0, 0.45))
+	shell.radius = 2.15
+	shell.height = 4.3
+	_spawn_mesh(root, shell, Vector3.ZERO, _emissive_mat(Color(0.20, 0.62, 1.0), 3.4, 0.48))
 
 	root.scale = Vector3.ONE * 0.25
 	var tw := host.create_tween()
-	tw.tween_property(root, "scale", Vector3.ONE * 1.35, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(root, "scale", Vector3.ONE * 1.45, 0.36).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(root, "position", target_center + Vector3(0, 1.1, 0), 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_property(root, "scale", Vector3.ONE * 2.6, 0.18)
-	_auto_free(host, root, 0.98)
+	tw.tween_property(root, "scale", Vector3.ONE * 2.9, 0.18)
+	_auto_free(host, root, 1.05)
 
 # --- PERSISTENT TRANSFORMATION / BOSS AURA NODE ---
 static func attach_aura(target: Node3D, col: Color, with_lightning := false) -> Node3D:

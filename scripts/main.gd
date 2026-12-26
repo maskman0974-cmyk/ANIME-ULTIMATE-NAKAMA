@@ -946,20 +946,10 @@ func _snap_to_ground(node: Node3D, weight: float, max_up := 1.4) -> void:
 
 func _animate_rig(rig: Node3D, t: float, moving: bool, force_anim := "") -> void:
 	if rig == null or not is_instance_valid(rig): return
-	var ap := rig.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var ap := CharAnimController.find_animation_player(rig)
 	if ap != null:
-		var anims := ap.get_animation_list()
 		var want := force_anim.to_lower() if force_anim != "" else ("run" if moving else "idle")
-		var chosen := ""
-		for an in anims:
-			var al := an.to_lower()
-			if al == want or al.find("_" + want) != -1 or al.find(want) != -1:
-				chosen = an; break
-		if chosen == "" and anims.size() > 0: chosen = anims[0]
-		if chosen != "":
-			var ares := ap.get_animation(chosen)
-			if ares != null: ares.loop_mode = Animation.LOOP_LINEAR
-			if ap.current_animation != chosen or not ap.is_playing(): ap.play(chosen, 0.12)
+		CharAnimController.play_clip(rig, want, 0.12)
 		return
 	var body := rig.find_child("BodyPivot", true, false) as Node3D
 	var leg_l := rig.find_child("LegLPivot", true, false) as Node3D
@@ -1236,7 +1226,8 @@ func _process(delta: float) -> void:
 		elif not moving:
 			_snap_to_ground(player_node, delta * 12.0, 0.85)
 
-		_animate_rig(player_node, clock * (1.35 if sprinting else 1.0), moving)
+		var p_anim := "jump" if not is_grounded else (("run" if sprinting else "walk") if moving else "idle")
+		_animate_rig(player_node, clock * (1.35 if sprinting else 1.0), moving, p_anim)
 
 		# Up to 4 Party Followers with anti-overlap & stuck recovery!
 		var fpositions: Array = []
@@ -1262,7 +1253,7 @@ func _process(delta: float) -> void:
 				fn.position += diff.normalized() * minf(diff.length(), (15.0 if sprinting else 10.6) * delta)
 				fn.position.y = lerpf(fn.position.y, steer_target.y, delta * 12.0)
 				fn.rotation.y = lerp_angle(fn.rotation.y, atan2(diff.x, diff.z), delta * 9.0)
-			_animate_rig(fn, clock + float(i) * 0.7, f_moving)
+			_animate_rig(fn, clock + float(i) * 0.7, f_moving, ("run" if sprinting else "walk") if f_moving else "idle")
 			fpositions.append(fn.position)
 
 		for n in world_npcs:
@@ -1353,22 +1344,24 @@ func _process(delta: float) -> void:
 		cam.look_at(player_node.position + Vector3(0, 1.45, 0), Vector3.UP)
 
 	elif mode == "COMBAT":
-		if combat_cam != null:
+		if combat_cam != null and combat_cam.active:
 			combat_cam.update_camera(delta)
-		for h in party_combat:
-			if h["hp"] > 0 and is_instance_valid(h["node"]):
-				var ov: String = combat_anim_override.get(h["node"].get_instance_id(), "")
-				_animate_rig(h["node"], clock, ov == "run", ov)
-		for e in enemies_combat:
-			if e["hp"] > 0 and is_instance_valid(e["node"]):
-				var ov: String = combat_anim_override.get(e["node"].get_instance_id(), "")
-				_animate_rig(e["node"], clock + 0.9, ov == "run", ov)
-		var shake_off := Vector3.ZERO
-		if cam_shake > 0.0:
-			cam_shake = maxf(0.0, cam_shake - delta * 2.8)
-			shake_off = Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * cam_shake * 0.65
-		cam.position = cam.position.lerp(combat_cam_target_pos, delta * 6.5) + shake_off
-		cam.look_at(combat_cam_target_look, Vector3.UP)
+		else:
+			var shake_off := Vector3.ZERO
+			if cam_shake > 0.0:
+				cam_shake = maxf(0.0, cam_shake - delta * 2.8)
+				shake_off = Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * cam_shake * 0.65
+			cam.position = cam.position.lerp(combat_cam_target_pos, delta * 6.5) + shake_off
+			cam.look_at(combat_cam_target_look, Vector3.UP)
+		if not combat_busy:
+			for h in party_combat:
+				if h["hp"] > 0 and is_instance_valid(h["node"]):
+					var ov: String = combat_anim_override.get(h["node"].get_instance_id(), "guard" if bool(h.get("guarding", false)) else "")
+					_animate_rig(h["node"], clock, ov == "run", ov)
+			for e in enemies_combat:
+				if e["hp"] > 0 and is_instance_valid(e["node"]):
+					var ov: String = combat_anim_override.get(e["node"].get_instance_id(), "guard" if bool(e.get("guarding", false)) else "")
+					_animate_rig(e["node"], clock + 0.9, ov == "run", ov)
 
 func _on_action_pressed() -> void:
 	if nearby_npc != null:
@@ -1540,6 +1533,8 @@ func _trigger_transform(cur: Dictionary, tf: Dictionary) -> void:
 func _execute_guard(cur: Dictionary) -> void:
 	if combat_busy: return
 	cur["guarding"] = true; cur["sp"] = min(100, cur["sp"] + 35)
+	if is_instance_valid(cur.get("node")):
+		CharAnimController.play_clip(cur["node"], "guard", 0.10)
 	combat_status_lbl.text = "%s guards and charges +35 SP!" % cur["data"]["name"]
 	turn_cursor += 1
 	_next_turn()
@@ -1635,7 +1630,6 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 	var target_e: Dictionary = enemies_combat[selected_enemy_idx]
 	var targets: Array = enemies_combat.filter(func(e): return int(e["hp"]) > 0) if mv.get("target", "SINGLE") == "AOE" else [target_e]
 	combat_status_lbl.text = "%s unleashes %s!!" % [cur["data"]["name"], mv["name"]]
-	fx_overlay.trigger_fx(mv.get("fx", "punch"), cur["data"]["color"], mv["name"], 0.85 / spd, cur["data"]["name"])
 
 	var atk_payload: Dictionary = mv.duplicate()
 	atk_payload["color"] = cur["data"]["color"]
@@ -1664,6 +1658,9 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 		func():
 			if enemies_combat.all(func(e): return int(e["hp"]) <= 0):
 				audio.play_sfx("victory")
+				for h in party_combat:
+					if int(h["hp"]) > 0 and is_instance_valid(h["node"]):
+						CharAnimController.play_clip(h["node"], "victory", 0.10, true)
 				combat_status_lbl.text = "VICTORY! All enemies defeated!"
 				var t_end := get_tree().create_timer(0.95 / spd)
 				t_end.timeout.connect(func(): _finish_combat(true))
@@ -1675,7 +1672,8 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 						break
 			turn_cursor += 1
 			_next_turn(),
-		spd
+		spd,
+		fx_overlay
 	)
 
 func _execute_enemy_turn(e: Dictionary) -> void:
@@ -1700,6 +1698,8 @@ func _execute_enemy_turn(e: Dictionary) -> void:
 	# Archetype AI: DEFENSIVE guards occasionally when below 45% HP
 	if arch == "DEFENSIVE" and int(e["hp"]) < int(float(e["max_hp"]) * 0.45) and randf() < 0.45:
 		e["guarding"] = true
+		if is_instance_valid(e.get("node")):
+			CharAnimController.play_clip(e["node"], "guard", 0.10)
 		combat_status_lbl.text = "🛡 %s fortifies its defense!" % e["data"]["name"]
 		audio.play_sfx("click", -5.0)
 		var tg := get_tree().create_timer(0.65 / spd)
@@ -1732,13 +1732,17 @@ func _execute_enemy_turn(e: Dictionary) -> void:
 			_refresh_combat_ui(),
 		func():
 			if party_combat.all(func(p): return int(p["hp"]) <= 0):
+				for h in party_combat:
+					if is_instance_valid(h["node"]):
+						CharAnimController.play_clip(h["node"], "defeat", 0.10, true)
 				combat_status_lbl.text = "DEFEATED! Your party recovers upon returning."
 				var td := get_tree().create_timer(0.95 / spd)
 				td.timeout.connect(func(): _finish_combat(false))
 				return
 			turn_cursor += 1
 			_next_turn(),
-		spd
+		spd,
+		fx_overlay
 	)
 
 func _finish_combat(won: bool) -> void:

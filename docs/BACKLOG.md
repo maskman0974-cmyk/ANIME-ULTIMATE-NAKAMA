@@ -4,34 +4,27 @@ Milestones are grouped into coherent, testable increments to avoid task fragment
 
 ---
 
-## M1 — Core Gameplay Verification, Character & Combat Loop Hardening *(Recommended First Gameplay Milestone)*
-- **Priority**: P0 (Next)
-- **Status**: Planned
+## M1 — Character Production (16 Rigged & Animated), Dokkan Battle Combat & Core QA Suite
+- **Priority**: P0
+- **Status**: **Completed** (PR on `feat/character-production-battle-integration`)
 - **Scope**:
-  - Add a dedicated active verification script (`scripts/tests/verify_gameplay_core.gd`) covering the gaps currently unverified by `v12`/`v7`:
-    - All 21 character models/scenes (`models/hero_*.glb` + `assets/characters/anu_v9/scenes/*.tscn`) and 6 boss models load and instantiate cleanly without broken references.
-    - Lv 1–50 stat/milestone progression formulas, XP cap, 5-member party/leader switching, combat damage/guard/crit math, boss phase-2 trigger logic, and Save v2 `.bak` corruption recovery (modernizing the valuable checks from legacy `verify_v2_loop.gd`).
-  - Audit and fix any real gameplay bugs uncovered in combat turn flow, boss phase transitions, transformations, recruitment, or character scene instantiation.
-  - Register the new suite in `tools/run_tests.sh`.
-- **Dependencies**: Permanent workflow PR merged into `dev/anu-main`.
-- **Acceptance Criteria**:
-  - All 21 characters and 6 bosses load cleanly in headless Godot 4.3 with zero missing resources.
-  - Progression, combat math, and Save v2 `.bak` recovery pass automated assertions.
-  - Zero regressions in `verify_v12_evolution.gd` (16/16) and `verify_v7_full_qa.gd` (43/43).
-- **Relevant Tests**: `./tools/run_tests.sh core`, `./tools/run_tests.sh all` (plus new `verify_gameplay_core.gd`).
+  - Upgraded all 16 stylized v9.0 GLB characters via Blender 4.0 pipeline (`tools/rig_and_animate_characters.py`) into unified skinned GLBs (`assets/characters/anu_v10_rigged/`), preserving `assets/characters/anu_v9/` as immutable backups.
+  - Added 29–37 bone skeletons, normalized smooth weights (`0` unweighted verts), 9 facial morph targets, and 17 animation clips (16 core + 1 character-specific signature) per character.
+  - Integrated `CharAnimController`, all 16 v10 scenes into `GameDB`, and the 5-file Dokkan Battle combat update (fixing `main.gd` legacy static camera override and busy-animation clobbering).
+  - Added `scripts/tests/verify_character_production.gd` (97 checks) and `scripts/tests/verify_character_combat_integration.gd` (15 checks covering all 21 heroes, 39 attacks, 12 choreographies, 3 K.O. finishers, Lv 1–50 progression, combat math, Save v2 `.bak` recovery, and Android performance budgets) to `./tools/run_tests.sh all` (171 total checks).
+- **Acceptance Criteria**: All 171 automated checks pass (`0 FAILED`), all 16 characters visually verified across 4 poses, debug APK built & verified.
 
 ---
 
-## M2 — Android Tablet UX, Mobile Performance & APK Optimization
-- **Priority**: P1
+## M2 — Android Tablet UX, Mobile Performance & APK Optimization *(Next Priority)*
+- **Priority**: P0 (Next)
 - **Status**: Planned
 - **Scope**:
-  - Audit touch joystick, camera drag, action/sprint buttons, and modal layouts in `scripts/main.gd` for Android tablet aspect ratios and ergonomic hit targets.
+  - Playtest `versionCode 16` (`10.0.0-v14-rigged-dokkan`) on Android tablet; audit touch joystick, camera drag, action/sprint buttons, Dokkan cut-in banner scaling, and modal layouts on tablet aspect ratios.
   - Clean up triplanar height-map warnings across `assets/worlds/materials/*_v5_PBR.tres` (without altering visual quality or failing v5 PBR checks).
-  - Verify whether `assets/worlds/anu_v2/*` and `assets/worlds/anu_v3/*` are unreferenced at runtime and exclude unused legacy assets in `export_presets.cfg` to reduce APK size from ~316 MB.
+  - Verify whether `assets/worlds/anu_v2/*` and `assets/worlds/anu_v3/*` are unreferenced at runtime and exclude unused legacy world assets in `export_presets.cfg` to further reduce APK size.
   - Fix headless test scene cleanup leaks in `verify_v7_full_qa.gd` if non-intrusive.
-  - Build a real-device Android debug APK (`./tools/build_android_apk.sh`) for tablet playtesting and record feedback.
-- **Dependencies**: M1 completed.
+- **Dependencies**: M1 PR merged + tablet playtest feedback.
 - **Acceptance Criteria**:
   - Clean debug APK build with reduced size and verified `apksigner` signature.
   - No missing resources when exporting with updated `exclude_filter`.

@@ -15,8 +15,10 @@ Usage: ./tools/run_tests.sh <command>
 Commands:
   check-env         Fast check that Godot 4.3.stable, templates, keystore, and .godot/ are ready
   core              Run canonical core suite (scripts/tests/verify_v12_evolution.gd)
+  chars             Run Phase 3 16-character rig/skin/animation gate (scripts/tests/verify_character_production.gd)
+  combat            Run character+Dokkan combat integration & perf suite (scripts/tests/verify_character_combat_integration.gd)
   worlds            Run canonical v7.0 world QA suite (scripts/tests/verify_v7_full_qa.gd)
-  all               Run full canonical regression (core + worlds)
+  all               Run full canonical regression (core + chars + combat + worlds)
   script <relpath>  Run a specific SceneTree test script under this repo
   -h, --help        Show this help
 EOF
@@ -79,11 +81,19 @@ case "$cmd" in
   core)
     run_suite "scripts/tests/verify_v12_evolution.gd"
     ;;
+  chars)
+    run_suite "scripts/tests/verify_character_production.gd"
+    ;;
+  combat)
+    run_suite "scripts/tests/verify_character_combat_integration.gd"
+    ;;
   worlds)
     run_suite "scripts/tests/verify_v7_full_qa.gd"
     ;;
   all)
     run_suite "scripts/tests/verify_v12_evolution.gd"
+    run_suite "scripts/tests/verify_character_production.gd"
+    run_suite "scripts/tests/verify_character_combat_integration.gd"
     run_suite "scripts/tests/verify_v7_full_qa.gd"
     ;;
   script)
