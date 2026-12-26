@@ -29,20 +29,37 @@ static func play_attack_sequence(
 	speed_scale := 1.0,
 	fx_overlay: Control = null
 ) -> void:
-	var a_node: Node3D = attacker["node"]
+	var raw_a = attacker.get("node", null)
+	if not is_instance_valid(raw_a) or not (raw_a is Node3D):
+		if on_impact.is_valid(): on_impact.call()
+		if on_complete.is_valid(): on_complete.call()
+		return
+	var a_node: Node3D = raw_a
 	var home_pos: Vector3 = attacker.get("home_pos", a_node.position)
 	var home_rot_y: float = attacker.get("home_rot_y", a_node.rotation.y)
 	var side: String = attacker.get("side", "HERO")
 	var aid: String = str(atk.get("id", ""))
 	var fx_kind: String = str(atk.get("fx", "punch"))
 	var col: Color = atk.get("color", Color(1.0, 0.72, 0.18))
-	var spd: float = maxf(0.5, speed_scale)
+	var spd: float = clampf(speed_scale, 0.5, 4.0)
 	var is_aoe: bool = (atk.get("target", "SINGLE") == "AOE" or bool(atk.get("aoe", false)))
-	var is_ultimate: bool = float(atk.get("power", 1.0)) >= 2.20 or int(atk.get("sp", 0)) >= 48
 	var choreo: String = _get_choreography(aid, fx_kind, is_aoe)
+	var profile: Dictionary = CombatCinematic.build_profile(attacker, atk, choreo)
+	var tier: String = str(profile.get("tier", CombatCinematic.TIER_HEAVY))
+	var is_basic: bool = (tier == CombatCinematic.TIER_BASIC)
+	var is_ultimate: bool = (tier == CombatCinematic.TIER_ULTIMATE)
+
+	# Synchronize all presentation subsystems to the active Battle Speed
+	CombatVFX.set_speed_scale(spd)
+	if combat_cam:
+		combat_cam.set_speed_scale(spd)
+	if fx_overlay and fx_overlay.has_method("set_speed_scale"):
+		fx_overlay.set_speed_scale(spd)
 
 	var primary_target: Dictionary = targets[0] if not targets.is_empty() else {}
-	var t_pos: Vector3 = primary_target["node"].position if (not primary_target.is_empty() and is_instance_valid(primary_target["node"])) else (arena_center + Vector3(0, 0, -2.5))
+	var raw_pt = primary_target.get("node", null) if not primary_target.is_empty() else null
+	var primary_tn: Node3D = raw_pt if (is_instance_valid(raw_pt) and raw_pt is Node3D) else null
+	var t_pos: Vector3 = primary_tn.position if primary_tn != null else (arena_center + Vector3(0, 0, -2.5))
 	var target_center: Vector3 = _compute_center(targets, t_pos)
 
 	var dir_to_t: Vector3 = (target_center - home_pos)
@@ -55,12 +72,21 @@ static func play_attack_sequence(
 	var melee_pos: Vector3 = t_pos - dir_n * 1.85
 	var past_pos: Vector3 = t_pos + dir_n * 2.65
 
-	# --- STAGE 1: DOKKAN CUT-IN & CHARGE-UP ---
+	var prep_sec: float = float(profile.get("prep_sec", 0.26))
+	var antic_sec: float = float(profile.get("anticipation_sec", 0.14))
+	var impact_hold_sec: float = float(profile.get("impact_hold_sec", 0.44))
+	var hitstop_sec: float = float(profile.get("hitstop_sec", 0.08))
+	var base_shake: float = float(profile.get("shake", 0.55))
+
+	# --- STAGE 1: TIERED INTRO CAMERA, MANGA CUT-IN & ANTICIPATION BEAT ---
 	if combat_cam:
-		combat_cam.focus_cutin(a_node.global_position, side, is_ultimate)
-	if fx_overlay and fx_overlay.has_method("trigger_dokkan_cutin"):
-		var speaker: String = str(attacker.get("data", {}).get("name", ""))
-		fx_overlay.trigger_dokkan_cutin(speaker, str(atk.get("name", "Attack")), col, is_ultimate, (0.95 if is_ultimate else 0.72) / spd)
+		_apply_intro_camera(combat_cam, str(profile.get("intro_cam", "low_hero")), a_node.global_position, target_center, side, is_ultimate)
+	if fx_overlay and (bool(profile.get("use_manga_panel", false)) or bool(profile.get("use_cutin_banner", false))):
+		var cut_dur: float = (1.15 if is_ultimate else 0.88) / spd
+		if fx_overlay.has_method("trigger_manga_cutin"):
+			fx_overlay.trigger_manga_cutin(profile, cut_dur)
+		elif fx_overlay.has_method("trigger_dokkan_cutin"):
+			fx_overlay.trigger_dokkan_cutin(str(profile.get("speaker", "")), str(profile.get("move_name", "Attack")), col, is_ultimate, cut_dur)
 	if audio_mgr:
 		if choreo in ["beam_cannon", "sky_summon", "rasengan_charge"]:
 			audio_mgr.play_sfx("charge", -5.0)
@@ -71,11 +97,13 @@ static func play_attack_sequence(
 
 	var tw := host.create_tween()
 	var combat_clip: String = CharAnimController.pick_combat_clip(a_node, atk, choreo)
-	CharAnimController.set_expression(a_node, "expr_determined", 1.0)
+	CharAnimController.set_expression(a_node, "expr_angry" if is_ultimate else "expr_determined", 1.0)
 	CharAnimController.play_clip(a_node, combat_clip, 0.08, true, spd)
-	# Heroic crouch / squash charge-up
-	tw.tween_property(a_node, "scale", Vector3(1.10, 0.86, 1.10), 0.14 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(a_node, "rotation:y", face_yaw, 0.12 / spd)
+	# Deliberate heroic crouch / focus wind-up + brief anime anticipation pause
+	tw.tween_property(a_node, "scale", Vector3(1.10, 0.86, 1.10), prep_sec / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(a_node, "rotation:y", face_yaw, minf(0.18, prep_sec) / spd)
+	if antic_sec > 0.02:
+		tw.tween_interval(antic_sec / spd)
 
 	# --- STAGE 2 & 3: FLUID ANIME CHOREOGRAPHY (12 DISTINCT FIGHT STYLES) ---
 	match choreo:
@@ -86,18 +114,18 @@ static func play_attack_sequence(
 			tw.tween_callback(func():
 				if is_instance_valid(a_node):
 					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, a_node.rotation.y, col)
-				if combat_cam: combat_cam.focus_dash_track(home_pos, t_pos, side)
+				if combat_cam and not is_basic: combat_cam.focus_dash_track(home_pos, t_pos, side)
 			)
-			tw.tween_property(a_node, "position", flank_pos, 0.10 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-			tw.parallel().tween_property(a_node, "scale", Vector3(0.92, 1.12, 0.92), 0.08 / spd)
-			tw.parallel().tween_property(a_node, "rotation:x", 0.32, 0.08 / spd)
+			tw.tween_property(a_node, "position", flank_pos, 0.12 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "scale", Vector3(0.92, 1.12, 0.92), 0.10 / spd)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.32, 0.10 / spd)
 			tw.tween_callback(func():
 				if is_instance_valid(a_node):
 					CombatVFX.spawn_impact_burst(host, arena_root, t_pos, col, 0.85)
 					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, a_node.rotation.y, col)
 				if fx_overlay and fx_overlay.has_method("trigger_combo_hit"): fx_overlay.trigger_combo_hit(2)
 				if audio_mgr: audio_mgr.play_sfx("hit", -5.0)
-				if combat_cam: combat_cam.focus_aerial(t_pos, 3.8)
+				if combat_cam and not is_basic: combat_cam.focus_aerial(t_pos, 3.8)
 			)
 			tw.tween_property(a_node, "position", sky_pos, 0.11 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 			tw.parallel().tween_property(a_node, "rotation:x", 0.55, 0.10 / spd)
@@ -114,7 +142,7 @@ static func play_attack_sequence(
 			tw.tween_callback(func():
 				if is_instance_valid(a_node):
 					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, a_node.rotation.y, col)
-				if combat_cam: combat_cam.focus_dash_track(home_pos, past_pos, side)
+				if combat_cam and not is_basic: combat_cam.focus_dash_track(home_pos, past_pos, side)
 			)
 			tw.tween_property(a_node, "rotation:x", 0.42, 0.08 / spd)
 			tw.parallel().tween_property(a_node, "scale", Vector3(0.88, 1.08, 1.25), 0.08 / spd)
@@ -122,7 +150,7 @@ static func play_attack_sequence(
 			tw.tween_callback(func():
 				if is_instance_valid(a_node):
 					CombatVFX.spawn_afterimage(host, arena_root, t_pos, face_yaw, col)
-				if combat_cam: combat_cam.focus_impact(target_center, is_ultimate)
+				if combat_cam and not is_basic: combat_cam.focus_impact(target_center, is_ultimate)
 				_spawn_signature_vfx(host, arena_root, audio_mgr, home_pos, target_center, atk, fx_kind, col)
 			)
 			tw.tween_property(a_node, "scale", Vector3.ONE, 0.08 / spd)
@@ -156,7 +184,7 @@ static func play_attack_sequence(
 			tw.tween_callback(func():
 				if is_instance_valid(a_node):
 					CombatVFX.spawn_afterimage(host, arena_root, a_node.position, face_yaw, col)
-				if combat_cam: combat_cam.focus_dash_track(home_pos, t_pos, side)
+				if combat_cam and not is_basic: combat_cam.focus_dash_track(home_pos, t_pos, side)
 			)
 			tw.tween_property(a_node, "position", melee_pos, 0.17 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
@@ -172,8 +200,9 @@ static func play_attack_sequence(
 					if audio_mgr: audio_mgr.play_sfx("hit", -6.0)
 				)
 			tw.tween_callback(func():
-				if combat_cam: combat_cam.focus_impact(target_center, is_ultimate)
-				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+				if combat_cam and not is_basic: combat_cam.focus_impact(target_center, is_ultimate)
+				if is_instance_valid(a_node):
+					_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
 			)
 			tw.tween_interval(0.12 / spd)
 
@@ -294,18 +323,19 @@ static func play_attack_sequence(
 		_:
 			# "rubber_stretch" / crisp melee strike
 			tw.tween_callback(func():
-				if combat_cam: combat_cam.focus_dash_track(home_pos, t_pos, side)
+				if combat_cam and not is_basic: combat_cam.focus_dash_track(home_pos, t_pos, side)
 			)
-			tw.tween_property(a_node, "position", melee_pos if aid != "ATK_GUM_PISTOL" else (home_pos + dir_n * 1.5), 0.18 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
-			tw.parallel().tween_property(a_node, "rotation:x", 0.30, 0.12 / spd)
+			tw.tween_property(a_node, "position", melee_pos if aid != "ATK_GUM_PISTOL" else (home_pos + dir_n * 1.5), 0.20 / spd).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.14 / spd)
+			tw.parallel().tween_property(a_node, "rotation:x", 0.30, 0.14 / spd)
 			tw.tween_callback(func():
-				if combat_cam: combat_cam.focus_impact(target_center, is_ultimate)
-				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+				if combat_cam and not is_basic: combat_cam.focus_impact(target_center, is_ultimate)
+				if is_instance_valid(a_node):
+					_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
 			)
-			tw.tween_interval(0.16 / spd)
+			tw.tween_interval(0.18 / spd)
 
-	# --- STAGE 4 & 5: SYNCHRONIZED IMPACT + SAKUGA HITSTOP + K.O. FINISHER HIGHLIGHT ---
+	# --- STAGE 4 & 5: SYNCHRONIZED IMPACT + SAKUGA HITSTOP + ENEMY REACTION / K.O. FINISHER ---
 	var ko_extra_hold := {"extra": 0.0}
 	tw.tween_callback(func():
 		# Track who was alive BEFORE damage so we detect fresh K.O.s accurately!
@@ -323,10 +353,13 @@ static func play_attack_sequence(
 
 		var any_ko: bool = not freshly_ko.is_empty()
 		if combat_cam:
-			combat_cam.trigger_hitstop(0.16 if any_ko else (0.10 if is_ultimate else 0.05))
-			combat_cam.add_shake(1.0 if any_ko else (0.85 if is_ultimate else 0.48))
+			combat_cam.trigger_hitstop(0.18 if any_ko else hitstop_sec)
+			combat_cam.add_shake(1.0 if any_ko else base_shake)
+			if not any_ko and str(profile.get("reaction_cam", "none")) == "enemy_reaction" and is_instance_valid(primary_tn) and is_instance_valid(a_node):
+				combat_cam.focus_enemy_reaction(primary_tn.global_position, a_node.global_position)
 		if fx_overlay and fx_overlay.has_method("trigger_flash"):
-			fx_overlay.trigger_flash(Color.WHITE if any_ko else col.lightened(0.45), 0.24 if any_ko else 0.14)
+			var flash_dur: float = (0.24 if any_ko else (0.18 if is_ultimate else 0.12)) / spd
+			fx_overlay.trigger_flash(Color.WHITE if any_ko else col.lightened(0.45), flash_dur)
 
 		if audio_mgr:
 			if choreo in ["iaijutsu_dash", "spin_vortex"]:
@@ -342,23 +375,25 @@ static func play_attack_sequence(
 
 		var ko_style := _pick_ko_style(choreo)
 		var killer_name: String = str(attacker.get("data", {}).get("name", "Hero"))
+		var a_origin: Vector3 = a_node.position if is_instance_valid(a_node) else home_pos
 
 		for tgt in targets:
-			if not is_instance_valid(tgt["node"]): continue
-			var tn: Node3D = tgt["node"]
+			var raw_tn = tgt.get("node", null)
+			if not is_instance_valid(raw_tn) or not (raw_tn is Node3D): continue
+			var tn: Node3D = raw_tn
 			var is_ko: bool = int(tgt.get("hp", 1)) <= 0
 			if is_ko and freshly_ko.has(tgt):
 				CombatVFX.spawn_ko_shockwave(host, arena_root, tn.position, col)
 				var victim_name: String = str(tgt.get("data", {}).get("name", "Enemy"))
-				_play_ko_finisher(host, arena_root, combat_cam, fx_overlay, tn, a_node.position, ko_style, killer_name, victim_name, col, spd)
-				ko_extra_hold["extra"] = 0.72
+				_play_ko_finisher(host, arena_root, combat_cam, fx_overlay, tn, a_origin, ko_style, killer_name, victim_name, col, spd)
+				ko_extra_hold["extra"] = 0.78
 			else:
-				CombatVFX.spawn_impact_burst(host, arena_root, tn.position, col, 1.45 if is_ultimate else 1.0)
-				_play_target_hit_reaction(host, tn, a_node.position, is_ko, spd)
+				CombatVFX.spawn_impact_burst(host, arena_root, tn.position, col, 1.45 if is_ultimate else (0.85 if is_basic else 1.08))
+				_play_target_hit_reaction(host, tn, a_origin, is_ko, spd)
 	)
 
-	# Reaction / K.O. dramatic showcase window
-	tw.tween_interval((0.46 if is_ultimate else 0.34) / spd)
+	# Reaction / K.O. dramatic showcase window (scaled cleanly by Battle Speed)
+	tw.tween_interval(impact_hold_sec / spd)
 	tw.tween_callback(func():
 		if float(ko_extra_hold["extra"]) > 0.0:
 			var t_ko := host.get_tree().create_timer(float(ko_extra_hold["extra"]) / spd)
@@ -368,6 +403,17 @@ static func play_attack_sequence(
 		else:
 			_recover_attacker(host, a_node, home_pos, home_rot_y, combat_cam, on_complete, spd)
 	)
+
+static func _apply_intro_camera(combat_cam: CombatCamera, shot: String, actor_pos: Vector3, target_pos: Vector3, side: String, is_ultimate: bool) -> void:
+	match shot:
+		"face_closeup":
+			combat_cam.focus_face_closeup(actor_pos, side)
+		"over_shoulder":
+			combat_cam.focus_over_shoulder(actor_pos, target_pos, side)
+		"side_on":
+			combat_cam.focus_side_on(actor_pos, target_pos)
+		_:
+			combat_cam.focus_low_hero(actor_pos, side, is_ultimate)
 
 static func _recover_attacker(
 	host: Node,
@@ -383,10 +429,10 @@ static func _recover_attacker(
 		if on_complete.is_valid(): on_complete.call()
 		return
 	var tw := host.create_tween()
-	tw.tween_property(a_node, "rotation:x", 0.0, 0.12 / spd)
-	tw.parallel().tween_property(a_node, "position", home_pos, 0.22 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	tw.parallel().tween_property(a_node, "rotation:y", home_rot_y, 0.18 / spd)
-	tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.14 / spd)
+	tw.tween_property(a_node, "rotation:x", 0.0, 0.14 / spd)
+	tw.parallel().tween_property(a_node, "position", home_pos, 0.24 / spd).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tw.parallel().tween_property(a_node, "rotation:y", home_rot_y, 0.20 / spd)
+	tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.16 / spd)
 	tw.tween_callback(func():
 		if is_instance_valid(a_node):
 			a_node.position = home_pos
@@ -417,7 +463,7 @@ static func _play_ko_finisher(
 	var orig_pos: Vector3 = tn.position
 	CharAnimController.play_clip(tn, "knockdown", 0.05, true, spd)
 	if fx_overlay and fx_overlay.has_method("trigger_ko_finish"):
-		fx_overlay.trigger_ko_finish(style, killer_name, victim_name, col, 1.35 / spd)
+		fx_overlay.trigger_ko_finish(style, killer_name, victim_name, col, 1.45 / spd)
 
 	var tw := host.create_tween()
 	if style == "camera_smash":
@@ -465,27 +511,50 @@ static func play_transformation_sequence(
 	audio_mgr: AudioMgr,
 	actor: Dictionary,
 	tf_data: Dictionary,
-	on_complete: Callable
+	on_complete: Callable,
+	speed_scale := 1.0,
+	fx_overlay: Control = null
 ) -> void:
-	var node: Node3D = actor["node"]
+	var raw_node = actor.get("node", null)
+	if not is_instance_valid(raw_node) or not (raw_node is Node3D):
+		if on_complete.is_valid(): on_complete.call()
+		return
+	var node: Node3D = raw_node
+	var spd: float = clampf(speed_scale, 0.5, 4.0)
 	var col: Color = tf_data.get("aura", tf_data.get("color", Color(1.0, 0.85, 0.15)))
 	var with_bolts: bool = str(tf_data.get("name", "")).contains("Super Saiyan") or str(tf_data.get("name", "")).contains("Gear 5") or str(tf_data.get("name", "")).contains("Blue")
 
-	CharAnimController.play_clip(node, "victory", 0.08, true)
-	CharAnimController.set_expression(node, "expr_angry", 1.0)
+	CombatVFX.set_speed_scale(spd)
 	if combat_cam:
+		combat_cam.set_speed_scale(spd)
 		combat_cam.start_transform_orbit(node.global_position, 3.8, 1.75)
 		combat_cam.add_shake(0.65)
+	if fx_overlay and fx_overlay.has_method("set_speed_scale"):
+		fx_overlay.set_speed_scale(spd)
+		if fx_overlay.has_method("trigger_manga_cutin"):
+			fx_overlay.trigger_manga_cutin({
+				"tier": CombatCinematic.TIER_TRANSFORM,
+				"speaker": str(actor.get("data", {}).get("name", "Hero")),
+				"move_name": str(tf_data.get("name", "AWAKENING")),
+				"tag": "TRANSFORMATION",
+				"emblem": "⚡",
+				"accent": col,
+				"use_manga_panel": true,
+				"speedline_density": 42,
+				"panel_label": "AWAKENED TRANSFORMATION"
+			}, 1.25 / spd)
 	if audio_mgr:
 		audio_mgr.play_sfx("transform", -4.0)
 
+	CharAnimController.play_clip(node, "victory", 0.08, true, spd)
+	CharAnimController.set_expression(node, "expr_angry", 1.0)
 	CombatVFX.attach_aura(node, col, with_bolts)
 	CombatVFX.spawn_ko_shockwave(host, arena_root, node.position, col)
 
 	var tw := host.create_tween()
-	tw.tween_property(node, "scale", Vector3(1.14, 1.14, 1.14), 0.30).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.55)
-	tw.tween_property(node, "scale", Vector3.ONE, 0.18)
+	tw.tween_property(node, "scale", Vector3(1.14, 1.14, 1.14), 0.34 / spd).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.58 / spd)
+	tw.tween_property(node, "scale", Vector3.ONE, 0.20 / spd)
 	tw.tween_callback(func():
 		if is_instance_valid(node):
 			CharAnimController.set_expression(node, "neutral", 0.0)
@@ -667,7 +736,8 @@ static func _compute_center(targets: Array, fallback: Vector3) -> Vector3:
 	var acc := Vector3.ZERO
 	var count := 0
 	for t in targets:
-		if is_instance_valid(t["node"]):
-			acc += t["node"].position
+		var raw_n = t.get("node", null)
+		if is_instance_valid(raw_n) and raw_n is Node3D:
+			acc += (raw_n as Node3D).position
 			count += 1
 	return (acc / float(count)) if count > 0 else fallback

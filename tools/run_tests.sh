@@ -18,7 +18,9 @@ Commands:
   chars             Run Phase 3 16-character rig/skin/animation gate (scripts/tests/verify_character_production.gd)
   combat            Run character+Dokkan combat integration & perf suite (scripts/tests/verify_character_combat_integration.gd)
   worlds            Run canonical v7.0 world QA suite (scripts/tests/verify_v7_full_qa.gd)
-  all               Run full canonical regression (core + chars + combat + worlds)
+  gameplay          Run gameplay bugfix & 23-map navigation suite (scripts/tests/verify_gameplay_fixes.gd)
+  cinematic         Run cinematic battle, Battle Speed & 5-party perf suite (scripts/tests/verify_cinematic_battle_and_speed.gd)
+  all               Run full canonical regression (core + chars + combat + worlds + gameplay + cinematic)
   script <relpath>  Run a specific SceneTree test script under this repo
   -h, --help        Show this help
 EOF
@@ -90,11 +92,19 @@ case "$cmd" in
   worlds)
     run_suite "scripts/tests/verify_v7_full_qa.gd"
     ;;
+  gameplay)
+    run_suite "scripts/tests/verify_gameplay_fixes.gd"
+    ;;
+  cinematic)
+    run_suite "scripts/tests/verify_cinematic_battle_and_speed.gd"
+    ;;
   all)
     run_suite "scripts/tests/verify_v12_evolution.gd"
     run_suite "scripts/tests/verify_character_production.gd"
     run_suite "scripts/tests/verify_character_combat_integration.gd"
     run_suite "scripts/tests/verify_v7_full_qa.gd"
+    run_suite "scripts/tests/verify_gameplay_fixes.gd"
+    run_suite "scripts/tests/verify_cinematic_battle_and_speed.gd"
     ;;
   script)
     if [ $# -lt 2 ]; then

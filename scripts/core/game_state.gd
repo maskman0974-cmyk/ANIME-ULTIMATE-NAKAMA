@@ -11,6 +11,8 @@ const LEGACY_V10_PATH := "user://anu_v10_save.json"
 const MAX_LEVEL := 50
 const MAX_PARTY := 5
 const MAX_EQUIPPED_ATTACKS := 4
+const BATTLE_SPEED_OPTIONS := [0.75, 1.0, 1.25, 1.5]
+const DEFAULT_BATTLE_SPEED := 0.75
 
 var chars_by_id: Dictionary = {}
 var attacks_by_id: Dictionary = {}
@@ -33,7 +35,41 @@ var discovered_landmarks: Array = []
 var bonus_hp: int = 0
 var bonus_atk: int = 0
 var shenron_wished: bool = false
-var settings: Dictionary = {"cam_sens": 1.0, "outlines": true, "battle_speed": 1.0, "audio_on": true}
+var settings: Dictionary = {"cam_sens": 1.0, "outlines": true, "battle_speed": DEFAULT_BATTLE_SPEED, "audio_on": true}
+
+static func sanitize_battle_speed(val: float) -> float:
+	var best: float = DEFAULT_BATTLE_SPEED
+	var best_d: float = 999.0
+	for opt in BATTLE_SPEED_OPTIONS:
+		var d: float = absf(val - float(opt))
+		if d < best_d:
+			best_d = d
+			best = float(opt)
+	return best
+
+static func battle_speed_label(val: float) -> String:
+	var s := sanitize_battle_speed(val)
+	if is_equal_approx(s, 0.75): return "0.75x — Slow"
+	if is_equal_approx(s, 1.0):  return "1.0x — Normal"
+	if is_equal_approx(s, 1.25): return "1.25x — Fast"
+	return "1.5x — Very Fast"
+
+func get_battle_speed() -> float:
+	return sanitize_battle_speed(float(settings.get("battle_speed", DEFAULT_BATTLE_SPEED)))
+
+func set_battle_speed(val: float) -> float:
+	var clean := sanitize_battle_speed(val)
+	settings["battle_speed"] = clean
+	return clean
+
+func cycle_battle_speed() -> float:
+	var cur := get_battle_speed()
+	var idx := 0
+	for i in range(BATTLE_SPEED_OPTIONS.size()):
+		if is_equal_approx(cur, float(BATTLE_SPEED_OPTIONS[i])):
+			idx = (i + 1) % BATTLE_SPEED_OPTIONS.size()
+			break
+	return set_battle_speed(float(BATTLE_SPEED_OPTIONS[idx]))
 
 func _init() -> void:
 	attacks_by_id = GameDB.get_attacks()
@@ -311,6 +347,7 @@ func _try_load_v2(path: String) -> bool:
 	var st = parsed.get("settings", {})
 	if st is Dictionary:
 		for k in st.keys(): settings[k] = st[k]
+	settings["battle_speed"] = sanitize_battle_speed(float(settings.get("battle_speed", DEFAULT_BATTLE_SPEED)))
 	return true
 
 func _try_migrate_v10() -> bool:

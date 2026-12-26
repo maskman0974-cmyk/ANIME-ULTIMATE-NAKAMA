@@ -43,6 +43,7 @@ var step_timer := 0.0
 var world_water_y := -1.2
 var world_bound_x := 42.0
 var world_bound_z := 42.0
+var current_spawn_pos := Vector3(0, 1.2, 10)
 
 # --- Camera & Touch ---
 var cam_yaw := 0.0
@@ -51,7 +52,9 @@ var cam_dist := 10.2
 var joy_touch_id := -1
 var joy_origin := Vector2.ZERO
 var joy_vec := Vector2.ZERO
+var joy_last_msec := 0
 var cam_touch_id := -1
+var _interaction_busy := false
 
 # Dynamic Combat Camera
 var combat_cam_target_pos := Vector3(0, 5.4, 14.4)
@@ -290,13 +293,7 @@ func _build_ui() -> void:
 	mvb.add_child(btn_cont)
 
 	var btn_new := _make_btn("★  NEW GAME (VERSION 2.0)", Color(0.92, 0.44, 0.10), func():
-		gs.reset_new_game()
-		gs.save_game()
-		_enter_explore("LOC_NEXUS", Vector3(0, 1.2, 10))
-		_play_cutscene("res://art/cutscene_nexus.jpg", [
-			{"speaker": "Monkey D. Luffy", "color": Color(0.95, 0.20, 0.22), "text": "WHOA!! Three giant dimensional gateways in one floating sky-citadel?!"},
-			{"speaker": "Monkey D. Luffy", "color": Color(0.95, 0.20, 0.22), "text": "One Piece, Naruto, and Dragon Ball worlds are connected here! Let's explore, recruit up to 5 nakama, and master our transformations!"}
-		], func(): _show_banner("Welcome to The Nexus! Try JUMP, SPRINT, or enter any Dimensional Gateway!", 4.8))
+		_start_new_game()
 	, 19)
 	btn_new.custom_minimum_size = Vector2(0, 54); mvb.add_child(btn_new)
 
@@ -312,32 +309,35 @@ func _build_ui() -> void:
 	explore_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(explore_hud)
 
-	# Top-Left Location, Leader Level & Quest Tracker
+	# Top-Left Location, Leader Level & Quest Tracker (non-blocking so left-side touch joystick never gets swallowed)
 	var tl_panel := _make_panel(Color(0.05, 0.08, 0.15, 0.88), Color(1.0, 0.80, 0.20, 0.88))
 	tl_panel.position = Vector2(14, 14); tl_panel.custom_minimum_size = Vector2(360, 0)
+	tl_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	explore_hud.add_child(tl_panel)
-	var tl_vb := VBoxContainer.new(); tl_vb.add_theme_constant_override("separation", 3); tl_panel.add_child(tl_vb)
+	var tl_vb := VBoxContainer.new(); tl_vb.add_theme_constant_override("separation", 3); tl_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE; tl_panel.add_child(tl_vb)
 
-	var top_row := HBoxContainer.new(); tl_vb.add_child(top_row)
+	var top_row := HBoxContainer.new(); top_row.mouse_filter = Control.MOUSE_FILTER_IGNORE; tl_vb.add_child(top_row)
 	world_lbl = Label.new(); world_lbl.text = "THE NEXUS"
 	world_lbl.add_theme_font_size_override("font_size", 16); world_lbl.modulate = Color(1.0, 0.88, 0.28)
-	world_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL; top_row.add_child(world_lbl)
+	world_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL; world_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE; top_row.add_child(world_lbl)
 
 	db_counter_lbl = Label.new(); db_counter_lbl.text = "🐉 0/7"
 	db_counter_lbl.add_theme_font_size_override("font_size", 14); db_counter_lbl.modulate = Color(1.0, 0.62, 0.12)
+	db_counter_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top_row.add_child(db_counter_lbl)
 
 	leader_hud_lbl = Label.new(); leader_hud_lbl.add_theme_font_size_override("font_size", 13)
-	leader_hud_lbl.modulate = Color(0.45, 0.94, 1.0); tl_vb.add_child(leader_hud_lbl)
+	leader_hud_lbl.modulate = Color(0.45, 0.94, 1.0); leader_hud_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE; tl_vb.add_child(leader_hud_lbl)
 
 	quest_tracker_lbl = Label.new(); quest_tracker_lbl.add_theme_font_size_override("font_size", 12)
-	quest_tracker_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; tl_vb.add_child(quest_tracker_lbl)
+	quest_tracker_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; quest_tracker_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE; tl_vb.add_child(quest_tracker_lbl)
 
 	# Top-Center RPG Menu Bar: PARTY | QUESTS | WORLD MAP | DEX | OPTIONS
 	var btn_bar := HBoxContainer.new()
 	btn_bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	btn_bar.offset_left = 385; btn_bar.offset_right = -175; btn_bar.offset_top = 14; btn_bar.offset_bottom = 58
 	btn_bar.add_theme_constant_override("separation", 7); btn_bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	btn_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	explore_hud.add_child(btn_bar)
 	btn_bar.add_child(_make_btn("PARTY", Color(0.14, 0.56, 0.88), _open_party_manager, 14))
 	btn_bar.add_child(_make_btn("QUESTS", Color(0.86, 0.50, 0.10), _open_quest_log, 14))
@@ -361,6 +361,7 @@ func _build_ui() -> void:
 	ctrl_row.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	ctrl_row.offset_left = -360; ctrl_row.offset_right = -18; ctrl_row.offset_top = -98; ctrl_row.offset_bottom = -24
 	ctrl_row.add_theme_constant_override("separation", 8); ctrl_row.alignment = BoxContainer.ALIGNMENT_END
+	ctrl_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	explore_hud.add_child(ctrl_row)
 
 	ctrl_row.add_child(_make_btn("CAM", Color(0.28, 0.34, 0.44), func():
@@ -379,6 +380,7 @@ func _build_ui() -> void:
 	jhint.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	jhint.offset_left = 18; jhint.offset_top = -32; jhint.offset_right = 460; jhint.offset_bottom = -8
 	jhint.add_theme_font_size_override("font_size", 12); jhint.modulate = Color(1, 1, 1, 0.72)
+	jhint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	explore_hud.add_child(jhint)
 
 	# ---------- 3. VISUAL NOVEL CUTSCENE PANEL ----------
@@ -449,7 +451,7 @@ func _build_ui() -> void:
 
 	settings_panel = _make_panel(Color(0.05, 0.08, 0.16, 0.96), Color(0.45, 0.78, 1.0))
 	settings_panel.set_anchors_preset(Control.PRESET_CENTER)
-	settings_panel.offset_left = -265; settings_panel.offset_right = 265; settings_panel.offset_top = -195; settings_panel.offset_bottom = 195
+	settings_panel.offset_left = -265; settings_panel.offset_right = 265; settings_panel.offset_top = -220; settings_panel.offset_bottom = 220
 	settings_panel.visible = false; ui.add_child(settings_panel)
 
 	minigame_panel = _make_panel(Color(0.05, 0.08, 0.16, 0.96), Color(0.18, 0.92, 0.98))
@@ -460,9 +462,11 @@ func _build_ui() -> void:
 	banner_panel = _make_panel(Color(0.06, 0.12, 0.22, 0.94), Color(1.0, 0.86, 0.24))
 	banner_panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	banner_panel.offset_left = 190; banner_panel.offset_right = -190; banner_panel.offset_top = 68; banner_panel.offset_bottom = 122
+	banner_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	banner_panel.visible = false; ui.add_child(banner_panel)
 	banner_lbl = Label.new(); banner_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner_lbl.add_theme_font_size_override("font_size", 16); banner_lbl.modulate = Color(1.0, 0.94, 0.34)
+	banner_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	banner_panel.add_child(banner_lbl)
 
 func _make_modal(border: Color) -> PanelContainer:
@@ -471,9 +475,30 @@ func _make_modal(border: Color) -> PanelContainer:
 	p.offset_left = 54; p.offset_right = -54; p.offset_top = 38; p.offset_bottom = -38
 	p.visible = false; ui.add_child(p); return p
 
+func _reset_input_state() -> void:
+	joy_touch_id = -1
+	cam_touch_id = -1
+	joy_vec = Vector2.ZERO
+	vel_xz = Vector2.ZERO
+	joy_last_msec = 0
+
+func _close_all_modals() -> void:
+	if party_panel: party_panel.visible = false
+	if quest_log_panel: quest_log_panel.visible = false
+	if map_panel: map_panel.visible = false
+	if dex_panel: dex_panel.visible = false
+	if settings_panel: settings_panel.visible = false
+	if minigame_panel: minigame_panel.visible = false
+	_reset_input_state()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_reset_input_state()
+
 func _set_mode(new_mode: String) -> void:
 	mode = new_mode
-	joy_touch_id = -1; cam_touch_id = -1; joy_vec = Vector2.ZERO
+	_reset_input_state()
+	_interaction_busy = false
 	title_panel.visible = (mode == "TITLE")
 	explore_hud.visible = (mode == "EXPLORE")
 	combat_hud.visible = (mode == "COMBAT")
@@ -481,9 +506,27 @@ func _set_mode(new_mode: String) -> void:
 	world_root.visible = (mode != "COMBAT")
 	combat_root.visible = (mode == "COMBAT")
 	if mode == "EXPLORE":
+		_snap_explore_camera()
 		_update_explore_hud()
 
+func _start_new_game() -> void:
+	_close_all_modals()
+	active_quest = null
+	combat_busy = false
+	_interaction_busy = false
+	gs.reset_new_game()
+	gs.save_game()
+	_enter_explore("LOC_NEXUS", Vector3(0, 1.2, 10))
+	_play_cutscene("res://art/cutscene_nexus.jpg", [
+		{"speaker": "Monkey D. Luffy", "color": Color(0.95, 0.20, 0.22), "text": "WHOA!! Three giant dimensional gateways in one floating sky-citadel?!"},
+		{"speaker": "Monkey D. Luffy", "color": Color(0.95, 0.20, 0.22), "text": "One Piece, Naruto, and Dragon Ball worlds are connected here! Let's explore, recruit up to 5 nakama, and master our transformations!"}
+	], func():
+		_set_mode("EXPLORE")
+		_show_banner("Welcome to The Nexus! Try JUMP, SPRINT, or enter any Dimensional Gateway!", 4.8)
+	)
+
 func _enter_explore(loc_id: String, pos: Vector3) -> void:
+	_close_all_modals()
 	_load_location(loc_id, pos)
 	_set_mode("EXPLORE")
 
@@ -529,6 +572,9 @@ func _finish_cutscene() -> void:
 	cutscene_panel.visible = false
 	if cs_on_done.is_valid():
 		var cb := cs_on_done; cs_on_done = Callable(); cb.call()
+	# Safety guarantee: never remain stuck in CUTSCENE mode after cutscene finishes
+	if mode == "CUTSCENE":
+		_set_mode("EXPLORE")
 
 # ================= WORLD MAP FAST TRAVEL (23 LOCATIONS) =================
 func _open_world_map() -> void:
@@ -758,9 +804,31 @@ func _open_settings() -> void:
 		audio.enabled = bool(gs.settings["audio_on"])
 		gs.save_game(); _open_settings()
 	, 15))
-	vb.add_child(_make_btn("Battle Speed: %.1fx" % float(gs.settings["battle_speed"]), Color(0.56, 0.34, 0.76), func():
-		gs.settings["battle_speed"] = 1.5 if float(gs.settings["battle_speed"]) < 1.2 else 1.0; gs.save_game(); _open_settings()
-	, 15))
+	var cur_spd := gs.get_battle_speed()
+	var spd_lbl := Label.new()
+	spd_lbl.text = "Battle Speed: %s" % GameState.battle_speed_label(cur_spd)
+	spd_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	spd_lbl.add_theme_font_size_override("font_size", 14)
+	spd_lbl.modulate = Color(0.95, 0.88, 0.42)
+	vb.add_child(spd_lbl)
+	var spd_row := HBoxContainer.new()
+	spd_row.add_theme_constant_override("separation", 6)
+	vb.add_child(spd_row)
+	for opt in GameState.BATTLE_SPEED_OPTIONS:
+		var spd_val: float = float(opt)
+		var active_opt: bool = absf(cur_spd - spd_val) < 0.05
+		var short_lbl: String = "%.2fx" % spd_val if absf(spd_val - 0.75) < 0.01 or absf(spd_val - 1.25) < 0.01 else "%.1fx" % spd_val
+		var sub_name: String = "Slow" if absf(spd_val - 0.75) < 0.01 else ("Normal" if absf(spd_val - 1.0) < 0.01 else ("Fast" if absf(spd_val - 1.25) < 0.01 else "V.Fast"))
+		var spd_cb := func():
+			gs.set_battle_speed(spd_val)
+			if combat_cam != null: combat_cam.set_speed_scale(gs.get_battle_speed())
+			if fx_overlay != null and fx_overlay.has_method("set_speed_scale"): fx_overlay.set_speed_scale(gs.get_battle_speed())
+			CombatVFX.set_speed_scale(gs.get_battle_speed())
+			gs.save_game()
+			_open_settings()
+		var b := _make_btn("%s\n%s" % [short_lbl, sub_name], Color(0.84, 0.56, 0.14) if active_opt else Color(0.26, 0.24, 0.40), spd_cb, 12)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		spd_row.add_child(b)
 	if mode != "TITLE":
 		vb.add_child(_make_btn("SAVE & RETURN TO TITLE", Color(0.74, 0.42, 0.12), func():
 			if player_node != null: gs.player_pos = player_node.position
@@ -887,17 +955,33 @@ func _add_trimesh(node: Node) -> void:
 	for ch in node.get_children():
 		_add_trimesh(ch)
 
-# ================= STRICT COLLISION, JUMP, GRAVITY & CAMERA AVOIDANCE =================
-func _probe_ground(xz: Vector3, ref_y: float) -> Dictionary:
+# ================= STRICT COLLISION, STAIR TRAVERSAL, JUMP, GRAVITY & CAMERA AVOIDANCE =================
+func _probe_ground(xz: Vector3, ref_y: float, move_dir := Vector3.ZERO) -> Dictionary:
 	if absf(xz.x) > world_bound_x or absf(xz.z) > world_bound_z: return {"ok": false}
 	var space := get_world_3d().direct_space_state
 	if space == null: return {"ok": true, "y": ref_y, "normal": Vector3.UP}
-	var ghit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(xz.x, ref_y + 0.90, xz.z), Vector3(xz.x, ref_y - 3.5, xz.z)))
-	if not ghit or not ghit.has("position"): return {"ok": false}
-	var ny: float = ghit["position"].y
-	var nrm: Vector3 = ghit["normal"]
-	if nrm.y < 0.70 or ny < world_water_y: return {"ok": false}
-	return {"ok": true, "y": ny, "normal": nrm}
+	var top_y := ref_y + 1.15
+	var bot_y := ref_y - 3.80
+	var ghit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(xz.x, top_y, xz.z), Vector3(xz.x, bot_y, xz.z)))
+	if ghit and ghit.has("position"):
+		var ny: float = float(ghit["position"].y)
+		var nrm: Vector3 = ghit["normal"]
+		if nrm.y >= 0.48 and ny >= world_water_y:
+			return {"ok": true, "y": ny, "normal": nrm}
+	# Stair-riser lookahead: when hitting a vertical stair riser edge, sample slightly ahead to find the adjacent tread
+	if move_dir.length_squared() > 0.0001:
+		var fwd := Vector3(move_dir.x, 0.0, move_dir.z).normalized()
+		for off_d: float in [0.24, 0.42]:
+			var sx := xz.x + fwd.x * off_d
+			var sz := xz.z + fwd.z * off_d
+			if absf(sx) > world_bound_x or absf(sz) > world_bound_z: continue
+			var ahit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(sx, top_y, sz), Vector3(sx, bot_y, sz)))
+			if ahit and ahit.has("position"):
+				var ay: float = float(ahit["position"].y)
+				var anrm: Vector3 = ahit["normal"]
+				if anrm.y >= 0.48 and ay >= world_water_y and ay - ref_y <= 0.96:
+					return {"ok": true, "y": ay, "normal": anrm}
+	return {"ok": false}
 
 func _can_step_to(cur_pos: Vector3, next_xz: Vector3) -> Dictionary:
 	for sz in world_solid_zones:
@@ -909,15 +993,23 @@ func _can_step_to(cur_pos: Vector3, next_xz: Vector3) -> Dictionary:
 	var space := get_world_3d().direct_space_state
 	if space == null: return {"ok": true, "y": cur_pos.y}
 	var dir_xz := Vector3(next_xz.x - cur_pos.x, 0.0, next_xz.z - cur_pos.z)
-	if dir_xz.length() > 0.001:
-		var w_from := Vector3(cur_pos.x, cur_pos.y + 0.95, cur_pos.z)
-		var w_to := w_from + dir_xz.normalized() * (dir_xz.length() + 0.55)
-		var whit := space.intersect_ray(PhysicsRayQueryParameters3D.create(w_from, w_to))
-		if whit and whit.has("normal") and absf(whit["normal"].y) < 0.55:
-			return {"ok": false}
-	var pr := _probe_ground(next_xz, cur_pos.y)
+	var pr := _probe_ground(next_xz, cur_pos.y, dir_xz)
 	if not pr["ok"]: return {"ok": false}
-	if float(pr["y"]) - cur_pos.y > 0.62 and is_grounded: return {"ok": false}
+	var next_y: float = float(pr["y"])
+	if next_y - cur_pos.y > 0.95 and is_grounded: return {"ok": false}
+	if dir_xz.length() > 0.001:
+		var fwd_dir := dir_xz.normalized()
+		var ray_y := maxf(cur_pos.y, next_y) + 0.55
+		var w_from := Vector3(cur_pos.x, ray_y, cur_pos.z)
+		var w_to := w_from + fwd_dir * (dir_xz.length() + 0.48)
+		var whit := space.intersect_ray(PhysicsRayQueryParameters3D.create(w_from, w_to))
+		if whit and whit.has("normal") and absf(float(whit["normal"].y)) < 0.42:
+			# Distinguish a true wall from a traversable step/ramp lip just ahead of the ray
+			var hpos: Vector3 = whit["position"]
+			var top_probe := _probe_ground(Vector3(hpos.x + fwd_dir.x * 0.16, cur_pos.y, hpos.z + fwd_dir.z * 0.16), cur_pos.y, fwd_dir)
+			var is_step_lip: bool = (top_probe["ok"] and float(top_probe["y"]) - cur_pos.y <= 0.95)
+			if not is_step_lip:
+				return {"ok": false}
 	return pr
 
 func _do_jump() -> void:
@@ -931,18 +1023,54 @@ func _on_switch_leader() -> void:
 		_show_banner("Recruit more heroes to switch characters!", 2.5); return
 	var new_id := gs.cycle_leader()
 	gs.save_game()
-	var pos := player_node.position if player_node else Vector3(0, 1.2, 10)
+	var pos := player_node.position if player_node else current_spawn_pos
 	_spawn_party_in_world(pos)
+	_snap_explore_camera()
 	_update_explore_hud()
 	_show_banner("Switched Leader: %s!" % gs.chars_by_id[new_id]["name"], 2.2)
 
-func _snap_to_ground(node: Node3D, weight: float, max_up := 1.4) -> void:
+func _snap_to_ground(node: Node3D, weight: float, max_up := 1.6) -> void:
 	if node == null or not is_instance_valid(node): return
 	var space := get_world_3d().direct_space_state
 	if space == null: return
 	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(node.position.x, node.position.y + max_up, node.position.z), Vector3(node.position.x, node.position.y - 6.0, node.position.z)))
-	if hit and hit.has("position") and float(hit["position"].y) >= world_water_y - 0.5:
+	if hit and hit.has("position") and float(hit["position"].y) >= world_water_y - 0.15:
 		node.position.y = lerpf(node.position.y, float(hit["position"].y), clampf(weight, 0.0, 1.0))
+
+func _resolve_safe_spawn(desired: Vector3) -> Vector3:
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return desired
+	var probe := _probe_ground(desired, desired.y)
+	if probe["ok"]:
+		return Vector3(desired.x, float(probe["y"]), desired.z)
+	# Try wide vertical ray from above desired spawn
+	var hi := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(desired.x, desired.y + 8.0, desired.z), Vector3(desired.x, desired.y - 8.0, desired.z)))
+	if hi and hi.has("position") and float(hi["normal"].y) >= 0.48 and float(hi["position"].y) >= world_water_y:
+		return Vector3(desired.x, float(hi["position"].y), desired.z)
+	# Radial search around desired spawn if obstructed or over water
+	for rad: float in [1.5, 3.0, 5.0]:
+		for ai in range(8):
+			var a := float(ai) * PI * 0.25
+			var cand := Vector3(desired.x + cos(a) * rad, desired.y, desired.z + sin(a) * rad)
+			var cpr := _probe_ground(cand, desired.y)
+			if cpr["ok"]:
+				return Vector3(cand.x, float(cpr["y"]), cand.z)
+	return desired
+
+func _snap_explore_camera() -> void:
+	if cam == null or player_node == null or not is_instance_valid(player_node):
+		return
+	var focus := player_node.position + Vector3(0, 1.85, 0)
+	var off := Vector3(sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch), cos(cam_yaw) * cos(cam_pitch)) * cam_dist
+	var desired_cam := focus + off
+	var space := get_world_3d().direct_space_state
+	if space != null:
+		var chit := space.intersect_ray(PhysicsRayQueryParameters3D.create(focus, desired_cam))
+		if chit and chit.has("position"):
+			desired_cam = focus.lerp(chit["position"], 0.85)
+	cam.position = desired_cam
+	cam.look_at(player_node.position + Vector3(0, 1.45, 0), Vector3.UP)
 
 func _animate_rig(rig: Node3D, t: float, moving: bool, force_anim := "") -> void:
 	if rig == null or not is_instance_valid(rig): return
@@ -983,13 +1111,20 @@ func _animate_rig(rig: Node3D, t: float, moving: bool, force_anim := "") -> void
 func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 	if not gs.locations_by_id.has(loc_id) or not bool(gs.locations_by_id[loc_id].get("playable_3d", false)):
 		loc_id = "LOC_NEXUS"
+	_reset_input_state()
+	_interaction_busy = false
 	gs.current_location = loc_id
 	gs.discover_location(loc_id)
 	var loc: Dictionary = gs.locations_by_id[loc_id]
 
-	for c in world_root.get_children(): c.queue_free()
+	# Remove old world children immediately so stale colliders never block frame-0 spawn probing
+	for c in world_root.get_children():
+		world_root.remove_child(c)
+		c.queue_free()
+	player_node = null
 	world_npcs.clear(); world_portals.clear(); world_dbs.clear(); world_treasures.clear(); world_landmarks.clear(); world_solid_zones.clear(); world_anim_items.clear()
 	follower_nodes.clear(); leader_trail.clear()
+	nearby_npc = null; nearby_portal = null
 
 	world_lbl.text = loc["name"].to_upper()
 	world_water_y = float(loc.get("water_y", -1.2))
@@ -1042,6 +1177,7 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 		var npc_node := _load_glb(_resolve_model_path(n["model"]), true)
 		npc_node.position = n["pos"] + Vector3(0, 1.4, 0)
 		world_root.add_child(npc_node)
+		_snap_to_ground(npc_node, 1.0, 2.5)
 		var is_mg: bool = (n["type"] != "QUEST")
 		var done := gs.completed_minigames.has(n["type"]) if is_mg else gs.completed_quests.has(n.get("quest_id", ""))
 		var mcol := Color(0.18, 0.92, 0.98) if is_mg else (Color(0.32, 0.94, 0.48) if done else Color(1.0, 0.86, 0.14))
@@ -1053,6 +1189,7 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 	for db in GameDB.get_dragon_balls():
 		if db["location"] != loc_id or gs.collected_dbs.has(db["id"]): continue
 		var dbn := Node3D.new(); dbn.position = db["pos"]; world_root.add_child(dbn)
+		_snap_to_ground(dbn, 1.0, 2.5)
 		var orb := WorldBuilder.add_sphere(dbn, Vector3(0, 0.6, 0), 0.45, Color(1.0, 0.58, 0.04), true)
 		WorldBuilder.add_cyl(dbn, Vector3(0, 2.2, 0), 0.16, 3.6, Color(1.0, 0.84, 0.18), true)
 		WorldBuilder.add_label(dbn, Vector3(0, 1.6, 0), "🐉 %d-Star Dragon Ball" % db["stars"], Color(1.0, 0.88, 0.24), 38)
@@ -1062,6 +1199,7 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 	for tr in GameDB.get_treasures():
 		if tr["location"] != loc_id or gs.collected_treasures.has(tr["id"]): continue
 		var trn := Node3D.new(); trn.position = tr["pos"]; world_root.add_child(trn)
+		_snap_to_ground(trn, 1.0, 2.5)
 		var chest := WorldBuilder.add_box(trn, Vector3(0, 0.45, 0), Vector3(1.1, 0.8, 0.8), Color(0.86, 0.62, 0.14), true)
 		WorldBuilder.add_label(trn, Vector3(0, 1.65, 0), "💎 " + tr["name"], Color(1.0, 0.92, 0.36), 36)
 		world_anim_items.append({"node": chest, "base_y": 0.45})
@@ -1074,31 +1212,41 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 	for p in GameDB.get_portals():
 		if p["from"] != loc_id: continue
 		var pnode := Node3D.new(); pnode.position = p["pos"]; world_root.add_child(pnode)
+		_snap_to_ground(pnode, 1.0, 2.5)
 		WorldBuilder.add_cyl(pnode, Vector3(0, 0.18, 0), 2.4, 0.36, Color(0.14, 0.18, 0.28))
 		var beam := WorldBuilder.add_cyl(pnode, Vector3(0, 2.4, 0), 1.6, 4.4, p["color"], true)
 		world_anim_items.append({"node": beam, "spin": 1.3})
 		WorldBuilder.add_label(pnode, Vector3(0, 5.1, 0), "PORTAL: " + p["label"], Color.WHITE, 46)
 		world_portals.append({"data": p, "node": pnode})
 
-	_spawn_party_in_world(spawn_pos)
-	gs.player_pos = spawn_pos
+	var safe_spawn := _resolve_safe_spawn(spawn_pos)
+	current_spawn_pos = safe_spawn
+	_spawn_party_in_world(safe_spawn)
+	_snap_explore_camera()
+	gs.player_pos = safe_spawn
 	gs.save_game()
 	_update_explore_hud()
 
 func _spawn_party_in_world(pos: Vector3) -> void:
-	if player_node != null and is_instance_valid(player_node): player_node.queue_free()
+	if player_node != null and is_instance_valid(player_node):
+		if player_node.get_parent() != null: player_node.get_parent().remove_child(player_node)
+		player_node.queue_free()
 	for fn in follower_nodes:
-		if is_instance_valid(fn): fn.queue_free()
+		if is_instance_valid(fn):
+			if fn.get_parent() != null: fn.get_parent().remove_child(fn)
+			fn.queue_free()
 	follower_nodes.clear(); leader_trail.clear()
 
 	if gs.party.is_empty(): gs.party = ["CHAR_LUFFY"]
 	var ldef: Dictionary = gs.chars_by_id[gs.party[0]]
 	player_node = _load_glb(_resolve_model_path(ldef["model"]), true, Color.WHITE if bool(ldef["has_custom_model"]) else ldef["color"])
 	player_node.position = pos; world_root.add_child(player_node)
-	vel_y = 0.0; is_grounded = true
+	_snap_to_ground(player_node, 1.0, 2.5)
+	vel_y = 0.0; vel_xz = Vector2.ZERO; is_grounded = true
 
+	var base_pos := player_node.position
 	for i in range(100):
-		leader_trail.append(pos + Vector3(0, 0, float(i) * 0.12))
+		leader_trail.append(base_pos + Vector3(0, 0, float(i) * 0.12))
 
 	# Up to 4 followers in clean V-formation behind the leader!
 	for idx in range(1, gs.party.size()):
@@ -1106,33 +1254,124 @@ func _spawn_party_in_world(pos: Vector3) -> void:
 		var fnode := _load_glb(_resolve_model_path(fdef["model"]), true, Color.WHITE if bool(fdef["has_custom_model"]) else fdef["color"])
 		var side := -1.0 if (idx % 2 == 1) else 1.0
 		var row_d := ceilf(float(idx) * 0.5)
-		fnode.position = pos + Vector3(side * 1.45 * row_d, 0, 2.0 * row_d)
+		fnode.position = base_pos + Vector3(side * 1.45 * row_d, 0, 2.0 * row_d)
 		world_root.add_child(fnode)
+		_snap_to_ground(fnode, 1.0, 2.5)
 		follower_nodes.append(fnode)
+
+# ================= GUARDED ITEM PICKUP & INTERACTION RECOVERY =================
+func cancel_active_interaction() -> void:
+	_interaction_busy = false
+	_reset_input_state()
+	if mode == "MINIGAME":
+		minigame_panel.visible = false
+		mg_active_type = ""
+		_set_mode("EXPLORE")
+	elif mode == "CUTSCENE":
+		cs_on_done = Callable()
+		cutscene_panel.visible = false
+		_set_mode("EXPLORE")
+
+func _collect_treasure(ti: int) -> bool:
+	if _interaction_busy or ti < 0 or ti >= world_treasures.size(): return false
+	_interaction_busy = true
+	var tr_item: Dictionary = world_treasures[ti]
+	var td: Dictionary = tr_item["data"]
+	var node = tr_item.get("node")
+	if not gs.collected_treasures.has(td["id"]):
+		gs.collected_treasures.append(td["id"])
+	gs.bonus_hp += int(td.get("bonus_hp", 10))
+	gs.bonus_atk += int(td.get("bonus_atk", 2))
+	for cid in gs.party:
+		gs.grant_xp(cid, int(td.get("xp", 120)))
+	if node != null and is_instance_valid(node):
+		node.queue_free()
+	world_treasures.remove_at(ti)
+	audio.play_sfx("treasure", -4.0)
+	if player_node != null and is_instance_valid(player_node):
+		gs.player_pos = player_node.position
+	gs.save_game()
+	_update_explore_hud()
+	_show_banner("💎 Found %s! (+%d XP, +%d HP, +%d ATK)" % [td["name"], int(td.get("xp", 120)), int(td.get("bonus_hp", 10)), int(td.get("bonus_atk", 2))], 4.5)
+	_interaction_busy = false
+	return true
+
+func _discover_landmark(lm_item: Dictionary) -> bool:
+	if _interaction_busy: return false
+	var lmd: Dictionary = lm_item["data"]
+	if gs.discovered_landmarks.has(lmd["id"]): return false
+	_interaction_busy = true
+	gs.discovered_landmarks.append(lmd["id"])
+	for cid in gs.party:
+		gs.grant_xp(cid, int(lmd.get("xp", 100)))
+	audio.play_sfx("npc", -5.0)
+	gs.save_game()
+	_show_banner("🗺 Landmark Discovered: %s (+%d XP)" % [lmd["name"], int(lmd.get("xp", 100))], 4.0)
+	_interaction_busy = false
+	return true
+
+func _collect_dragon_ball(idx: int) -> bool:
+	if _interaction_busy or idx < 0 or idx >= world_dbs.size(): return false
+	_interaction_busy = true
+	var db_item: Dictionary = world_dbs[idx]
+	var dbd: Dictionary = db_item["data"]
+	var node = db_item.get("node")
+	if not gs.collected_dbs.has(dbd["id"]):
+		gs.collected_dbs.append(dbd["id"])
+	if node != null and is_instance_valid(node):
+		node.queue_free()
+	world_dbs.remove_at(idx)
+	audio.play_sfx("levelup")
+	if player_node != null and is_instance_valid(player_node):
+		gs.player_pos = player_node.position
+	gs.save_game()
+	_update_explore_hud()
+	if gs.collected_dbs.size() >= 7 and not gs.shenron_wished:
+		gs.shenron_wished = true; gs.bonus_hp += 40; gs.bonus_atk += 12
+		gs.recruit_character("CHAR_WHITEBEARD"); gs.save_game()
+		_interaction_busy = false
+		_play_cutscene("res://art/cutscene_westcity.jpg", [
+			{"speaker": "SHENRON", "color": Color(0.24, 0.96, 0.42), "text": "ALL 7 DRAGON BALLS GATHERED! YOUR WISH IS GRANTED: +40 TEAM HP, +12 TEAM ATK, AND WHITEBEARD JOINS YOUR ROSTER!"}
+		], func(): _set_mode("EXPLORE"); _show_banner("🐉 SHENRON WISH GRANTED! Whitebeard recruited!", 5.5))
+	else:
+		_show_banner("🐉 %d-Star Dragon Ball found! (%d/7)" % [dbd["stars"], gs.collected_dbs.size()], 3.5)
+		_interaction_busy = false
+	return true
 
 # ================= INPUT & MAIN LOOP =================
 func _input(event: InputEvent) -> void:
-	if mode != "EXPLORE" or party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible:
+	# Always process touch releases regardless of mode or open modals so joy_touch_id can never lock
+	if event is InputEventScreenTouch and not event.pressed:
+		if event.index == joy_touch_id:
+			joy_touch_id = -1; joy_vec = Vector2.ZERO; joy_last_msec = 0
+		elif event.index == cam_touch_id:
+			cam_touch_id = -1
+		return
+
+	if mode != "EXPLORE" or party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible or minigame_panel.visible:
 		return
 	var vw := get_viewport().get_visible_rect().size.x
+	var now_ms := Time.get_ticks_msec()
 	if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
 		_do_jump()
-	elif event is InputEventScreenTouch:
-		if event.pressed:
-			if event.position.x < vw * 0.42 and joy_touch_id == -1:
-				joy_touch_id = event.index; joy_origin = event.position; joy_vec = Vector2.ZERO
-			elif event.position.x >= vw * 0.42 and cam_touch_id == -1:
-				cam_touch_id = event.index
-		else:
-			if event.index == joy_touch_id: joy_touch_id = -1; joy_vec = Vector2.ZERO
-			elif event.index == cam_touch_id: cam_touch_id = -1
+	elif event is InputEventScreenTouch and event.pressed:
+		if event.position.x < vw * 0.45:
+			# Recover automatically if a previous touch index went stale (>450ms idle) or was lost by OS
+			if joy_touch_id == -1 or joy_touch_id == event.index or (now_ms - joy_last_msec > 450 and joy_vec.length_squared() < 0.01):
+				joy_touch_id = event.index; joy_origin = event.position; joy_vec = Vector2.ZERO; joy_last_msec = now_ms
+		elif event.position.x >= vw * 0.45 and cam_touch_id == -1:
+			cam_touch_id = event.index
 	elif event is InputEventScreenDrag:
 		if event.index == joy_touch_id:
 			joy_vec = ((event.position - joy_origin) / 70.0).limit_length(1.0)
+			joy_last_msec = now_ms
 		elif event.index == cam_touch_id:
 			var cs := float(gs.settings["cam_sens"])
 			cam_yaw -= event.relative.x * 0.008 * cs
 			cam_pitch = clampf(cam_pitch + event.relative.y * 0.005 * cs, 0.14, 0.85)
+		elif joy_touch_id == -1 and event.position.x < vw * 0.45:
+			# Seamless drag recovery if initial press landed on an edge/HUD transition
+			joy_touch_id = event.index; joy_origin = event.position - event.relative; joy_vec = ((event.position - joy_origin) / 70.0).limit_length(1.0); joy_last_msec = now_ms
 
 func _process(delta: float) -> void:
 	clock += delta
@@ -1140,11 +1379,18 @@ func _process(delta: float) -> void:
 		banner_timer -= delta
 		if banner_timer <= 0.0: banner_panel.visible = false
 
-	for item in world_anim_items:
-		var n: Node3D = item["node"]
-		if not is_instance_valid(n): continue
-		if item.has("base_y"): n.position.y = item["base_y"] + sin(clock * 3.4) * 0.16
-		if item.has("spin"): n.rotate_y(item["spin"] * delta)
+	for ai in range(world_anim_items.size() - 1, -1, -1):
+		var item: Dictionary = world_anim_items[ai]
+		var raw_node = item.get("node")
+		if not is_instance_valid(raw_node):
+			world_anim_items.remove_at(ai)
+			continue
+		var n: Node3D = raw_node as Node3D
+		if n == null:
+			world_anim_items.remove_at(ai)
+			continue
+		if item.has("base_y"): n.position.y = float(item["base_y"]) + sin(clock * 3.4) * 0.16
+		if item.has("spin"): n.rotate_y(float(item["spin"]) * delta)
 
 	if mode == "MINIGAME":
 		if mg_active_type == "MINIGAME_RAMEN":
@@ -1173,7 +1419,7 @@ func _process(delta: float) -> void:
 		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): inp.x -= 1.0
 		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): inp.x += 1.0
 		var sprinting := is_sprinting or Input.is_key_pressed(KEY_SHIFT)
-		var blocked_ui := party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible
+		var blocked_ui := party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible or minigame_panel.visible
 		var wants_move := inp.length() > 0.08 and not blocked_ui
 		var target_speed := 15.8 if sprinting else 10.6
 
@@ -1194,17 +1440,17 @@ func _process(delta: float) -> void:
 			var res := _can_step_to(cur, Vector3(cur.x + sx, cur.y, cur.z + sz))
 			if res["ok"]:
 				player_node.position.x += sx; player_node.position.z += sz
-				if is_grounded: player_node.position.y = lerpf(cur.y, float(res["y"]), clampf(delta * 16.0, 0.0, 1.0))
+				if is_grounded: player_node.position.y = lerpf(cur.y, float(res["y"]), clampf(delta * 18.0, 0.0, 1.0))
 			else:
 				var rx := _can_step_to(cur, Vector3(cur.x + sx, cur.y, cur.z))
 				if rx["ok"]:
 					player_node.position.x += sx
-					if is_grounded: player_node.position.y = lerpf(cur.y, float(rx["y"]), clampf(delta * 16.0, 0.0, 1.0))
+					if is_grounded: player_node.position.y = lerpf(cur.y, float(rx["y"]), clampf(delta * 18.0, 0.0, 1.0))
 				else:
 					var rz := _can_step_to(cur, Vector3(cur.x, cur.y, cur.z + sz))
 					if rz["ok"]:
 						player_node.position.z += sz
-						if is_grounded: player_node.position.y = lerpf(cur.y, float(rz["y"]), clampf(delta * 16.0, 0.0, 1.0))
+						if is_grounded: player_node.position.y = lerpf(cur.y, float(rz["y"]), clampf(delta * 18.0, 0.0, 1.0))
 			if leader_trail.is_empty() or leader_trail[0].distance_to(player_node.position) > 0.35:
 				leader_trail.push_front(player_node.position)
 				if leader_trail.size() > 110: leader_trail.pop_back()
@@ -1222,7 +1468,7 @@ func _process(delta: float) -> void:
 			if gr["ok"] and vel_y <= 0.0 and player_node.position.y <= float(gr["y"]) + 0.08:
 				player_node.position.y = float(gr["y"]); vel_y = 0.0; is_grounded = true
 			elif player_node.position.y < world_water_y:
-				player_node.position = Vector3(0, 1.2, 10); vel_y = 0.0; is_grounded = true
+				player_node.position = current_spawn_pos; vel_y = 0.0; vel_xz = Vector2.ZERO; is_grounded = true
 		elif not moving:
 			_snap_to_ground(player_node, delta * 12.0, 0.85)
 
@@ -1265,45 +1511,20 @@ func _process(delta: float) -> void:
 		# Treasure Chests
 		for ti in range(world_treasures.size() - 1, -1, -1):
 			var tr_item: Dictionary = world_treasures[ti]
-			if player_node.position.distance_to(tr_item["node"].position) < 2.8:
-				var td: Dictionary = tr_item["data"]
-				gs.collected_treasures.append(td["id"])
-				gs.bonus_hp += int(td.get("bonus_hp", 10))
-				gs.bonus_atk += int(td.get("bonus_atk", 2))
-				for cid in gs.party:
-					gs.grant_xp(cid, int(td.get("xp", 120)))
-				tr_item["node"].queue_free(); world_treasures.remove_at(ti)
-				audio.play_sfx("treasure", -4.0)
-				gs.save_game(); _update_explore_hud()
-				_show_banner("💎 Found %s! (+%d XP, +%d HP, +%d ATK)" % [td["name"], int(td.get("xp", 120)), int(td.get("bonus_hp", 10)), int(td.get("bonus_atk", 2))], 4.5)
+			if is_instance_valid(tr_item["node"]) and player_node.position.distance_to(tr_item["node"].position) < 2.8:
+				_collect_treasure(ti)
 
 		# Landmark Discovery
 		for lm_item in world_landmarks:
 			var lmd: Dictionary = lm_item["data"]
 			if not gs.discovered_landmarks.has(lmd["id"]) and player_node.position.distance_to(lm_item["pos"]) < 6.5:
-				gs.discovered_landmarks.append(lmd["id"])
-				for cid in gs.party:
-					gs.grant_xp(cid, int(lmd.get("xp", 100)))
-				audio.play_sfx("npc", -5.0)
-				gs.save_game()
-				_show_banner("🗺 Landmark Discovered: %s (+%d XP)" % [lmd["name"], int(lmd.get("xp", 100))], 4.0)
+				_discover_landmark(lm_item)
 
 		# Dragon Ball Collectibles
 		for i in range(world_dbs.size() - 1, -1, -1):
 			var db_item: Dictionary = world_dbs[i]
-			if player_node.position.distance_to(db_item["node"].position) < 2.8:
-				gs.collected_dbs.append(db_item["data"]["id"])
-				db_item["node"].queue_free(); world_dbs.remove_at(i)
-				audio.play_sfx("levelup")
-				gs.save_game(); _update_explore_hud()
-				if gs.collected_dbs.size() >= 7 and not gs.shenron_wished:
-					gs.shenron_wished = true; gs.bonus_hp += 40; gs.bonus_atk += 12
-					gs.recruit_character("CHAR_WHITEBEARD"); gs.save_game()
-					_play_cutscene("res://art/cutscene_westcity.jpg", [
-						{"speaker": "SHENRON", "color": Color(0.24, 0.96, 0.42), "text": "ALL 7 DRAGON BALLS GATHERED! YOUR WISH IS GRANTED: +40 TEAM HP, +12 TEAM ATK, AND WHITEBEARD JOINS YOUR ROSTER!"}
-					], func(): _set_mode("EXPLORE"); _show_banner("🐉 SHENRON WISH GRANTED! Whitebeard recruited!", 5.5))
-				else:
-					_show_banner("🐉 %d-Star Dragon Ball found! (%d/7)" % [db_item["data"]["stars"], gs.collected_dbs.size()], 3.5)
+			if is_instance_valid(db_item["node"]) and player_node.position.distance_to(db_item["node"].position) < 2.8:
+				_collect_dragon_ball(i)
 
 		# Proximity Interactions
 		nearby_npc = null; nearby_portal = null
@@ -1386,9 +1607,14 @@ func _start_combat(quest: Dictionary) -> void:
 	for c in vfx_root.get_children(): c.queue_free()
 	party_combat.clear(); enemies_combat.clear()
 
+	var spd := gs.get_battle_speed()
+	CombatVFX.set_speed_scale(spd)
+	if fx_overlay != null:
+		fx_overlay.clear_all()
+		fx_overlay.set_speed_scale(spd)
 	combat_banner_lbl.text = WorldBuilder.build_battle_arena(combat_root, gs.current_location)
 	combat_cam_target_pos = Vector3(0, 5.4, 14.4); combat_cam_target_look = Vector3(0, 1.5, 0)
-	if combat_cam != null: combat_cam.enter_combat(Vector3.ZERO)
+	if combat_cam != null: combat_cam.enter_combat(Vector3.ZERO, spd)
 	_set_mode("COMBAT")
 
 	# Spawn up to 5 Party Heroes!
@@ -1518,17 +1744,17 @@ func _refresh_combat_ui() -> void:
 func _trigger_transform(cur: Dictionary, tf: Dictionary) -> void:
 	if combat_busy: return
 	combat_busy = true
+	var spd := gs.get_battle_speed()
 	cur["sp"] = max(0, cur["sp"] - int(tf["sp_cost"]))
 	cur["tf"] = tf
 	cur["atk"] = int(round(float(cur["atk"]) * float(tf["atk_mult"])))
 	cur["spd"] = int(round(float(cur["spd"]) * float(tf["spd_mult"])))
-	fx_overlay.trigger_fx("lightning", tf["aura"], tf["name"] + " AWAKENED", 0.95, cur["data"]["name"])
 	combat_status_lbl.text = "⚡ %s transforms into %s! ATK & SPD surged!" % [cur["data"]["name"], tf["name"]]
 	_refresh_combat_ui()
 	CombatSequencer.play_transformation_sequence(self, vfx_root, combat_cam, audio, cur, tf, func():
 		combat_busy = false
 		_refresh_combat_ui()
-	)
+	, spd, fx_overlay)
 
 func _execute_guard(cur: Dictionary) -> void:
 	if combat_busy: return
@@ -1626,7 +1852,7 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 	if int(mv["sp"]) == 0: cur["sp"] = min(100, cur["sp"] + 22)
 	_refresh_combat_ui()
 
-	var spd: float = maxf(0.5, float(gs.settings["battle_speed"]))
+	var spd: float = gs.get_battle_speed()
 	var target_e: Dictionary = enemies_combat[selected_enemy_idx]
 	var targets: Array = enemies_combat.filter(func(e): return int(e["hp"]) > 0) if mv.get("target", "SINGLE") == "AOE" else [target_e]
 	combat_status_lbl.text = "%s unleashes %s!!" % [cur["data"]["name"], mv["name"]]
@@ -1653,14 +1879,14 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 						CombatVFX.attach_aura(t_e["node"], p2.get("aura", Color(1.0, 0.3, 0.2)), true)
 						CombatVFX.spawn_telegraph_ring(self, vfx_root, t_e["node"].position, p2.get("aura", Color(1.0, 0.2, 0.2)))
 					combat_status_lbl.text = "🔥 PHASE 2: %s — %s" % [p2["name"], p2["line"]]
-					fx_overlay.trigger_fx("lightning", p2.get("aura", Color(1.0, 0.3, 0.2)), p2["name"], 1.0, t_e["data"]["name"])
+					fx_overlay.trigger_fx("lightning", p2.get("aura", Color(1.0, 0.3, 0.2)), p2["name"], 1.05 / spd, t_e["data"]["name"], true)
 			_refresh_combat_ui(),
 		func():
 			if enemies_combat.all(func(e): return int(e["hp"]) <= 0):
 				audio.play_sfx("victory")
 				for h in party_combat:
 					if int(h["hp"]) > 0 and is_instance_valid(h["node"]):
-						CharAnimController.play_clip(h["node"], "victory", 0.10, true)
+						CharAnimController.play_clip(h["node"], "victory", 0.10, true, spd)
 				combat_status_lbl.text = "VICTORY! All enemies defeated!"
 				var t_end := get_tree().create_timer(0.95 / spd)
 				t_end.timeout.connect(func(): _finish_combat(true))
@@ -1678,7 +1904,7 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 
 func _execute_enemy_turn(e: Dictionary) -> void:
 	combat_busy = true; _refresh_combat_ui()
-	var spd: float = maxf(0.5, float(gs.settings["battle_speed"]))
+	var spd: float = gs.get_battle_speed()
 	e["guarding"] = false
 	var arch: String = str(e.get("archetype", "MELEE"))
 
@@ -1699,7 +1925,7 @@ func _execute_enemy_turn(e: Dictionary) -> void:
 	if arch == "DEFENSIVE" and int(e["hp"]) < int(float(e["max_hp"]) * 0.45) and randf() < 0.45:
 		e["guarding"] = true
 		if is_instance_valid(e.get("node")):
-			CharAnimController.play_clip(e["node"], "guard", 0.10)
+			CharAnimController.play_clip(e["node"], "guard", 0.10, false, spd)
 		combat_status_lbl.text = "🛡 %s fortifies its defense!" % e["data"]["name"]
 		audio.play_sfx("click", -5.0)
 		var tg := get_tree().create_timer(0.65 / spd)
@@ -1734,7 +1960,7 @@ func _execute_enemy_turn(e: Dictionary) -> void:
 			if party_combat.all(func(p): return int(p["hp"]) <= 0):
 				for h in party_combat:
 					if is_instance_valid(h["node"]):
-						CharAnimController.play_clip(h["node"], "defeat", 0.10, true)
+						CharAnimController.play_clip(h["node"], "defeat", 0.10, true, spd)
 				combat_status_lbl.text = "DEFEATED! Your party recovers upon returning."
 				var td := get_tree().create_timer(0.95 / spd)
 				td.timeout.connect(func(): _finish_combat(false))
@@ -1746,7 +1972,10 @@ func _execute_enemy_turn(e: Dictionary) -> void:
 	)
 
 func _finish_combat(won: bool) -> void:
+	combat_busy = false
 	if combat_cam != null: combat_cam.exit_combat()
+	if fx_overlay != null: fx_overlay.clear_all()
+	CombatVFX.set_speed_scale(1.0)
 	for c in combat_root.get_children(): c.queue_free()
 	for c in vfx_root.get_children(): c.queue_free()
 	var msgs: Array = []
