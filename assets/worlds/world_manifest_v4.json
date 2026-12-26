@@ -1,0 +1,63 @@
+{
+  "title": "Anime Ultimate Nakama \u2014 World Maps v4.0",
+  "engine": "Godot 4.3 compatible GLB/glTF 2.0",
+  "maps": [
+    {
+      "name": "Nexus_Hub",
+      "file": "Nexus_Hub.glb",
+      "mesh_objects": 208,
+      "faces": 15090,
+      "description": "Expanded dimensional sanctuary with concentric plazas, six monumental franchise gateways, pylons and ring detailing."
+    },
+    {
+      "name": "Land_of_Waves",
+      "file": "Land_of_Waves.glb",
+      "mesh_objects": 628,
+      "faces": 121826,
+      "description": "Coastal village, monumental Great Bridge, forested approaches, rocky shoreline and clustered village architecture."
+    },
+    {
+      "name": "Arlong_Park",
+      "file": "Arlong_Park.glb",
+      "mesh_objects": 132,
+      "faces": 10734,
+      "description": "Fish-man fortress with circular lagoon arena, fortified perimeter, monumental entrance and layered towers."
+    },
+    {
+      "name": "West_City",
+      "file": "West_City.glb",
+      "mesh_objects": 261,
+      "faces": 11986,
+      "description": "Dense futuristic city district with varied towers, glass bands, capsule roof beacons, road markings and street infrastructure."
+    },
+    {
+      "name": "Foosha_Village",
+      "file": "Foosha_Village.glb",
+      "mesh_objects": 214,
+      "faces": 22150,
+      "description": "Warm East Blue fishing village with clustered homes, leafy lanes, timber piers and small fishing boats."
+    },
+    {
+      "name": "Alabasta_Desert_City",
+      "file": "Alabasta_Desert_City.glb",
+      "mesh_objects": 103,
+      "faces": 9974,
+      "description": "Sandstone desert capital with palace court, colonnades, oasis, palms, towers and dune outskirts."
+    },
+    {
+      "name": "Namek_Landscape",
+      "file": "Namek_Landscape.glb",
+      "mesh_objects": 192,
+      "faces": 22768,
+      "description": "Alien landscape with rolling terrain, luminous water, iconic bulbous white trees, colored rock formations and plateaus."
+    },
+    {
+      "name": "Baratie_Floating_Restaurant",
+      "file": "Baratie_Floating_Restaurant.glb",
+      "mesh_objects": 56,
+      "faces": 1388,
+      "description": "Multi-deck floating restaurant ship with hull, dining superstructure, portholes, masts, sails, railings and lifeboat platforms."
+    }
+  ],
+  "production_note": "Expanded stylized environment geometry with terrain meshes, landmarks, architectural layers, props and vertex-colored materials. These are substantial environment foundations, not artist-sculpted AAA final assets. Requires Godot-side lighting, collision, navmesh bake, set dressing and QA."
+}

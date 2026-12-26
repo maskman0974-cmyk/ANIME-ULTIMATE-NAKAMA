@@ -1,0 +1,52 @@
+{
+  "pack": "Anime Ultimate Nakama - World Maps v2.0",
+  "format": "GLB / glTF 2.0",
+  "coordinate_system": "Z-up mesh exports; Godot glTF importer handles glTF axis conversion",
+  "maps": [
+    {
+      "file": "Nexus_Hub.glb",
+      "description": "Dimensional hub with radial portal plazas, central dais, energy pylons and ring lighting.",
+      "objects": 76
+    },
+    {
+      "file": "Land_of_Waves.glb",
+      "description": "Coastal settlement, long stone bridge, channel water, village houses and forest edge.",
+      "objects": 96
+    },
+    {
+      "file": "Arlong_Park.glb",
+      "description": "Fish-man fortress compound with lagoon, circular arena, perimeter towers and central stronghold.",
+      "objects": 60
+    },
+    {
+      "file": "West_City.glb",
+      "description": "Capsule-inspired futuristic city block with roads, high-rise towers, glass bands and energy beacons.",
+      "objects": 78
+    },
+    {
+      "file": "Foosha_Village.glb",
+      "description": "Quiet East Blue coastal village with timber docks, small homes and tree-lined lanes.",
+      "objects": 64
+    },
+    {
+      "file": "Alabasta_Desert_City.glb",
+      "description": "Desert kingdom district with sandstone buildings, palace towers, oasis and palms.",
+      "objects": 59
+    },
+    {
+      "file": "Namek_Landscape.glb",
+      "description": "Alien Namek landscape with luminous water, rounded white rock formations and colored terrain features.",
+      "objects": 38
+    },
+    {
+      "file": "Baratie_Floating_Restaurant.glb",
+      "description": "Grand floating restaurant ship with timber hull, dining deck, masts, sails and upper restaurant structure.",
+      "objects": 15
+    }
+  ],
+  "notes": [
+    "These are procedural 3D environment blockouts with layered architectural and landmark geometry, not finished AAA environments.",
+    "They contain no navigation mesh, gameplay collision setup, lighting probes, baked lighting, foliage shaders, or scripted interactions.",
+    "Use as editable environment foundations; add Godot collision, navigation, lighting, VFX, terrain materials and gameplay dressing."
+  ]
+}

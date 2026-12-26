@@ -1,0 +1,1059 @@
+[gd_scene load_steps=90 format=4]
+
+[ext_resource type="PackedScene" path="res://assets/worlds/anu_v2/Baratie_Floating_Restaurant.glb" id="1_dg57v"]
+[ext_resource type="Texture2D" path="res://assets/worlds/anu_v3/textures/baratie_painted_albedo.png" id="2_qj4na"]
+[ext_resource type="Texture2D" path="res://assets/worlds/anu_v3/textures/baratie_painted_normal.png" id="3_jn0f6"]
+[ext_resource type="Texture2D" path="res://assets/worlds/anu_v3/textures/baratie_roughness.png" id="4_ygo5e"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yojhs"]
+sky_top_color = Color(0.08, 0.54, 0.96, 1)
+sky_horizon_color = Color(0.8, 0.95, 1, 1)
+ground_bottom_color = Color(0.1632, 0.3536, 0.5032, 1)
+ground_horizon_color = Color(0.8, 0.95, 1, 1)
+
+[sub_resource type="Sky" id="Sky_h3b4i"]
+sky_material = SubResource("ProceduralSkyMaterial_yojhs")
+
+[sub_resource type="Environment" id="Environment_sdfur"]
+background_mode = 2
+sky = SubResource("Sky_h3b4i")
+ambient_light_source = 2
+ambient_light_color = Color(0.836, 0.918, 1, 1)
+ambient_light_energy = 0.58
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.38
+glow_bloom = 0.12
+fog_enabled = true
+fog_light_color = Color(0.24, 0.52, 0.74, 1)
+fog_density = 0.004
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vncps"]
+resource_name = "baratie_stylized_water"
+transparency = 1
+albedo_color = Color(0.1, 0.54, 0.8, 0.88)
+metallic = 0.18
+roughness = 0.16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opv5r"]
+resource_name = "deep ocean"
+albedo_color = Color(0.294589, 0.501773, 0.668119, 1)
+metallic = 0.15
+roughness = 0.85
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1njfy"]
+_surfaces = [{
+"aabb": AABB(-27, -27, -1.2, 54, 54, 1.2),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [0.997502, PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABAABAAcAAwACAAcABwACAAQA"), 24.5098, PackedByteArray("AAACAAcAAgAAAAQABAAAAAcABwACAAQA")],
+"name": "deep ocean",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AADYwQAA2MGamZm/AADYwQAA2MEAAAAAAADYwQAA2EGamZm/AADYwQAA2EEAAAAAAADYQQAA2MGamZm/AADYQQAA2MEAAAAAAADYQQAA2EGamZm/AADYQQAA2EEAAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_lagts"]
+resource_name = "Baratie_Floating_Restaurant_terrain"
+_surfaces = [{
+"aabb": AABB(-27, -27, -1.2, 54, 54, 1.2),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [0.997502, PackedByteArray("GAAUACAAJAAVABkAFgAcACEAHQAXACUAGgAiACgAJgAbACkAIwAeACoAKwAfACcA"), 24.5098, PackedByteArray("CAALABEADAAJAA4ADwAKABIAEwANABAA")],
+"material": SubResource("StandardMaterial3D_opv5r"),
+"name": "deep ocean",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 44,
+"vertex_data": PackedByteArray("AADYwQAA2MGamZm/AADYwQAA2MEAAAAAAADYwQAA2EGamZm/AADYwQAA2EEAAAAAAADYQQAA2MGamZm/AADYQQAA2MEAAAAAAADYQQAA2EGamZm/AADYQQAA2EEAAAAAAADYwQAA2MGamZm/AADYwQAA2MGamZm/AADYwQAA2MGamZm/AADYwQAA2EGamZm/AADYwQAA2EGamZm/AADYwQAA2EGamZm/AADYQQAA2MGamZm/AADYQQAA2MGamZm/AADYQQAA2MGamZm/AADYQQAA2EEAAAAAAADYQQAA2EEAAAAAAADYQQAA2EEAAAAAAADYwQAA2MGamZm/AADYwQAA2MGamZm/AADYwQAA2MGamZm/AADYwQAA2MGamZm/AADYwQAA2MEAAAAAAADYwQAA2MEAAAAAAADYwQAA2MEAAAAAAADYwQAA2MEAAAAAAADYwQAA2EGamZm/AADYwQAA2EGamZm/AADYwQAA2EGamZm/AADYwQAA2EGamZm/AADYwQAA2EEAAAAAAADYwQAA2EEAAAAAAADYwQAA2EEAAAAAAADYwQAA2EEAAAAAAADYQQAA2MGamZm/AADYQQAA2MGamZm/AADYQQAA2MGamZm/AADYQQAA2MGamZm/AADYQQAA2EEAAAAAAADYQQAA2EEAAAAAAADYQQAA2EEAAAAAAADYQQAA2EEAAAAA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_1njfy")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_5wnhr"]
+data = PackedVector3Array(-27, -27, 0, -27, -27, -1.2, -27, 27, 0, 27, -27, -1.2, -27, -27, -1.2, -27, -27, 0, -27, -27, -1.2, -27, 27, -1.2, -27, 27, 0, -27, 27, -1.2, -27, -27, -1.2, 27, -27, -1.2, -27, -27, 0, -27, 27, 0, 27, 27, 0, 27, -27, 0, 27, -27, -1.2, -27, -27, 0, 27, -27, 0, -27, -27, 0, 27, 27, 0, -27, 27, 0, -27, 27, -1.2, 27, 27, 0, 27, 27, -1.2, -27, 27, -1.2, 27, -27, -1.2, -27, 27, -1.2, 27, 27, -1.2, 27, 27, 0, 27, 27, -1.2, 27, -27, -1.2, 27, -27, 0, 27, 27, 0, 27, 27, -1.2, 27, -27, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0grx"]
+resource_name = "baratie_terrain_pbr"
+albedo_texture = ExtResource("2_qj4na")
+roughness = 0.9
+roughness_texture = ExtResource("4_ygo5e")
+normal_enabled = true
+normal_scale = 0.85
+normal_texture = ExtResource("3_jn0f6")
+uv1_scale = Vector3(0.14, 0.14, 0.14)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hb5t7"]
+resource_name = "aged timber"
+albedo_color = Color(0.693804, 0.553237, 0.427471, 1)
+roughness = 0.85
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_eo52s"]
+_surfaces = [{
+"aabb": AABB(-12, -7.5, 0.4, 24, 15, 1.4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.04683, PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQABwACAAQAAQADAAcABAABAAcAAwACAAcA"), 12.4725, PackedByteArray("AAACAAcAAgAAAAQABAAAAAcABwACAAQA")],
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AABAwQAA8MDNzMw+AABAwQAA8MBmZuY/AABAwQAA8EDNzMw+AABAwQAA8EBmZuY/AABAQQAA8MDNzMw+AABAQQAA8MBmZuY/AABAQQAA8EDNzMw+AABAQQAA8EBmZuY/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0fdrq"]
+resource_name = "Baratie_Floating_Restaurant_geometry_1"
+_surfaces = [{
+"aabb": AABB(-12, -7.5, 0.4, 24, 15, 1.4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.04683, PackedByteArray("FwAUAB4AIgAVABgAFgAbAB8AHAAWACMAJgAbACUAGQAgACYAJAAaACcAIQAdACgA"), 12.4725, PackedByteArray("CAALABEADAAJAA4ADwAKABIAEwANABAA")],
+"material": SubResource("StandardMaterial3D_hb5t7"),
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 41,
+"vertex_data": PackedByteArray("AABAwQAA8MDNzMw+AABAwQAA8MBmZuY/AABAwQAA8EDNzMw+AABAwQAA8EBmZuY/AABAQQAA8MDNzMw+AABAQQAA8MBmZuY/AABAQQAA8EDNzMw+AABAQQAA8EBmZuY/AABAwQAA8MDNzMw+AABAwQAA8MDNzMw+AABAwQAA8MDNzMw+AABAwQAA8EDNzMw+AABAwQAA8EDNzMw+AABAwQAA8EDNzMw+AABAQQAA8MDNzMw+AABAQQAA8MDNzMw+AABAQQAA8MDNzMw+AABAQQAA8EBmZuY/AABAQQAA8EBmZuY/AABAQQAA8EBmZuY/AABAwQAA8MDNzMw+AABAwQAA8MDNzMw+AABAwQAA8MDNzMw+AABAwQAA8MBmZuY/AABAwQAA8MBmZuY/AABAwQAA8MBmZuY/AABAwQAA8MBmZuY/AABAwQAA8EDNzMw+AABAwQAA8EDNzMw+AABAwQAA8EDNzMw+AABAwQAA8EBmZuY/AABAwQAA8EBmZuY/AABAwQAA8EBmZuY/AABAwQAA8EBmZuY/AABAQQAA8MDNzMw+AABAQQAA8MDNzMw+AABAQQAA8MDNzMw+AABAQQAA8MDNzMw+AABAQQAA8EBmZuY/AABAQQAA8EBmZuY/AABAQQAA8EBmZuY/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_eo52s")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_pfka4"]
+data = PackedVector3Array(-12, -7.5, 1.8, -12, -7.5, 0.4, -12, 7.5, 1.8, 12, -7.5, 0.4, -12, -7.5, 0.4, -12, -7.5, 1.8, -12, -7.5, 0.4, -12, 7.5, 0.4, -12, 7.5, 1.8, -12, 7.5, 0.4, -12, -7.5, 0.4, 12, -7.5, 0.4, -12, -7.5, 1.8, -12, 7.5, 1.8, 12, 7.5, 1.8, 12, -7.5, 1.8, 12, -7.5, 0.4, -12, -7.5, 1.8, 12, -7.5, 1.8, -12, -7.5, 1.8, 12, 7.5, 1.8, -12, 7.5, 1.8, -12, 7.5, 0.4, 12, 7.5, 1.8, 12, 7.5, 0.4, -12, 7.5, 0.4, 12, -7.5, 0.4, -12, 7.5, 0.4, 12, 7.5, 0.4, 12, 7.5, 1.8, 12, 7.5, 0.4, 12, -7.5, 0.4, 12, -7.5, 1.8, 12, 7.5, 1.8, 12, 7.5, 0.4, 12, -7.5, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mqcnp"]
+resource_name = "ivory"
+albedo_color = Color(0.948242, 0.94639, 0.912197, 1)
+roughness = 0.85
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_oi0rq"]
+_surfaces = [{
+"aabb": AABB(-10, -6, 1.75, 20, 12, 0.7),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [0.550704, PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABAABAAcAAwACAAcABwACAAQA"), 9.62461, PackedByteArray("AAACAAcAAgAAAAQABAAAAAcABwACAAQA")],
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAgwQAAwMAAAOA/AAAgwQAAwMDNzBxAAAAgwQAAwEAAAOA/AAAgwQAAwEDNzBxAAAAgQQAAwMAAAOA/AAAgQQAAwMDNzBxAAAAgQQAAwEAAAOA/AAAgQQAAwEDNzBxA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_02p8w"]
+resource_name = "Baratie_Floating_Restaurant_geometry_2"
+_surfaces = [{
+"aabb": AABB(-10, -6, 1.75, 20, 12, 0.7),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [0.550704, PackedByteArray("GAAUACAAJAAVABkAFgAcACEAHQAXACUAGgAiACgAJgAbACkAIwAeACoAKwAfACcA"), 9.62461, PackedByteArray("CAALABEADAAJAA4ADwAKABIAEwANABAA")],
+"material": SubResource("StandardMaterial3D_mqcnp"),
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 44,
+"vertex_data": PackedByteArray("AAAgwQAAwMAAAOA/AAAgwQAAwMDNzBxAAAAgwQAAwEAAAOA/AAAgwQAAwEDNzBxAAAAgQQAAwMAAAOA/AAAgQQAAwMDNzBxAAAAgQQAAwEAAAOA/AAAgQQAAwEDNzBxAAAAgwQAAwMAAAOA/AAAgwQAAwMAAAOA/AAAgwQAAwMAAAOA/AAAgwQAAwEAAAOA/AAAgwQAAwEAAAOA/AAAgwQAAwEAAAOA/AAAgQQAAwMAAAOA/AAAgQQAAwMAAAOA/AAAgQQAAwMAAAOA/AAAgQQAAwEDNzBxAAAAgQQAAwEDNzBxAAAAgQQAAwEDNzBxAAAAgwQAAwMAAAOA/AAAgwQAAwMAAAOA/AAAgwQAAwMAAAOA/AAAgwQAAwMAAAOA/AAAgwQAAwMDNzBxAAAAgwQAAwMDNzBxAAAAgwQAAwMDNzBxAAAAgwQAAwMDNzBxAAAAgwQAAwEAAAOA/AAAgwQAAwEAAAOA/AAAgwQAAwEAAAOA/AAAgwQAAwEAAAOA/AAAgwQAAwEDNzBxAAAAgwQAAwEDNzBxAAAAgwQAAwEDNzBxAAAAgwQAAwEDNzBxAAAAgQQAAwMAAAOA/AAAgQQAAwMAAAOA/AAAgQQAAwMAAAOA/AAAgQQAAwMAAAOA/AAAgQQAAwEDNzBxAAAAgQQAAwEDNzBxAAAAgQQAAwEDNzBxAAAAgQQAAwEDNzBxA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_oi0rq")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_v7qa8"]
+data = PackedVector3Array(-10, -6, 2.45, -10, -6, 1.75, -10, 6, 2.45, 10, -6, 1.75, -10, -6, 1.75, -10, -6, 2.45, -10, -6, 1.75, -10, 6, 1.75, -10, 6, 2.45, -10, 6, 1.75, -10, -6, 1.75, 10, -6, 1.75, -10, -6, 2.45, -10, 6, 2.45, 10, 6, 2.45, 10, -6, 2.45, 10, -6, 1.75, -10, -6, 2.45, 10, -6, 2.45, -10, -6, 2.45, 10, 6, 2.45, -10, 6, 2.45, -10, 6, 1.75, 10, 6, 2.45, 10, 6, 1.75, -10, 6, 1.75, 10, -6, 1.75, -10, 6, 1.75, 10, 6, 1.75, 10, 6, 2.45, 10, 6, 1.75, 10, -6, 1.75, 10, -6, 2.45, 10, 6, 2.45, 10, 6, 1.75, 10, -6, 2.45)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_oa8bt"]
+_surfaces = [{
+"aabb": AABB(-14, -6, 1.1, 28, 12, 3),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [2.04377, PackedByteArray("AQAAAAMABAAAAAEAAAACAAMABwACAAQAAQADAAcAAgAAAAQABAABAAcAAwACAAcA"), 15.4339, PackedByteArray("AAACAAcAAgAAAAQABwACAAQABAAAAAcA")],
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AABgwQAAwMDNzIw/AABgwQAAwMAzM4NAAABgwQAAwEDNzIw/AABgwQAAwEAzM4NAAABgQQAAwMDNzIw/AABgQQAAwMAzM4NAAABgQQAAwEDNzIw/AABgQQAAwEAzM4NA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_j4pd8"]
+resource_name = "Baratie_Floating_Restaurant_geometry_3"
+_surfaces = [{
+"aabb": AABB(-14, -6, 1.1, 28, 12, 3),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [2.04377, PackedByteArray("FwATAB4AIgAUABgAFQAbAB8AJgAbACUAGQAgACYAHAAWACMAJAAaACcAIQAdACgA"), 15.4339, PackedByteArray("CAALABAADAAJAA0AEgAMAA8ADgAKABEA")],
+"material": SubResource("StandardMaterial3D_hb5t7"),
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 41,
+"vertex_data": PackedByteArray("AABgwQAAwMDNzIw/AABgwQAAwMAzM4NAAABgwQAAwEDNzIw/AABgwQAAwEAzM4NAAABgQQAAwMDNzIw/AABgQQAAwMAzM4NAAABgQQAAwEDNzIw/AABgQQAAwEAzM4NAAABgwQAAwMDNzIw/AABgwQAAwMDNzIw/AABgwQAAwMDNzIw/AABgwQAAwEDNzIw/AABgwQAAwEDNzIw/AABgQQAAwMDNzIw/AABgQQAAwMDNzIw/AABgQQAAwMDNzIw/AABgQQAAwEAzM4NAAABgQQAAwEAzM4NAAABgQQAAwEAzM4NAAABgwQAAwMDNzIw/AABgwQAAwMDNzIw/AABgwQAAwMDNzIw/AABgwQAAwMDNzIw/AABgwQAAwMAzM4NAAABgwQAAwMAzM4NAAABgwQAAwMAzM4NAAABgwQAAwMAzM4NAAABgwQAAwEDNzIw/AABgwQAAwEDNzIw/AABgwQAAwEDNzIw/AABgwQAAwEAzM4NAAABgwQAAwEAzM4NAAABgwQAAwEAzM4NAAABgwQAAwEAzM4NAAABgQQAAwMDNzIw/AABgQQAAwMDNzIw/AABgQQAAwMDNzIw/AABgQQAAwMDNzIw/AABgQQAAwEAzM4NAAABgQQAAwEAzM4NAAABgQQAAwEAzM4NA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_oa8bt")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hhuoc"]
+resource_name = "aged timber"
+albedo_color = Color(0.693804, 0.553237, 0.427471, 1)
+roughness = 0.85
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_l2k4k"]
+data = PackedVector3Array(-14, -6, 4.1, -14, -6, 1.1, -14, 6, 4.1, 14, -6, 1.1, -14, -6, 1.1, -14, -6, 4.1, -14, -6, 1.1, -14, 6, 1.1, -14, 6, 4.1, -14, 6, 1.1, -14, -6, 1.1, 14, -6, 1.1, -14, -6, 4.1, -14, 6, 4.1, 14, 6, 4.1, 14, -6, 4.1, 14, -6, 1.1, -14, -6, 4.1, 14, -6, 4.1, -14, -6, 4.1, 14, 6, 4.1, -14, 6, 4.1, -14, 6, 1.1, 14, 6, 4.1, 14, 6, 1.1, -14, 6, 1.1, 14, -6, 1.1, -14, 6, 1.1, 14, 6, 1.1, 14, 6, 4.1, 14, 6, 1.1, 14, -6, 1.1, 14, -6, 4.1, 14, 6, 4.1, 14, 6, 1.1, 14, -6, 4.1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_yhdqp"]
+_surfaces = [{
+"aabb": AABB(-12.5, -4.5, 4.1, 25, 9, 0.6),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [0.479154, PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABAABAAcAAwACAAcABwACAAQA"), 11.113, PackedByteArray("AAACAAcAAgAAAAQABAAAAAcABwACAAQA")],
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AABIwQAAkMAzM4NAAABIwQAAkMBmZpZAAABIwQAAkEAzM4NAAABIwQAAkEBmZpZAAABIQQAAkMAzM4NAAABIQQAAkMBmZpZAAABIQQAAkEAzM4NAAABIQQAAkEBmZpZA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_t57c6"]
+resource_name = "Baratie_Floating_Restaurant_geometry_4"
+_surfaces = [{
+"aabb": AABB(-12.5, -4.5, 4.1, 25, 9, 0.6),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [0.479154, PackedByteArray("GAAUACAAJAAVABkAFgAcACEAHQAXACUAGgAiACgAJgAbACkAIwAeACoAKwAfACcA"), 11.113, PackedByteArray("CAALABEADAAJAA4ADwAKABIAEwANABAA")],
+"material": SubResource("StandardMaterial3D_mqcnp"),
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 44,
+"vertex_data": PackedByteArray("AABIwQAAkMAzM4NAAABIwQAAkMBmZpZAAABIwQAAkEAzM4NAAABIwQAAkEBmZpZAAABIQQAAkMAzM4NAAABIQQAAkMBmZpZAAABIQQAAkEAzM4NAAABIQQAAkEBmZpZAAABIwQAAkMAzM4NAAABIwQAAkMAzM4NAAABIwQAAkMAzM4NAAABIwQAAkEAzM4NAAABIwQAAkEAzM4NAAABIwQAAkEAzM4NAAABIQQAAkMAzM4NAAABIQQAAkMAzM4NAAABIQQAAkMAzM4NAAABIQQAAkEBmZpZAAABIQQAAkEBmZpZAAABIQQAAkEBmZpZAAABIwQAAkMAzM4NAAABIwQAAkMAzM4NAAABIwQAAkMAzM4NAAABIwQAAkMAzM4NAAABIwQAAkMBmZpZAAABIwQAAkMBmZpZAAABIwQAAkMBmZpZAAABIwQAAkMBmZpZAAABIwQAAkEAzM4NAAABIwQAAkEAzM4NAAABIwQAAkEAzM4NAAABIwQAAkEAzM4NAAABIwQAAkEBmZpZAAABIwQAAkEBmZpZAAABIwQAAkEBmZpZAAABIwQAAkEBmZpZAAABIQQAAkMAzM4NAAABIQQAAkMAzM4NAAABIQQAAkMAzM4NAAABIQQAAkMAzM4NAAABIQQAAkEBmZpZAAABIQQAAkEBmZpZAAABIQQAAkEBmZpZAAABIQQAAkEBmZpZA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_yhdqp")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_00cft"]
+data = PackedVector3Array(-12.5, -4.5, 4.7, -12.5, -4.5, 4.1, -12.5, 4.5, 4.7, 12.5, -4.5, 4.1, -12.5, -4.5, 4.1, -12.5, -4.5, 4.7, -12.5, -4.5, 4.1, -12.5, 4.5, 4.1, -12.5, 4.5, 4.7, -12.5, 4.5, 4.1, -12.5, -4.5, 4.1, 12.5, -4.5, 4.1, -12.5, -4.5, 4.7, -12.5, 4.5, 4.7, 12.5, 4.5, 4.7, 12.5, -4.5, 4.7, 12.5, -4.5, 4.1, -12.5, -4.5, 4.7, 12.5, -4.5, 4.7, -12.5, -4.5, 4.7, 12.5, 4.5, 4.7, -12.5, 4.5, 4.7, -12.5, 4.5, 4.1, 12.5, 4.5, 4.7, 12.5, 4.5, 4.1, -12.5, 4.5, 4.1, 12.5, -4.5, 4.1, -12.5, 4.5, 4.1, 12.5, 4.5, 4.1, 12.5, 4.5, 4.7, 12.5, 4.5, 4.1, 12.5, -4.5, 4.1, 12.5, -4.5, 4.7, 12.5, 4.5, 4.7, 12.5, 4.5, 4.1, 12.5, -4.5, 4.7)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ym53f"]
+_surfaces = [{
+"aabb": AABB(-8.35, -0.35, 4.5, 0.7, 0.7, 11),
+"format": 34359742465,
+"index_count": 144,
+"index_data": PackedByteArray("AQAEAAAAAQACAAQAAgAFAAQAAgADAAUABAAGAAAABAAFAAYABQAHAAYABQADAAcABgAIAAAABgAHAAgABwAJAAgABwADAAkACAAKAAAACAAJAAoACQALAAoACQADAAsACgAMAAAACgALAAwACwANAAwACwADAA0ADAAOAAAADAANAA4ADQAPAA4ADQADAA8ADgAQAAAADgAPABAADwARABAADwADABEAEAASAAAAEAARABIAEQATABIAEQADABMAEgAUAAAAEgATABQAEwAVABQAEwADABUAFAAWAAAAFAAVABYAFQAXABYAFQADABcAFgAYAAAAFgAXABgAFwAZABgAFwADABkAGAABAAAAGAAZAAEAGQACAAEAGQADAAIA"),
+"lods": [3.55836, PackedByteArray("AQAEAAAAGAABAAAAGAADAAEAAQAFAAQABQAHAAQABAAHAAgABAAIAAAABQADAAcABwADAAkABwAJAAgAEwADABUADwADABMADQADAA8ADwATABAAEwAVABQAEAATABQAEAAUAAAADgAPABAAAQADAAUACAAKAAAACAAJAAoACgADAA0ACQADAAoACgANAAAADQAOAAAADQAPAA4ADgAQAAAAFAAWAAAAFAAVABYAFQADABYAFgAYAAAAFgADABgA"), 3.5587, PackedByteArray("AQAEAAAAGAABAAAAGAADAAEACgANAAAADQAQAAAAAQADAAQABAAKAAAABAADAAoADQADABAAEAADABQAEAAUAAAACgADAA0AFAADABYAFAAWAAAAFgAYAAAAFgADABgA")],
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 26,
+"vertex_data": PackedByteArray("AAAAwQAAAAAAAJBAzcz0wAAAAAAAAJBAzcz0wAAAAAAAAHhBAAAAwQAAAAAAAHhB70z2wDMzMz4AAJBA70z2wDMzMz4AAHhBZmb6wBcxmz4AAJBAZmb6wBcxmz4AAHhBAAAAwTMzsz4AAJBAAAAAwTMzsz4AAHhBzcwCwRcxmz4AAJBAzcwCwRcxmz4AAHhBidkEwTMzMz4AAJBAidkEwTMzMz4AAHhBmpkFwUWrRSQAAJBAmpkFwUWrRSQAAHhBidkEwTMzM74AAJBAidkEwTMzM74AAHhBzcwCwRcxm74AAJBAzcwCwRcxm74AAHhBAAAAwTMzs74AAJBAAAAAwTMzs74AAHhBZmb6wBcxm74AAJBAZmb6wBcxm74AAHhB70z2wDMzM74AAJBA70z2wDMzM74AAHhB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xu3fc"]
+resource_name = "Baratie_Floating_Restaurant_geometry_5"
+_surfaces = [{
+"aabb": AABB(-8.35, -0.35, 4.5, 0.7, 0.7, 11),
+"format": 34359742465,
+"index_count": 144,
+"index_data": PackedByteArray("AQAEAAAAAQACAAQAAgAFAAQAAgADAAUABAAGAAAABAAFAAYABQAHAAYABQADAAcABgAIAAAABgAHAAgABwAJAAgABwADAAkACAAKAAAACAAJAAoACQALAAoACQADAAsACgAMAAAACgALAAwACwANAAwACwADAA0ADAAOAAAADAANAA4ADQAPAA4ADQADAA8ADgAQAAAADgAPABAADwARABAADwADABEAEAASAAAAEAARABIAEQATABIAEQADABMAEgAUAAAAEgATABQAEwAVABQAEwADABUAFAAWAAAAFAAVABYAFQAXABYAFQADABcAFgAYAAAAFgAXABgAFwAZABgAFwADABkAGAABAAAAGAAZAAEAGQACAAEAGQADAAIA"),
+"lods": [3.55836, PackedByteArray("YABrAFcAGABgAFcAGABqAGAAYQBuAGwAbgBwAGwAbABwAHEAbQBxAFgAbgBkAHAAcABkAHYAcAB1AHIAiwBkAJEAhwBkAIsAgQBnAIcAhwCLAIoAiwCQAI0AigCLAIwAigCMAF0AhQCIAIoAYgBjAG8AcwB5AFkAdAB3AHoAegBmAH4AeABlAHsAfAB9AFoAfwCCAFsAgACGAIMAhACJAFwAjgCUAF4AjwCSAJUAkwBoAJYAlwCZAF8AmABpAJoA"), 3.5587, PackedByteArray("AQBDADcAGAABADcAGABCAAEASABKADcASgBNADkAPQA+AEQARQBGADgABAA/AEcATAA/ABAAEAA/AE4AEABOADoASQBAAEsATwBAAFEAUABSADsAUwBVADwAVABBAFYA")],
+"material": SubResource("StandardMaterial3D_hb5t7"),
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 155,
+"vertex_data": PackedByteArray("AAAAwQAAAAAAAJBAzcz0wAAAAAAAAJBAzcz0wAAAAAAAAHhBAAAAwQAAAAAAAHhB70z2wDMzMz4AAJBA70z2wDMzMz4AAHhBZmb6wBcxmz4AAJBAZmb6wBcxmz4AAHhBAAAAwTMzsz4AAJBAAAAAwTMzsz4AAHhBzcwCwRcxmz4AAJBAzcwCwRcxmz4AAHhBidkEwTMzMz4AAJBAidkEwTMzMz4AAHhBmpkFwUWrRSQAAJBAmpkFwUWrRSQAAHhBidkEwTMzM74AAJBAidkEwTMzM74AAHhBzcwCwRcxm74AAJBAzcwCwRcxm74AAHhBAAAAwTMzs74AAJBAAAAAwTMzs74AAHhBZmb6wBcxm74AAJBAZmb6wBcxm74AAHhB70z2wDMzM74AAJBA70z2wDMzM74AAHhBAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBzcwCwRcxmz4AAJBAzcwCwRcxmz4AAJBAZmb6wBcxm74AAJBAZmb6wBcxm74AAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBzcwCwRcxmz4AAJBAzcwCwRcxmz4AAJBAzcwCwRcxmz4AAJBAidkEwTMzMz4AAHhBidkEwTMzMz4AAHhBidkEwTMzMz4AAHhBidkEwTMzMz4AAHhBidkEwTMzM74AAJBAidkEwTMzM74AAJBAZmb6wBcxm74AAJBAZmb6wBcxm74AAJBAZmb6wBcxm74AAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAzcz0wAAAAAAAAJBAAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhB70z2wDMzMz4AAJBA70z2wDMzMz4AAJBA70z2wDMzMz4AAJBAzcwCwRcxmz4AAJBAzcwCwRcxmz4AAJBAzcwCwRcxmz4AAJBAzcwCwRcxmz4AAJBAidkEwTMzMz4AAHhBidkEwTMzMz4AAHhBidkEwTMzMz4AAHhBidkEwTMzM74AAJBAAAAAwTMzs74AAJBAAAAAwTMzs74AAJBAAAAAwTMzs74AAJBAZmb6wBcxm74AAJBAZmb6wBcxm74AAJBAZmb6wBcxm74AAJBAZmb6wBcxm74AAJBA70z2wDMzM74AAJBA70z2wDMzM74AAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAAAAAwQAAAAAAAJBAzcz0wAAAAAAAAJBAzcz0wAAAAAAAAJBAzcz0wAAAAAAAAJBAAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhBAAAAwQAAAAAAAHhB70z2wDMzMz4AAJBA70z2wDMzMz4AAJBA70z2wDMzMz4AAJBA70z2wDMzMz4AAHhB70z2wDMzMz4AAHhBZmb6wBcxmz4AAHhBAAAAwTMzsz4AAJBAAAAAwTMzsz4AAJBAAAAAwTMzsz4AAJBAAAAAwTMzsz4AAJBAAAAAwTMzsz4AAHhBAAAAwTMzsz4AAHhBAAAAwTMzsz4AAHhBAAAAwTMzsz4AAHhBzcwCwRcxmz4AAJBAzcwCwRcxmz4AAJBAzcwCwRcxmz4AAJBAzcwCwRcxmz4AAJBAidkEwTMzMz4AAHhBidkEwTMzMz4AAHhBidkEwTMzMz4AAHhBidkEwTMzMz4AAHhBidkEwTMzMz4AAHhBmpkFwUWrRSQAAJBAmpkFwUWrRSQAAJBAmpkFwUWrRSQAAJBAmpkFwUWrRSQAAJBAmpkFwUWrRSQAAHhBmpkFwUWrRSQAAHhBmpkFwUWrRSQAAHhBidkEwTMzM74AAJBAidkEwTMzM74AAJBAzcwCwRcxm74AAHhBAAAAwTMzs74AAJBAAAAAwTMzs74AAJBAAAAAwTMzs74AAJBAAAAAwTMzs74AAJBAAAAAwTMzs74AAHhBAAAAwTMzs74AAHhBAAAAwTMzs74AAHhBAAAAwTMzs74AAHhBZmb6wBcxm74AAJBAZmb6wBcxm74AAJBAZmb6wBcxm74AAJBAZmb6wBcxm74AAJBAZmb6wBcxm74AAJBA70z2wDMzM74AAJBA70z2wDMzM74AAJBA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ym53f")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sl7gf"]
+resource_name = "aged timber"
+albedo_color = Color(0.693804, 0.553237, 0.427471, 1)
+roughness = 0.85
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ko8th"]
+data = PackedVector3Array(-7.65, 0, 4.5, -7.6969, 0.175, 4.5, -8, 0, 4.5, -7.65, 0, 4.5, -7.65, 0, 15.5, -7.6969, 0.175, 4.5, -7.65, 0, 15.5, -7.6969, 0.175, 15.5, -7.6969, 0.175, 4.5, -7.65, 0, 15.5, -8, 0, 15.5, -7.6969, 0.175, 15.5, -7.6969, 0.175, 4.5, -7.825, 0.3031, 4.5, -8, 0, 4.5, -7.6969, 0.175, 4.5, -7.6969, 0.175, 15.5, -7.825, 0.3031, 4.5, -7.6969, 0.175, 15.5, -7.825, 0.3031, 15.5, -7.825, 0.3031, 4.5, -7.6969, 0.175, 15.5, -8, 0, 15.5, -7.825, 0.3031, 15.5, -7.825, 0.3031, 4.5, -8, 0.35, 4.5, -8, 0, 4.5, -7.825, 0.3031, 4.5, -7.825, 0.3031, 15.5, -8, 0.35, 4.5, -7.825, 0.3031, 15.5, -8, 0.35, 15.5, -8, 0.35, 4.5, -7.825, 0.3031, 15.5, -8, 0, 15.5, -8, 0.35, 15.5, -8, 0.35, 4.5, -8.175, 0.3031, 4.5, -8, 0, 4.5, -8, 0.35, 4.5, -8, 0.35, 15.5, -8.175, 0.3031, 4.5, -8, 0.35, 15.5, -8.175, 0.3031, 15.5, -8.175, 0.3031, 4.5, -8, 0.35, 15.5, -8, 0, 15.5, -8.175, 0.3031, 15.5, -8.175, 0.3031, 4.5, -8.3031, 0.175, 4.5, -8, 0, 4.5, -8.175, 0.3031, 4.5, -8.175, 0.3031, 15.5, -8.3031, 0.175, 4.5, -8.175, 0.3031, 15.5, -8.3031, 0.175, 15.5, -8.3031, 0.175, 4.5, -8.175, 0.3031, 15.5, -8, 0, 15.5, -8.3031, 0.175, 15.5, -8.3031, 0.175, 4.5, -8.35, 0, 4.5, -8, 0, 4.5, -8.3031, 0.175, 4.5, -8.3031, 0.175, 15.5, -8.35, 0, 4.5, -8.3031, 0.175, 15.5, -8.35, 0, 15.5, -8.35, 0, 4.5, -8.3031, 0.175, 15.5, -8, 0, 15.5, -8.35, 0, 15.5, -8.35, 0, 4.5, -8.3031, -0.175, 4.5, -8, 0, 4.5, -8.35, 0, 4.5, -8.35, 0, 15.5, -8.3031, -0.175, 4.5, -8.35, 0, 15.5, -8.3031, -0.175, 15.5, -8.3031, -0.175, 4.5, -8.35, 0, 15.5, -8, 0, 15.5, -8.3031, -0.175, 15.5, -8.3031, -0.175, 4.5, -8.175, -0.3031, 4.5, -8, 0, 4.5, -8.3031, -0.175, 4.5, -8.3031, -0.175, 15.5, -8.175, -0.3031, 4.5, -8.3031, -0.175, 15.5, -8.175, -0.3031, 15.5, -8.175, -0.3031, 4.5, -8.3031, -0.175, 15.5, -8, 0, 15.5, -8.175, -0.3031, 15.5, -8.175, -0.3031, 4.5, -8, -0.35, 4.5, -8, 0, 4.5, -8.175, -0.3031, 4.5, -8.175, -0.3031, 15.5, -8, -0.35, 4.5, -8.175, -0.3031, 15.5, -8, -0.35, 15.5, -8, -0.35, 4.5, -8.175, -0.3031, 15.5, -8, 0, 15.5, -8, -0.35, 15.5, -8, -0.35, 4.5, -7.825, -0.3031, 4.5, -8, 0, 4.5, -8, -0.35, 4.5, -8, -0.35, 15.5, -7.825, -0.3031, 4.5, -8, -0.35, 15.5, -7.825, -0.3031, 15.5, -7.825, -0.3031, 4.5, -8, -0.35, 15.5, -8, 0, 15.5, -7.825, -0.3031, 15.5, -7.825, -0.3031, 4.5, -7.6969, -0.175, 4.5, -8, 0, 4.5, -7.825, -0.3031, 4.5, -7.825, -0.3031, 15.5, -7.6969, -0.175, 4.5, -7.825, -0.3031, 15.5, -7.6969, -0.175, 15.5, -7.6969, -0.175, 4.5, -7.825, -0.3031, 15.5, -8, 0, 15.5, -7.6969, -0.175, 15.5, -7.6969, -0.175, 4.5, -7.65, 0, 4.5, -8, 0, 4.5, -7.6969, -0.175, 4.5, -7.6969, -0.175, 15.5, -7.65, 0, 4.5, -7.6969, -0.175, 15.5, -7.65, 0, 15.5, -7.65, 0, 4.5, -7.6969, -0.175, 15.5, -8, 0, 15.5, -7.65, 0, 15.5)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_fhkjr"]
+_surfaces = [{
+"aabb": AABB(-8.125, -3.5, 8.5, 0.25, 7, 3),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.02401, PackedByteArray("AQAAAAMAAQADAAcABAAAAAEAAAACAAMAAgAAAAQABAABAAcAAwACAAcABwACAAQA"), 2.72744, PackedByteArray("AAACAAMAAgAAAAcAAAADAAcAAwACAAcA")],
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAACwQAAYMAAAAhBAAACwQAAYMAAADhBAAACwQAAYEAAAAhBAAACwQAAYEAAADhBAAD8wAAAYMAAAAhBAAD8wAAAYMAAADhBAAD8wAAAYEAAAAhBAAD8wAAAYEAAADhB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ar7uh"]
+resource_name = "Baratie_Floating_Restaurant_geometry_6"
+_surfaces = [{
+"aabb": AABB(-8.125, -3.5, 8.5, 0.25, 7, 3),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.02401, PackedByteArray("FQARABwAFQAeACQAIAASABYAEwAYAB0AGQAUACEAIgAXACUAHwAaACYAJwAbACMA"), 2.72744, PackedByteArray("CAAKAAwACgAJAA8ACAANAA8ADgALABAA")],
+"material": SubResource("StandardMaterial3D_mqcnp"),
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("AAACwQAAYMAAAAhBAAACwQAAYMAAADhBAAACwQAAYEAAAAhBAAACwQAAYEAAADhBAAD8wAAAYMAAAAhBAAD8wAAAYMAAADhBAAD8wAAAYEAAAAhBAAD8wAAAYEAAADhBAAACwQAAYMAAAAhBAAACwQAAYMAAAAhBAAACwQAAYEAAAAhBAAACwQAAYEAAAAhBAAACwQAAYEAAADhBAAACwQAAYEAAADhBAAACwQAAYEAAADhBAAD8wAAAYEAAADhBAAD8wAAAYEAAADhBAAACwQAAYMAAAAhBAAACwQAAYMAAAAhBAAACwQAAYMAAAAhBAAACwQAAYMAAAAhBAAACwQAAYMAAADhBAAACwQAAYMAAADhBAAACwQAAYMAAADhBAAACwQAAYEAAAAhBAAACwQAAYEAAAAhBAAACwQAAYEAAAAhBAAACwQAAYEAAAAhBAAACwQAAYEAAADhBAAACwQAAYEAAADhBAAACwQAAYEAAADhBAAACwQAAYEAAADhBAAD8wAAAYMAAAAhBAAD8wAAAYMAAAAhBAAD8wAAAYMAAAAhBAAD8wAAAYMAAAAhBAAD8wAAAYEAAADhBAAD8wAAAYEAAADhBAAD8wAAAYEAAADhBAAD8wAAAYEAAADhB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_fhkjr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thhdx"]
+resource_name = "ivory"
+albedo_color = Color(0.948242, 0.94639, 0.912197, 1)
+roughness = 0.85
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_o0e1m"]
+data = PackedVector3Array(-8.125, -3.5, 11.5, -8.125, -3.5, 8.5, -8.125, 3.5, 11.5, -7.875, -3.5, 8.5, -8.125, -3.5, 8.5, -8.125, -3.5, 11.5, -8.125, -3.5, 8.5, -8.125, 3.5, 8.5, -8.125, 3.5, 11.5, -8.125, 3.5, 8.5, -8.125, -3.5, 8.5, -7.875, -3.5, 8.5, -8.125, -3.5, 11.5, -8.125, 3.5, 11.5, -7.875, 3.5, 11.5, -7.875, -3.5, 11.5, -7.875, -3.5, 8.5, -8.125, -3.5, 11.5, -7.875, -3.5, 11.5, -8.125, -3.5, 11.5, -7.875, 3.5, 11.5, -8.125, 3.5, 11.5, -8.125, 3.5, 8.5, -7.875, 3.5, 11.5, -7.875, 3.5, 8.5, -8.125, 3.5, 8.5, -7.875, -3.5, 8.5, -8.125, 3.5, 8.5, -7.875, 3.5, 8.5, -7.875, 3.5, 11.5, -7.875, 3.5, 8.5, -7.875, -3.5, 8.5, -7.875, -3.5, 11.5, -7.875, 3.5, 11.5, -7.875, 3.5, 8.5, -7.875, -3.5, 11.5)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_y1k7x"]
+_surfaces = [{
+"aabb": AABB(-0.35, -0.35, 4.5, 0.7, 0.7, 11),
+"format": 34359742465,
+"index_count": 144,
+"index_data": PackedByteArray("AQAEAAAAAQACAAQAAgAFAAQAAgADAAUABAAGAAAABAAFAAYABQAHAAYABQADAAcABgAIAAAABgAHAAgABwAJAAgABwADAAkACAAKAAAACAAJAAoACQALAAoACQADAAsACgAMAAAACgALAAwACwANAAwACwADAA0ADAAOAAAADAANAA4ADQAPAA4ADQADAA8ADgAQAAAADgAPABAADwARABAADwADABEAEAASAAAAEAARABIAEQATABIAEQADABMAEgAUAAAAEgATABQAEwAVABQAEwADABUAFAAWAAAAFAAVABYAFQAXABYAFQADABcAFgAYAAAAFgAXABgAFwAZABgAFwADABkAGAABAAAAGAAZAAEAGQACAAEAGQADAAIA"),
+"lods": [3.55836, PackedByteArray("AgAEAAAAGQACAAAAGQADAAIAFgAZAAAAAgAFAAQABQAHAAQABAAHAAgABAAIAAAABQADAAcABwADAAkABwAJAAgAAgADAAUAEwADABUADwADABMADQADAA8ADwATABAAEwAVABQAEAATABQAEAAUAAAADgAPABAACAAKAAAACAAJAAoACgADAA0AFgADABkAFAAVABYACQADAAoACgANAAAADQAOAAAADQAPAA4ADgAQAAAAFAAWAAAAFQADABYA"), 3.5587, PackedByteArray("AgAEAAAAGQACAAAAGQADAAIAFgAZAAAAAgADAAQABAADAAoADQADABAAEAADABQAEAAUAAAABAAKAAAACgANAAAADQAQAAAACgADAA0AFAADABYAFAAWAAAAFgADABkA"), 11.0, PackedByteArray("GQAKAA0AGQADAAoADQADABAAEAADABYACgADAA0AEAAWAA0AFgAZAA0AFgADABkA")],
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 26,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAJBAMzOzPgAAAAAAAJBAMzOzPgAAAAAAAHhBAAAAAAAAAAAAAHhBFzGbPjMzMz4AAJBAFzGbPjMzMz4AAHhBMzMzPhcxmz4AAJBAMzMzPhcxmz4AAHhBRavFIzMzsz4AAJBARavFIzMzsz4AAHhBMzMzvhcxmz4AAJBAMzMzvhcxmz4AAHhBFzGbvjMzMz4AAJBAFzGbvjMzMz4AAHhBMzOzvkWrRSQAAJBAMzOzvkWrRSQAAHhBFzGbvjMzM74AAJBAFzGbvjMzM74AAHhBMzMzvhcxm74AAJBAMzMzvhcxm74AAHhBdECUpDMzs74AAJBAdECUpDMzs74AAHhBMzMzPhcxm74AAJBAMzMzPhcxm74AAHhBFzGbPjMzM74AAJBAFzGbPjMzM74AAHhB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nikic"]
+resource_name = "Baratie_Floating_Restaurant_geometry_7"
+_surfaces = [{
+"aabb": AABB(-0.35, -0.35, 4.5, 0.7, 0.7, 11),
+"format": 34359742465,
+"index_count": 144,
+"index_data": PackedByteArray("AQAEAAAAAQACAAQAAgAFAAQAAgADAAUABAAGAAAABAAFAAYABQAHAAYABQADAAcABgAIAAAABgAHAAgABwAJAAgABwADAAkACAAKAAAACAAJAAoACQALAAoACQADAAsACgAMAAAACgALAAwACwANAAwACwADAA0ADAAOAAAADAANAA4ADQAPAA4ADQADAA8ADgAQAAAADgAPABAADwARABAADwADABEAEAASAAAAEAARABIAEQATABIAEQADABMAEgAUAAAAEgATABQAEwAVABQAEwADABUAFAAWAAAAFAAVABYAFQAXABYAFQADABcAFgAYAAAAFgAXABgAFwAZABgAFwADABkAGAABAAAAGAAZAAEAGQACAAEAGQADAAIA"),
+"lods": [3.55836, PackedByteArray("XgBoAFUAlQBeAFUAlQBnAF4AlACVAF0AXwBrAGkAawBtAGkAaQBtAG4AagBuAFYAawBhAG0AbQBiAHMAbQByAG8AYABhAGwAiABhAI4AhABhAIgAfgBlAIQAhACIAIcAiACNAIoAhwCIAIkAhwCJAFsAggCFAIcAcAB2AFcAcQB0AHcAdwBkAHsAkgBkAJYAjACPAJIAdQBjAHgAeQB6AFgAfAB/AFkAfQCDAIAAgQCGAFoAiwCRAFwAkABmAJMA"), 3.5587, PackedByteArray("PABCADYAUwA8ADYAUwBBADwAUQBTADYAPQA+AAQABAA+AEUASgA+ABAAEAA+AEwAEABMADoAQwBEADcARgBIADgASABLADkARwA/AEkATQA/AE8ATgBQADsAUgBAAFQA"), 11.0, PackedByteArray("MgAnACkAMwAkACcAKQAkABAAEAAkAC4AKAAlACoALQAvACsAMAA0ACwAMQAmADUA")],
+"material": SubResource("StandardMaterial3D_hb5t7"),
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 151,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAJBAMzOzPgAAAAAAAJBAMzOzPgAAAAAAAHhBAAAAAAAAAAAAAHhBFzGbPjMzMz4AAJBAFzGbPjMzMz4AAHhBMzMzPhcxmz4AAJBAMzMzPhcxmz4AAHhBRavFIzMzsz4AAJBARavFIzMzsz4AAHhBMzMzvhcxmz4AAJBAMzMzvhcxmz4AAHhBFzGbvjMzMz4AAJBAFzGbvjMzMz4AAHhBMzOzvkWrRSQAAJBAMzOzvkWrRSQAAHhBFzGbvjMzM74AAJBAFzGbvjMzM74AAHhBMzMzvhcxm74AAJBAMzMzvhcxm74AAHhBdECUpDMzs74AAJBAdECUpDMzs74AAHhBMzMzPhcxm74AAJBAMzMzPhcxm74AAHhBFzGbPjMzM74AAJBAFzGbPjMzM74AAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBMzMzvhcxmz4AAJBAMzMzvhcxmz4AAJBAMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAFzGbPjMzM74AAHhBFzGbPjMzM74AAHhBFzGbPjMzM74AAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBMzMzvhcxmz4AAJBAMzMzvhcxmz4AAJBAFzGbvjMzMz4AAHhBFzGbvjMzMz4AAHhBFzGbvjMzMz4AAHhBFzGbvjMzMz4AAHhBFzGbvjMzM74AAJBAMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAFzGbPjMzM74AAHhBFzGbPjMzM74AAHhBFzGbPjMzM74AAHhBFzGbPjMzM74AAHhBAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAMzOzPgAAAAAAAHhBMzOzPgAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBFzGbPjMzMz4AAJBAFzGbPjMzMz4AAJBAMzMzvhcxmz4AAJBAMzMzvhcxmz4AAJBAMzMzvhcxmz4AAJBAMzMzvhcxmz4AAJBAFzGbvjMzMz4AAHhBFzGbvjMzMz4AAHhBFzGbvjMzMz4AAHhBFzGbvjMzM74AAJBAdECUpDMzs74AAJBAdECUpDMzs74AAJBAdECUpDMzs74AAJBAMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAFzGbPjMzM74AAHhBFzGbPjMzM74AAHhBAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAAAAAAAAAAAAAAJBAMzOzPgAAAAAAAHhBMzOzPgAAAAAAAHhBMzOzPgAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBAAAAAAAAAAAAAHhBFzGbPjMzMz4AAJBAFzGbPjMzMz4AAJBAFzGbPjMzMz4AAJBAFzGbPjMzMz4AAHhBFzGbPjMzMz4AAHhBMzMzPhcxmz4AAHhBRavFIzMzsz4AAJBARavFIzMzsz4AAJBARavFIzMzsz4AAJBARavFIzMzsz4AAJBARavFIzMzsz4AAHhBRavFIzMzsz4AAHhBRavFIzMzsz4AAHhBRavFIzMzsz4AAHhBMzMzvhcxmz4AAJBAMzMzvhcxmz4AAJBAMzMzvhcxmz4AAJBAMzMzvhcxmz4AAJBAFzGbvjMzMz4AAHhBFzGbvjMzMz4AAHhBFzGbvjMzMz4AAHhBFzGbvjMzMz4AAHhBFzGbvjMzMz4AAHhBMzOzvkWrRSQAAJBAMzOzvkWrRSQAAJBAMzOzvkWrRSQAAJBAMzOzvkWrRSQAAJBAMzOzvkWrRSQAAHhBMzOzvkWrRSQAAHhBMzOzvkWrRSQAAHhBFzGbvjMzM74AAJBAFzGbvjMzM74AAJBAMzMzvhcxm74AAHhBdECUpDMzs74AAJBAdECUpDMzs74AAJBAdECUpDMzs74AAJBAdECUpDMzs74AAJBAdECUpDMzs74AAHhBdECUpDMzs74AAHhBdECUpDMzs74AAHhBdECUpDMzs74AAHhBMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAMzMzPhcxm74AAJBAFzGbPjMzM74AAHhBFzGbPjMzM74AAHhB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_y1k7x")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvv5f"]
+resource_name = "aged timber"
+albedo_color = Color(0.693804, 0.553237, 0.427471, 1)
+roughness = 0.85
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_eb47c"]
+data = PackedVector3Array(0.35, 0, 4.5, 0.3031, 0.175, 4.5, 0, 0, 4.5, 0.35, 0, 4.5, 0.35, 0, 15.5, 0.3031, 0.175, 4.5, 0.35, 0, 15.5, 0.3031, 0.175, 15.5, 0.3031, 0.175, 4.5, 0.35, 0, 15.5, 0, 0, 15.5, 0.3031, 0.175, 15.5, 0.3031, 0.175, 4.5, 0.175, 0.3031, 4.5, 0, 0, 4.5, 0.3031, 0.175, 4.5, 0.3031, 0.175, 15.5, 0.175, 0.3031, 4.5, 0.3031, 0.175, 15.5, 0.175, 0.3031, 15.5, 0.175, 0.3031, 4.5, 0.3031, 0.175, 15.5, 0, 0, 15.5, 0.175, 0.3031, 15.5, 0.175, 0.3031, 4.5, 0, 0.35, 4.5, 0, 0, 4.5, 0.175, 0.3031, 4.5, 0.175, 0.3031, 15.5, 0, 0.35, 4.5, 0.175, 0.3031, 15.5, 0, 0.35, 15.5, 0, 0.35, 4.5, 0.175, 0.3031, 15.5, 0, 0, 15.5, 0, 0.35, 15.5, 0, 0.35, 4.5, -0.175, 0.3031, 4.5, 0, 0, 4.5, 0, 0.35, 4.5, 0, 0.35, 15.5, -0.175, 0.3031, 4.5, 0, 0.35, 15.5, -0.175, 0.3031, 15.5, -0.175, 0.3031, 4.5, 0, 0.35, 15.5, 0, 0, 15.5, -0.175, 0.3031, 15.5, -0.175, 0.3031, 4.5, -0.3031, 0.175, 4.5, 0, 0, 4.5, -0.175, 0.3031, 4.5, -0.175, 0.3031, 15.5, -0.3031, 0.175, 4.5, -0.175, 0.3031, 15.5, -0.3031, 0.175, 15.5, -0.3031, 0.175, 4.5, -0.175, 0.3031, 15.5, 0, 0, 15.5, -0.3031, 0.175, 15.5, -0.3031, 0.175, 4.5, -0.35, 0, 4.5, 0, 0, 4.5, -0.3031, 0.175, 4.5, -0.3031, 0.175, 15.5, -0.35, 0, 4.5, -0.3031, 0.175, 15.5, -0.35, 0, 15.5, -0.35, 0, 4.5, -0.3031, 0.175, 15.5, 0, 0, 15.5, -0.35, 0, 15.5, -0.35, 0, 4.5, -0.3031, -0.175, 4.5, 0, 0, 4.5, -0.35, 0, 4.5, -0.35, 0, 15.5, -0.3031, -0.175, 4.5, -0.35, 0, 15.5, -0.3031, -0.175, 15.5, -0.3031, -0.175, 4.5, -0.35, 0, 15.5, 0, 0, 15.5, -0.3031, -0.175, 15.5, -0.3031, -0.175, 4.5, -0.175, -0.3031, 4.5, 0, 0, 4.5, -0.3031, -0.175, 4.5, -0.3031, -0.175, 15.5, -0.175, -0.3031, 4.5, -0.3031, -0.175, 15.5, -0.175, -0.3031, 15.5, -0.175, -0.3031, 4.5, -0.3031, -0.175, 15.5, 0, 0, 15.5, -0.175, -0.3031, 15.5, -0.175, -0.3031, 4.5, 0, -0.35, 4.5, 0, 0, 4.5, -0.175, -0.3031, 4.5, -0.175, -0.3031, 15.5, 0, -0.35, 4.5, -0.175, -0.3031, 15.5, 0, -0.35, 15.5, 0, -0.35, 4.5, -0.175, -0.3031, 15.5, 0, 0, 15.5, 0, -0.35, 15.5, 0, -0.35, 4.5, 0.175, -0.3031, 4.5, 0, 0, 4.5, 0, -0.35, 4.5, 0, -0.35, 15.5, 0.175, -0.3031, 4.5, 0, -0.35, 15.5, 0.175, -0.3031, 15.5, 0.175, -0.3031, 4.5, 0, -0.35, 15.5, 0, 0, 15.5, 0.175, -0.3031, 15.5, 0.175, -0.3031, 4.5, 0.3031, -0.175, 4.5, 0, 0, 4.5, 0.175, -0.3031, 4.5, 0.175, -0.3031, 15.5, 0.3031, -0.175, 4.5, 0.175, -0.3031, 15.5, 0.3031, -0.175, 15.5, 0.3031, -0.175, 4.5, 0.175, -0.3031, 15.5, 0, 0, 15.5, 0.3031, -0.175, 15.5, 0.3031, -0.175, 4.5, 0.35, 0, 4.5, 0, 0, 4.5, 0.3031, -0.175, 4.5, 0.3031, -0.175, 15.5, 0.35, 0, 4.5, 0.3031, -0.175, 15.5, 0.35, 0, 15.5, 0.35, 0, 4.5, 0.3031, -0.175, 15.5, 0, 0, 15.5, 0.35, 0, 15.5)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_idvne"]
+_surfaces = [{
+"aabb": AABB(-0.125, -3.5, 8.5, 0.25, 7, 3),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.02401, PackedByteArray("AQAAAAMAAQADAAcABAAAAAEAAAACAAMAAgAAAAQABAABAAcAAwACAAcABwACAAQA"), 2.72744, PackedByteArray("AAACAAMAAgAAAAcAAAADAAcAAwACAAcA")],
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAvgAAYMAAAAhBAAAAvgAAYMAAADhBAAAAvgAAYEAAAAhBAAAAvgAAYEAAADhBAAAAPgAAYMAAAAhBAAAAPgAAYMAAADhBAAAAPgAAYEAAAAhBAAAAPgAAYEAAADhB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_uflw5"]
+resource_name = "Baratie_Floating_Restaurant_geometry_8"
+_surfaces = [{
+"aabb": AABB(-0.125, -3.5, 8.5, 0.25, 7, 3),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.02401, PackedByteArray("FQARABwAFQAeACQAIAASABYAEwAYAB0AGQAUACEAIgAXACUAHwAaACYAJwAbACMA"), 2.72744, PackedByteArray("CAAKAAwACgAJAA8ACAANAA8ADgALABAA")],
+"material": SubResource("StandardMaterial3D_mqcnp"),
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("AAAAvgAAYMAAAAhBAAAAvgAAYMAAADhBAAAAvgAAYEAAAAhBAAAAvgAAYEAAADhBAAAAPgAAYMAAAAhBAAAAPgAAYMAAADhBAAAAPgAAYEAAAAhBAAAAPgAAYEAAADhBAAAAvgAAYMAAAAhBAAAAvgAAYMAAAAhBAAAAvgAAYEAAAAhBAAAAvgAAYEAAAAhBAAAAvgAAYEAAADhBAAAAvgAAYEAAADhBAAAAvgAAYEAAADhBAAAAPgAAYEAAADhBAAAAPgAAYEAAADhBAAAAvgAAYMAAAAhBAAAAvgAAYMAAAAhBAAAAvgAAYMAAAAhBAAAAvgAAYMAAAAhBAAAAvgAAYMAAADhBAAAAvgAAYMAAADhBAAAAvgAAYMAAADhBAAAAvgAAYEAAAAhBAAAAvgAAYEAAAAhBAAAAvgAAYEAAAAhBAAAAvgAAYEAAAAhBAAAAvgAAYEAAADhBAAAAvgAAYEAAADhBAAAAvgAAYEAAADhBAAAAvgAAYEAAADhBAAAAPgAAYMAAAAhBAAAAPgAAYMAAAAhBAAAAPgAAYMAAAAhBAAAAPgAAYMAAAAhBAAAAPgAAYEAAADhBAAAAPgAAYEAAADhBAAAAPgAAYEAAADhBAAAAPgAAYEAAADhB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_idvne")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x8d0i"]
+resource_name = "ivory"
+albedo_color = Color(0.948242, 0.94639, 0.912197, 1)
+roughness = 0.85
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xo21n"]
+data = PackedVector3Array(-0.125, -3.5, 11.5, -0.125, -3.5, 8.5, -0.125, 3.5, 11.5, 0.125, -3.5, 8.5, -0.125, -3.5, 8.5, -0.125, -3.5, 11.5, -0.125, -3.5, 8.5, -0.125, 3.5, 8.5, -0.125, 3.5, 11.5, -0.125, 3.5, 8.5, -0.125, -3.5, 8.5, 0.125, -3.5, 8.5, -0.125, -3.5, 11.5, -0.125, 3.5, 11.5, 0.125, 3.5, 11.5, 0.125, -3.5, 11.5, 0.125, -3.5, 8.5, -0.125, -3.5, 11.5, 0.125, -3.5, 11.5, -0.125, -3.5, 11.5, 0.125, 3.5, 11.5, -0.125, 3.5, 11.5, -0.125, 3.5, 8.5, 0.125, 3.5, 11.5, 0.125, 3.5, 8.5, -0.125, 3.5, 8.5, 0.125, -3.5, 8.5, -0.125, 3.5, 8.5, 0.125, 3.5, 8.5, 0.125, 3.5, 11.5, 0.125, 3.5, 8.5, 0.125, -3.5, 8.5, 0.125, -3.5, 11.5, 0.125, 3.5, 11.5, 0.125, 3.5, 8.5, 0.125, -3.5, 11.5)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_n6ft7"]
+_surfaces = [{
+"aabb": AABB(7.65, -0.35, 4.5, 0.7, 0.7, 11),
+"format": 34359742465,
+"index_count": 144,
+"index_data": PackedByteArray("AQAEAAAAAQACAAQAAgAFAAQAAgADAAUABAAGAAAABAAFAAYABQAHAAYABQADAAcABgAIAAAABgAHAAgABwAJAAgABwADAAkACAAKAAAACAAJAAoACQALAAoACQADAAsACgAMAAAACgALAAwACwANAAwACwADAA0ADAAOAAAADAANAA4ADQAPAA4ADQADAA8ADgAQAAAADgAPABAADwARABAADwADABEAEAASAAAAEAARABIAEQATABIAEQADABMAEgAUAAAAEgATABQAEwAVABQAEwADABUAFAAWAAAAFAAVABYAFQAXABYAFQADABcAFgAYAAAAFgAXABgAFwAZABgAFwADABkAGAABAAAAGAAZAAEAGQACAAEAGQADAAIA"),
+"lods": [3.55836, PackedByteArray("AgAEAAAAGQACAAAAGQADAAIAFgAZAAAAAgAFAAQABQAHAAQABAAHAAgABAAIAAAABQADAAcABwADAAkABwAJAAgAAgADAAUAEwADABUADwADABMADQADAA8ADwATABAAEwAVABQAEAATABQAEAAUAAAADgAPABAACAAKAAAACAAJAAoACgADAA0AFgADABkAFAAVABYACQADAAoACgANAAAADQAOAAAADQAPAA4ADgAQAAAAFAAWAAAAFQADABYA"), 3.5587, PackedByteArray("AgAEAAAAGQACAAAAGQADAAIAFgAZAAAAAgADAAQABAADAAoADQADABAAEAADABQAEAAUAAAABAAKAAAACgANAAAADQAQAAAACgADAA0AFAADABYAFAAWAAAAFgADABkA"), 11.0, PackedByteArray("GQAKAA0AGQADAAoADQADABAAEAADABYACgADAA0AEAAWAA0AFgAZAA0AFgADABkA")],
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 26,
+"vertex_data": PackedByteArray("AAAAQQAAAAAAAJBAmpkFQQAAAAAAAJBAmpkFQQAAAAAAAHhBAAAAQQAAAAAAAHhBidkEQTMzMz4AAJBAidkEQTMzMz4AAHhBzcwCQRcxmz4AAJBAzcwCQRcxmz4AAHhBAAAAQTMzsz4AAJBAAAAAQTMzsz4AAHhBZmb6QBcxmz4AAJBAZmb6QBcxmz4AAHhB70z2QDMzMz4AAJBA70z2QDMzMz4AAHhBzcz0QEWrRSQAAJBAzcz0QEWrRSQAAHhB70z2QDMzM74AAJBA70z2QDMzM74AAHhBZmb6QBcxm74AAJBAZmb6QBcxm74AAHhBAAAAQTMzs74AAJBAAAAAQTMzs74AAHhBzcwCQRcxm74AAJBAzcwCQRcxm74AAHhBidkEQTMzM74AAJBAidkEQTMzM74AAHhB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_d863d"]
+resource_name = "Baratie_Floating_Restaurant_geometry_9"
+_surfaces = [{
+"aabb": AABB(7.65, -0.35, 4.5, 0.7, 0.7, 11),
+"format": 34359742465,
+"index_count": 144,
+"index_data": PackedByteArray("AQAEAAAAAQACAAQAAgAFAAQAAgADAAUABAAGAAAABAAFAAYABQAHAAYABQADAAcABgAIAAAABgAHAAgABwAJAAgABwADAAkACAAKAAAACAAJAAoACQALAAoACQADAAsACgAMAAAACgALAAwACwANAAwACwADAA0ADAAOAAAADAANAA4ADQAPAA4ADQADAA8ADgAQAAAADgAPABAADwARABAADwADABEAEAASAAAAEAARABIAEQATABIAEQADABMAEgAUAAAAEgATABQAEwAVABQAEwADABUAFAAWAAAAFAAVABYAFQAXABYAFQADABcAFgAYAAAAFgAXABgAFwAZABgAFwADABkAGAABAAAAGAAZAAEAGQACAAEAGQADAAIA"),
+"lods": [3.55836, PackedByteArray("XgBoAFUAlQBeAFUAlQBnAF4AlACVAF0AXwBrAGkAawBtAGkAaQBtAG4AagBuAFYAawBhAG0AbQBiAHMAbQByAG8AYABhAGwAiABhAI4AhABhAIgAfgBlAIQAhACIAIcAiACNAIoAhwCIAIkAhwCJAFsAggCFAIcAcAB2AFcAcQB0AHcAdwBkAHsAkgBkAJYAjACPAJIAdQBjAHgAeQB6AFgAfAB/AFkAfQCDAIAAgQCGAFoAiwCRAFwAkABmAJMA"), 3.5587, PackedByteArray("PABCADYAUwA8ADYAUwBBADwAUQBTADYAPQA+AAQABAA+AEUASgA+ABAAEAA+AEwAEABMADoAQwBEADcARgBIADgASABLADkARwA/AEkATQA/AE8ATgBQADsAUgBAAFQA"), 11.0, PackedByteArray("MgAnACkAMwAkACcAKQAkABAAEAAkAC4AKAAlACoALQAvACsAMAA0ACwAMQAmADUA")],
+"material": SubResource("StandardMaterial3D_hb5t7"),
+"name": "aged timber",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 151,
+"vertex_data": PackedByteArray("AAAAQQAAAAAAAJBAmpkFQQAAAAAAAJBAmpkFQQAAAAAAAHhBAAAAQQAAAAAAAHhBidkEQTMzMz4AAJBAidkEQTMzMz4AAHhBzcwCQRcxmz4AAJBAzcwCQRcxmz4AAHhBAAAAQTMzsz4AAJBAAAAAQTMzsz4AAHhBZmb6QBcxmz4AAJBAZmb6QBcxmz4AAHhB70z2QDMzMz4AAJBA70z2QDMzMz4AAHhBzcz0QEWrRSQAAJBAzcz0QEWrRSQAAHhB70z2QDMzM74AAJBA70z2QDMzM74AAHhBZmb6QBcxm74AAJBAZmb6QBcxm74AAHhBAAAAQTMzs74AAJBAAAAAQTMzs74AAHhBzcwCQRcxm74AAJBAzcwCQRcxm74AAHhBidkEQTMzM74AAJBAidkEQTMzM74AAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBZmb6QBcxmz4AAJBAZmb6QBcxmz4AAJBAzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAidkEQTMzM74AAHhBidkEQTMzM74AAHhBidkEQTMzM74AAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBZmb6QBcxmz4AAJBAZmb6QBcxmz4AAJBA70z2QDMzMz4AAHhB70z2QDMzMz4AAHhB70z2QDMzMz4AAHhB70z2QDMzMz4AAHhB70z2QDMzM74AAJBAzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAidkEQTMzM74AAHhBidkEQTMzM74AAHhBidkEQTMzM74AAHhBidkEQTMzM74AAHhBAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAmpkFQQAAAAAAAHhBmpkFQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBidkEQTMzMz4AAJBAidkEQTMzMz4AAJBAZmb6QBcxmz4AAJBAZmb6QBcxmz4AAJBAZmb6QBcxmz4AAJBAZmb6QBcxmz4AAJBA70z2QDMzMz4AAHhB70z2QDMzMz4AAHhB70z2QDMzMz4AAHhB70z2QDMzM74AAJBAAAAAQTMzs74AAJBAAAAAQTMzs74AAJBAAAAAQTMzs74AAJBAzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAidkEQTMzM74AAHhBidkEQTMzM74AAHhBAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAAAAAQQAAAAAAAJBAmpkFQQAAAAAAAHhBmpkFQQAAAAAAAHhBmpkFQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBAAAAQQAAAAAAAHhBidkEQTMzMz4AAJBAidkEQTMzMz4AAJBAidkEQTMzMz4AAJBAidkEQTMzMz4AAHhBidkEQTMzMz4AAHhBzcwCQRcxmz4AAHhBAAAAQTMzsz4AAJBAAAAAQTMzsz4AAJBAAAAAQTMzsz4AAJBAAAAAQTMzsz4AAJBAAAAAQTMzsz4AAHhBAAAAQTMzsz4AAHhBAAAAQTMzsz4AAHhBAAAAQTMzsz4AAHhBZmb6QBcxmz4AAJBAZmb6QBcxmz4AAJBAZmb6QBcxmz4AAJBAZmb6QBcxmz4AAJBA70z2QDMzMz4AAHhB70z2QDMzMz4AAHhB70z2QDMzMz4AAHhB70z2QDMzMz4AAHhB70z2QDMzMz4AAHhBzcz0QEWrRSQAAJBAzcz0QEWrRSQAAJBAzcz0QEWrRSQAAJBAzcz0QEWrRSQAAJBAzcz0QEWrRSQAAHhBzcz0QEWrRSQAAHhBzcz0QEWrRSQAAHhB70z2QDMzM74AAJBA70z2QDMzM74AAJBAZmb6QBcxm74AAHhBAAAAQTMzs74AAJBAAAAAQTMzs74AAJBAAAAAQTMzs74AAJBAAAAAQTMzs74AAJBAAAAAQTMzs74AAHhBAAAAQTMzs74AAHhBAAAAQTMzs74AAHhBAAAAQTMzs74AAHhBzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAzcwCQRcxm74AAJBAidkEQTMzM74AAHhBidkEQTMzM74AAHhB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_n6ft7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etwod"]
+resource_name = "aged timber"
+albedo_color = Color(0.693804, 0.553237, 0.427471, 1)
+roughness = 0.85
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lnco2"]
+data = PackedVector3Array(8.35, 0, 4.5, 8.3031, 0.175, 4.5, 8, 0, 4.5, 8.35, 0, 4.5, 8.35, 0, 15.5, 8.3031, 0.175, 4.5, 8.35, 0, 15.5, 8.3031, 0.175, 15.5, 8.3031, 0.175, 4.5, 8.35, 0, 15.5, 8, 0, 15.5, 8.3031, 0.175, 15.5, 8.3031, 0.175, 4.5, 8.175, 0.3031, 4.5, 8, 0, 4.5, 8.3031, 0.175, 4.5, 8.3031, 0.175, 15.5, 8.175, 0.3031, 4.5, 8.3031, 0.175, 15.5, 8.175, 0.3031, 15.5, 8.175, 0.3031, 4.5, 8.3031, 0.175, 15.5, 8, 0, 15.5, 8.175, 0.3031, 15.5, 8.175, 0.3031, 4.5, 8, 0.35, 4.5, 8, 0, 4.5, 8.175, 0.3031, 4.5, 8.175, 0.3031, 15.5, 8, 0.35, 4.5, 8.175, 0.3031, 15.5, 8, 0.35, 15.5, 8, 0.35, 4.5, 8.175, 0.3031, 15.5, 8, 0, 15.5, 8, 0.35, 15.5, 8, 0.35, 4.5, 7.825, 0.3031, 4.5, 8, 0, 4.5, 8, 0.35, 4.5, 8, 0.35, 15.5, 7.825, 0.3031, 4.5, 8, 0.35, 15.5, 7.825, 0.3031, 15.5, 7.825, 0.3031, 4.5, 8, 0.35, 15.5, 8, 0, 15.5, 7.825, 0.3031, 15.5, 7.825, 0.3031, 4.5, 7.6969, 0.175, 4.5, 8, 0, 4.5, 7.825, 0.3031, 4.5, 7.825, 0.3031, 15.5, 7.6969, 0.175, 4.5, 7.825, 0.3031, 15.5, 7.6969, 0.175, 15.5, 7.6969, 0.175, 4.5, 7.825, 0.3031, 15.5, 8, 0, 15.5, 7.6969, 0.175, 15.5, 7.6969, 0.175, 4.5, 7.65, 0, 4.5, 8, 0, 4.5, 7.6969, 0.175, 4.5, 7.6969, 0.175, 15.5, 7.65, 0, 4.5, 7.6969, 0.175, 15.5, 7.65, 0, 15.5, 7.65, 0, 4.5, 7.6969, 0.175, 15.5, 8, 0, 15.5, 7.65, 0, 15.5, 7.65, 0, 4.5, 7.6969, -0.175, 4.5, 8, 0, 4.5, 7.65, 0, 4.5, 7.65, 0, 15.5, 7.6969, -0.175, 4.5, 7.65, 0, 15.5, 7.6969, -0.175, 15.5, 7.6969, -0.175, 4.5, 7.65, 0, 15.5, 8, 0, 15.5, 7.6969, -0.175, 15.5, 7.6969, -0.175, 4.5, 7.825, -0.3031, 4.5, 8, 0, 4.5, 7.6969, -0.175, 4.5, 7.6969, -0.175, 15.5, 7.825, -0.3031, 4.5, 7.6969, -0.175, 15.5, 7.825, -0.3031, 15.5, 7.825, -0.3031, 4.5, 7.6969, -0.175, 15.5, 8, 0, 15.5, 7.825, -0.3031, 15.5, 7.825, -0.3031, 4.5, 8, -0.35, 4.5, 8, 0, 4.5, 7.825, -0.3031, 4.5, 7.825, -0.3031, 15.5, 8, -0.35, 4.5, 7.825, -0.3031, 15.5, 8, -0.35, 15.5, 8, -0.35, 4.5, 7.825, -0.3031, 15.5, 8, 0, 15.5, 8, -0.35, 15.5, 8, -0.35, 4.5, 8.175, -0.3031, 4.5, 8, 0, 4.5, 8, -0.35, 4.5, 8, -0.35, 15.5, 8.175, -0.3031, 4.5, 8, -0.35, 15.5, 8.175, -0.3031, 15.5, 8.175, -0.3031, 4.5, 8, -0.35, 15.5, 8, 0, 15.5, 8.175, -0.3031, 15.5, 8.175, -0.3031, 4.5, 8.3031, -0.175, 4.5, 8, 0, 4.5, 8.175, -0.3031, 4.5, 8.175, -0.3031, 15.5, 8.3031, -0.175, 4.5, 8.175, -0.3031, 15.5, 8.3031, -0.175, 15.5, 8.3031, -0.175, 4.5, 8.175, -0.3031, 15.5, 8, 0, 15.5, 8.3031, -0.175, 15.5, 8.3031, -0.175, 4.5, 8.35, 0, 4.5, 8, 0, 4.5, 8.3031, -0.175, 4.5, 8.3031, -0.175, 15.5, 8.35, 0, 4.5, 8.3031, -0.175, 15.5, 8.35, 0, 15.5, 8.35, 0, 4.5, 8.3031, -0.175, 15.5, 8, 0, 15.5, 8.35, 0, 15.5)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jb0k0"]
+_surfaces = [{
+"aabb": AABB(7.875, -3.5, 8.5, 0.25, 7, 3),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.02401, PackedByteArray("AQAAAAMAAQADAAcABAAAAAEAAAACAAMAAgAAAAQABAABAAcAAwACAAcABwACAAQA"), 2.72744, PackedByteArray("AAACAAMAAgAAAAcAAAADAAcAAwACAAcA")],
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD8QAAAYMAAAAhBAAD8QAAAYMAAADhBAAD8QAAAYEAAAAhBAAD8QAAAYEAAADhBAAACQQAAYMAAAAhBAAACQQAAYMAAADhBAAACQQAAYEAAAAhBAAACQQAAYEAAADhB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_783ys"]
+resource_name = "Baratie_Floating_Restaurant_geometry_10"
+_surfaces = [{
+"aabb": AABB(7.875, -3.5, 8.5, 0.25, 7, 3),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.02401, PackedByteArray("FQARABwAFQAeACQAIAASABYAEwAYAB0AGQAUACEAIgAXACUAHwAaACYAJwAbACMA"), 2.72744, PackedByteArray("CAAKAAwACgAJAA8ACAANAA8ADgALABAA")],
+"material": SubResource("StandardMaterial3D_mqcnp"),
+"name": "ivory",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("AAD8QAAAYMAAAAhBAAD8QAAAYMAAADhBAAD8QAAAYEAAAAhBAAD8QAAAYEAAADhBAAACQQAAYMAAAAhBAAACQQAAYMAAADhBAAACQQAAYEAAAAhBAAACQQAAYEAAADhBAAD8QAAAYMAAAAhBAAD8QAAAYMAAAAhBAAD8QAAAYEAAAAhBAAD8QAAAYEAAAAhBAAD8QAAAYEAAADhBAAD8QAAAYEAAADhBAAD8QAAAYEAAADhBAAACQQAAYEAAADhBAAACQQAAYEAAADhBAAD8QAAAYMAAAAhBAAD8QAAAYMAAAAhBAAD8QAAAYMAAAAhBAAD8QAAAYMAAAAhBAAD8QAAAYMAAADhBAAD8QAAAYMAAADhBAAD8QAAAYMAAADhBAAD8QAAAYEAAAAhBAAD8QAAAYEAAAAhBAAD8QAAAYEAAAAhBAAD8QAAAYEAAAAhBAAD8QAAAYEAAADhBAAD8QAAAYEAAADhBAAD8QAAAYEAAADhBAAD8QAAAYEAAADhBAAACQQAAYMAAAAhBAAACQQAAYMAAAAhBAAACQQAAYMAAAAhBAAACQQAAYMAAAAhBAAACQQAAYEAAADhBAAACQQAAYEAAADhBAAACQQAAYEAAADhBAAACQQAAYEAAADhB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_jb0k0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rsbug"]
+resource_name = "ivory"
+albedo_color = Color(0.948242, 0.94639, 0.912197, 1)
+roughness = 0.85
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_rxu0k"]
+data = PackedVector3Array(7.875, -3.5, 11.5, 7.875, -3.5, 8.5, 7.875, 3.5, 11.5, 8.125, -3.5, 8.5, 7.875, -3.5, 8.5, 7.875, -3.5, 11.5, 7.875, -3.5, 8.5, 7.875, 3.5, 8.5, 7.875, 3.5, 11.5, 7.875, 3.5, 8.5, 7.875, -3.5, 8.5, 8.125, -3.5, 8.5, 7.875, -3.5, 11.5, 7.875, 3.5, 11.5, 8.125, 3.5, 11.5, 8.125, -3.5, 11.5, 8.125, -3.5, 8.5, 7.875, -3.5, 11.5, 8.125, -3.5, 11.5, 7.875, -3.5, 11.5, 8.125, 3.5, 11.5, 7.875, 3.5, 11.5, 7.875, 3.5, 8.5, 8.125, 3.5, 11.5, 8.125, 3.5, 8.5, 7.875, 3.5, 8.5, 8.125, -3.5, 8.5, 7.875, 3.5, 8.5, 8.125, 3.5, 8.5, 8.125, 3.5, 11.5, 8.125, 3.5, 8.5, 8.125, -3.5, 8.5, 8.125, -3.5, 11.5, 8.125, 3.5, 11.5, 8.125, 3.5, 8.5, 8.125, -3.5, 11.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_to1hl"]
+resource_name = "warm plaster"
+albedo_color = Color(0.944534, 0.906332, 0.81829, 1)
+roughness = 0.85
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_tb4eg"]
+_surfaces = [{
+"aabb": AABB(-6.5, -2.5, 4, 13, 7, 4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [2.36305, PackedByteArray("AQAAAAMABAAAAAEAAAACAAMABwACAAQAAQADAAcAAgAAAAQABAABAAcAAwACAAcA"), 4.26815, PackedByteArray("AAADAAcAAwAAAAcABAAAAAcABwAAAAQA")],
+"name": "warm plaster",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AADQwAAAIMAAAIBAAADQwAAAIMAAAABBAADQwAAAkEAAAIBAAADQwAAAkEAAAABBAADQQAAAIMAAAIBAAADQQAAAIMAAAABBAADQQAAAkEAAAIBAAADQQAAAkEAAAABB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5gh5r"]
+resource_name = "Baratie_Floating_Restaurant_geometry_11"
+_surfaces = [{
+"aabb": AABB(-6.5, -2.5, 4, 13, 7, 4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [2.36305, PackedByteArray("FgASAB0AIQATABcAFAAaAB4AJQAaACQAGAAfACUAGwAVACIAIwAZACYAIAAcACcA"), 4.26815, PackedByteArray("CAALAA8ADAAIAA8ADQAJABAAEQAKAA4A")],
+"material": SubResource("StandardMaterial3D_to1hl"),
+"name": "warm plaster",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("AADQwAAAIMAAAIBAAADQwAAAIMAAAABBAADQwAAAkEAAAIBAAADQwAAAkEAAAABBAADQQAAAIMAAAIBAAADQQAAAIMAAAABBAADQQAAAkEAAAIBAAADQQAAAkEAAAABBAADQwAAAIMAAAIBAAADQwAAAIMAAAIBAAADQwAAAIMAAAIBAAADQwAAAkEAAAABBAADQwAAAkEAAAABBAADQQAAAIMAAAIBAAADQQAAAIMAAAIBAAADQQAAAkEAAAABBAADQQAAAkEAAAABBAADQQAAAkEAAAABBAADQwAAAIMAAAIBAAADQwAAAIMAAAIBAAADQwAAAIMAAAIBAAADQwAAAIMAAAIBAAADQwAAAIMAAAABBAADQwAAAIMAAAABBAADQwAAAIMAAAABBAADQwAAAIMAAAABBAADQwAAAkEAAAIBAAADQwAAAkEAAAIBAAADQwAAAkEAAAIBAAADQwAAAkEAAAABBAADQwAAAkEAAAABBAADQwAAAkEAAAABBAADQwAAAkEAAAABBAADQQAAAIMAAAIBAAADQQAAAIMAAAIBAAADQQAAAIMAAAIBAAADQQAAAIMAAAIBAAADQQAAAkEAAAABBAADQQAAAkEAAAABBAADQQAAAkEAAAABB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_tb4eg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dm7dj"]
+resource_name = "warm plaster"
+albedo_color = Color(0.944534, 0.906332, 0.81829, 1)
+roughness = 0.85
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8jthb"]
+data = PackedVector3Array(-6.5, -2.5, 8, -6.5, -2.5, 4, -6.5, 4.5, 8, 6.5, -2.5, 4, -6.5, -2.5, 4, -6.5, -2.5, 8, -6.5, -2.5, 4, -6.5, 4.5, 4, -6.5, 4.5, 8, -6.5, 4.5, 4, -6.5, -2.5, 4, 6.5, -2.5, 4, -6.5, -2.5, 8, -6.5, 4.5, 8, 6.5, 4.5, 8, 6.5, -2.5, 8, 6.5, -2.5, 4, -6.5, -2.5, 8, 6.5, -2.5, 8, -6.5, -2.5, 8, 6.5, 4.5, 8, -6.5, 4.5, 8, -6.5, 4.5, 4, 6.5, 4.5, 8, 6.5, 4.5, 4, -6.5, 4.5, 4, 6.5, -2.5, 4, -6.5, 4.5, 4, 6.5, 4.5, 4, 6.5, 4.5, 8, 6.5, 4.5, 4, 6.5, -2.5, 4, 6.5, -2.5, 8, 6.5, 4.5, 8, 6.5, 4.5, 4, 6.5, -2.5, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_atdag"]
+resource_name = "terracotta roof"
+albedo_color = Color(0.793075, 0.526319, 0.45234, 1)
+roughness = 0.85
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_683i4"]
+_surfaces = [{
+"aabb": AABB(-6.5, -2.5, 8, 13, 7, 0.4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [0.317234, PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcAAwACAAcABAABAAcABwACAAQA"), 6.1067, PackedByteArray("AAACAAcAAgAAAAQABAAAAAcABwACAAQA")],
+"name": "terracotta roof",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AADQwAAAIMAAAABBAADQwAAAIMBmZgZBAADQwAAAkEAAAABBAADQwAAAkEBmZgZBAADQQAAAIMAAAABBAADQQAAAIMBmZgZBAADQQAAAkEAAAABBAADQQAAAkEBmZgZB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_oi4p0"]
+resource_name = "Baratie_Floating_Restaurant_geometry_12"
+_surfaces = [{
+"aabb": AABB(-6.5, -2.5, 8, 13, 7, 0.4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [0.317234, PackedByteArray("FwATAB8AIwAUABgAFQAbACAAHAAWACQAGQAhACcAIgAdACcAJQAaACgAKQAeACYA"), 6.1067, PackedByteArray("CAAKABAACwAIAA0ADgAJABEAEgAMAA8A")],
+"material": SubResource("StandardMaterial3D_atdag"),
+"name": "terracotta roof",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 42,
+"vertex_data": PackedByteArray("AADQwAAAIMAAAABBAADQwAAAIMBmZgZBAADQwAAAkEAAAABBAADQwAAAkEBmZgZBAADQQAAAIMAAAABBAADQQAAAIMBmZgZBAADQQAAAkEAAAABBAADQQAAAkEBmZgZBAADQwAAAIMAAAABBAADQwAAAIMAAAABBAADQwAAAkEAAAABBAADQwAAAkEAAAABBAADQwAAAkEAAAABBAADQQAAAIMAAAABBAADQQAAAIMAAAABBAADQQAAAIMAAAABBAADQQAAAkEBmZgZBAADQQAAAkEBmZgZBAADQQAAAkEBmZgZBAADQwAAAIMAAAABBAADQwAAAIMAAAABBAADQwAAAIMAAAABBAADQwAAAIMAAAABBAADQwAAAIMBmZgZBAADQwAAAIMBmZgZBAADQwAAAIMBmZgZBAADQwAAAIMBmZgZBAADQwAAAkEAAAABBAADQwAAAkEAAAABBAADQwAAAkEAAAABBAADQwAAAkEAAAABBAADQwAAAkEBmZgZBAADQwAAAkEBmZgZBAADQwAAAkEBmZgZBAADQwAAAkEBmZgZBAADQQAAAIMAAAABBAADQQAAAIMAAAABBAADQQAAAIMAAAABBAADQQAAAIMAAAABBAADQQAAAkEBmZgZBAADQQAAAkEBmZgZBAADQQAAAkEBmZgZB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_683i4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_of0vp"]
+resource_name = "terracotta roof"
+albedo_color = Color(0.793075, 0.526319, 0.45234, 1)
+roughness = 0.85
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kuixj"]
+data = PackedVector3Array(-6.5, -2.5, 8.4, -6.5, -2.5, 8, -6.5, 4.5, 8.4, 6.5, -2.5, 8, -6.5, -2.5, 8, -6.5, -2.5, 8.4, -6.5, -2.5, 8, -6.5, 4.5, 8, -6.5, 4.5, 8.4, -6.5, 4.5, 8, -6.5, -2.5, 8, 6.5, -2.5, 8, -6.5, -2.5, 8.4, -6.5, 4.5, 8.4, 6.5, 4.5, 8.4, 6.5, -2.5, 8.4, 6.5, -2.5, 8, -6.5, -2.5, 8.4, 6.5, -2.5, 8.4, -6.5, -2.5, 8.4, 6.5, 4.5, 8.4, -6.5, 4.5, 8.4, -6.5, 4.5, 8, 6.5, 4.5, 8.4, 6.5, 4.5, 8, -6.5, 4.5, 8, 6.5, -2.5, 8, -6.5, 4.5, 8, 6.5, 4.5, 8, 6.5, 4.5, 8.4, 6.5, 4.5, 8, 6.5, -2.5, 8, 6.5, -2.5, 8.4, 6.5, 4.5, 8.4, 6.5, 4.5, 8, 6.5, -2.5, 8.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ttds"]
+resource_name = "gold trim"
+albedo_color = Color(0.93329, 0.822766, 0.505969, 1)
+metallic = 0.65
+roughness = 0.28
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_k35sb"]
+_surfaces = [{
+"aabb": AABB(-5.25, -3.25, 4, 0.5, 0.5, 4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.29878, PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAwACAAcABwACAAQAAQADAAcABAABAAcA"), 1.74697, PackedByteArray("AgAAAAQAAAACAAcABwACAAQABAAAAAcA")],
+"name": "gold trim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AACowAAAUMAAAIBAAACowAAAUMAAAABBAACowAAAMMAAAIBAAACowAAAMMAAAABBAACYwAAAUMAAAIBAAACYwAAAUMAAAABBAACYwAAAMMAAAIBAAACYwAAAMMAAAABB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6xvnb"]
+resource_name = "Baratie_Floating_Restaurant_geometry_13"
+_surfaces = [{
+"aabb": AABB(-5.25, -3.25, 4, 0.5, 0.5, 4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.29878, PackedByteArray("FAAQABkAHQARABUAEgAYABoAGAATAB4AHAAYACMAIQAYACAAFgAbACEAHwAXACIA"), 1.74697, PackedByteArray("CgAIAAsACAAKAA4ABwAKAA0ADAAJAA8A")],
+"material": SubResource("StandardMaterial3D_7ttds"),
+"name": "gold trim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AACowAAAUMAAAIBAAACowAAAUMAAAABBAACowAAAMMAAAIBAAACowAAAMMAAAABBAACYwAAAUMAAAIBAAACYwAAAUMAAAABBAACYwAAAMMAAAIBAAACYwAAAMMAAAABBAACowAAAUMAAAIBAAACowAAAUMAAAIBAAACowAAAMMAAAIBAAACYwAAAUMAAAIBAAACYwAAAUMAAAIBAAACYwAAAUMAAAIBAAACYwAAAMMAAAABBAACYwAAAMMAAAABBAACowAAAUMAAAIBAAACowAAAUMAAAIBAAACowAAAUMAAAIBAAACowAAAUMAAAIBAAACowAAAUMAAAABBAACowAAAUMAAAABBAACowAAAUMAAAABBAACowAAAUMAAAABBAACowAAAMMAAAIBAAACowAAAMMAAAABBAACowAAAMMAAAABBAACowAAAMMAAAABBAACowAAAMMAAAABBAACYwAAAUMAAAIBAAACYwAAAUMAAAIBAAACYwAAAUMAAAIBAAACYwAAAUMAAAIBAAACYwAAAMMAAAABBAACYwAAAMMAAAABBAACYwAAAMMAAAABB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_k35sb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_81akx"]
+resource_name = "gold trim"
+albedo_color = Color(0.93329, 0.822766, 0.505969, 1)
+metallic = 0.65
+roughness = 0.35
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2a5i3"]
+data = PackedVector3Array(-5.25, -3.25, 8, -5.25, -3.25, 4, -5.25, -2.75, 8, -4.75, -3.25, 4, -5.25, -3.25, 4, -5.25, -3.25, 8, -5.25, -3.25, 4, -5.25, -2.75, 4, -5.25, -2.75, 8, -5.25, -2.75, 4, -5.25, -3.25, 4, -4.75, -3.25, 4, -5.25, -3.25, 8, -5.25, -2.75, 8, -4.75, -2.75, 8, -4.75, -3.25, 8, -4.75, -3.25, 4, -5.25, -3.25, 8, -4.75, -3.25, 8, -5.25, -3.25, 8, -4.75, -2.75, 8, -5.25, -2.75, 8, -5.25, -2.75, 4, -4.75, -2.75, 8, -4.75, -2.75, 4, -5.25, -2.75, 4, -4.75, -3.25, 4, -5.25, -2.75, 4, -4.75, -2.75, 4, -4.75, -2.75, 8, -4.75, -2.75, 4, -4.75, -3.25, 4, -4.75, -3.25, 8, -4.75, -2.75, 8, -4.75, -2.75, 4, -4.75, -3.25, 8)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_mutav"]
+_surfaces = [{
+"aabb": AABB(4.75, -3.25, 4, 0.5, 0.5, 4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.29878, PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAwACAAcABwACAAQAAQADAAcABAABAAcA"), 1.74697, PackedByteArray("AgAAAAQAAAACAAcABwACAAQABAAAAAcA")],
+"name": "gold trim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AACYQAAAUMAAAIBAAACYQAAAUMAAAABBAACYQAAAMMAAAIBAAACYQAAAMMAAAABBAACoQAAAUMAAAIBAAACoQAAAUMAAAABBAACoQAAAMMAAAIBAAACoQAAAMMAAAABB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jlk8t"]
+resource_name = "Baratie_Floating_Restaurant_geometry_14"
+_surfaces = [{
+"aabb": AABB(4.75, -3.25, 4, 0.5, 0.5, 4),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AQAAAAMABAAAAAEAAAACAAMAAgAAAAQAAQADAAcABQAEAAEABQABAAcAAwACAAcABgACAAQAAgAGAAcABgAEAAUABwAGAAUA"),
+"lods": [1.29878, PackedByteArray("FAAQABkAHQARABUAEgAYABoAGAATAB4AHAAYACMAIQAYACAAFgAbACEAHwAXACIA"), 1.74697, PackedByteArray("CgAIAAsACAAKAA4ABwAKAA0ADAAJAA8A")],
+"material": SubResource("StandardMaterial3D_7ttds"),
+"name": "gold trim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AACYQAAAUMAAAIBAAACYQAAAUMAAAABBAACYQAAAMMAAAIBAAACYQAAAMMAAAABBAACoQAAAUMAAAIBAAACoQAAAUMAAAABBAACoQAAAMMAAAIBAAACoQAAAMMAAAABBAACYQAAAUMAAAIBAAACYQAAAUMAAAIBAAACYQAAAMMAAAIBAAACoQAAAUMAAAIBAAACoQAAAUMAAAIBAAACoQAAAUMAAAIBAAACoQAAAMMAAAABBAACoQAAAMMAAAABBAACYQAAAUMAAAIBAAACYQAAAUMAAAIBAAACYQAAAUMAAAIBAAACYQAAAUMAAAIBAAACYQAAAUMAAAABBAACYQAAAUMAAAABBAACYQAAAUMAAAABBAACYQAAAUMAAAABBAACYQAAAMMAAAIBAAACYQAAAMMAAAABBAACYQAAAMMAAAABBAACYQAAAMMAAAABBAACYQAAAMMAAAABBAACoQAAAUMAAAIBAAACoQAAAUMAAAIBAAACoQAAAUMAAAIBAAACoQAAAUMAAAIBAAACoQAAAMMAAAABBAACoQAAAMMAAAABBAACoQAAAMMAAAABB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_mutav")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gwynr"]
+resource_name = "gold trim"
+albedo_color = Color(0.93329, 0.822766, 0.505969, 1)
+metallic = 0.65
+roughness = 0.35
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xdb06"]
+data = PackedVector3Array(4.75, -3.25, 8, 4.75, -3.25, 4, 4.75, -2.75, 8, 5.25, -3.25, 4, 4.75, -3.25, 4, 4.75, -3.25, 8, 4.75, -3.25, 4, 4.75, -2.75, 4, 4.75, -2.75, 8, 4.75, -2.75, 4, 4.75, -3.25, 4, 5.25, -3.25, 4, 4.75, -3.25, 8, 4.75, -2.75, 8, 5.25, -2.75, 8, 5.25, -3.25, 8, 5.25, -3.25, 4, 4.75, -3.25, 8, 5.25, -3.25, 8, 4.75, -3.25, 8, 5.25, -2.75, 8, 4.75, -2.75, 8, 4.75, -2.75, 4, 5.25, -2.75, 8, 5.25, -2.75, 4, 4.75, -2.75, 4, 5.25, -3.25, 4, 4.75, -2.75, 4, 5.25, -2.75, 4, 5.25, -2.75, 8, 5.25, -2.75, 4, 5.25, -3.25, 4, 5.25, -3.25, 8, 5.25, -2.75, 8, 5.25, -2.75, 4, 5.25, -3.25, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a55a0"]
+size = Vector3(58, 0.6, 58)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vwlia"]
+size = Vector3(54, 14, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_temcn"]
+size = Vector3(54, 14, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xlw7"]
+size = Vector3(1.2, 14, 54)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w0c3f"]
+size = Vector3(1.2, 14, 54)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6uprj"]
+albedo_color = Color(0.22, 0.2, 0.24, 1)
+roughness = 0.78
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nhmsj"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 2.8
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etxvl"]
+albedo_color = Color(1, 0.86, 0.45, 1)
+roughness = 0.78
+emission_enabled = true
+emission = Color(1, 0.86, 0.45, 1)
+emission_energy_multiplier = 1.65
+
+[sub_resource type="SphereMesh" id="SphereMesh_n2na0"]
+radius = 0.28
+height = 0.56
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tjwh1"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 2.8
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_fqk51"]
+radius = 0.28
+height = 0.56
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6k0nu"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 2.8
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_ka767"]
+radius = 0.28
+height = 0.56
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f166u"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 2.8
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_51jau"]
+radius = 0.28
+height = 0.56
+radial_segments = 10
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wvv4r"]
+albedo_color = Color(0.82, 0.94, 1, 1)
+roughness = 0.78
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_msx1v"]
+height = 0.2
+radial_segments = 10
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_e8xi3"]
+vertices = PackedVector3Array(-15, 0.399999, -6.6, -12.9, 0.399999, -6.95, -12.55, 0.399999, -8.35, -24.8, 0.399999, -3.8, -15, 0.399999, -3.8, -10.8, 0.399999, -24.8, -24.8, 0.399999, -24.8, -10.45, 0.399999, -8.35, 10.55, 0.399999, -8.35, 10.9, 0.399999, -24.8, 12.65, 0.399999, -8.35, 13, 0.399999, -6.95, 14.4, 0.399999, -6.95, 14.75, 0.399999, -4.5, 24.9, 0.399999, -4.85, 24.9, 0.399999, -24.8, 14.75, 0.399999, 4.6, 24.9, 0.399999, 4.95, -24.8, 0.399999, 3.9, -15, 0.399999, 3.9, -9.05, 5, -1, -7.3, 5, -1.35, -7.3, 5, -3.45, -11.5, 5, -3.45, -11.5, 5, 3.55, -9.05, 5, 0.75, -6.95, 5, 3.55, -7.3, 5, 1.1, 0.0499992, 5, 1.8, 0.0499992, 5, 1.1, -1.35, 5, 0.75, -5.55, 5, 1.8, -1.35, 5, -0.65, 0.0499992, 5, -1.35, 0.0499992, 5, -3.45, -5.55, 5, -3.45, -5.55, 8.8, -3.45, -5.55, 8.8, 1.8, -1, 8.8, 1.8, -1, 8.8, -3.45, 1.1, 5, 0.75, 5.65, 5, 1.8, 1.1, 5, -1, 5.65, 5, -3.45, 1.1, 8.8, -3.45, 1.1, 8.8, 1.8, 5.65, 8.8, 1.8, 5.65, 8.8, -3.45, 7.4, 5, -3.45, 7.4, 5, -1.35, 9.15, 5, -1, 11.6, 5, -3.45, 9.15, 5, 0.75, 7.4, 5, 1.1, 7.05, 5, 3.2, 11.6, 5, 3.55, -12.55, 0.399999, 8.45, -12.9, 0.399999, 7.05, -15, 0.399999, 6.7, -24.8, 0.399999, 24.9, -10.8, 0.399999, 24.9, -10.45, 0.399999, 8.45, 14.4, 0.399999, 7.05, 13, 0.399999, 7.05, 12.65, 0.399999, 8.45, 10.9, 0.399999, 24.9, 24.9, 0.399999, 24.9, 10.55, 0.399999, 8.45)
+polygons = [PackedInt32Array(0, 2, 1), PackedInt32Array(0, 4, 3), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 6), PackedInt32Array(2, 6, 5), PackedInt32Array(5, 7, 2), PackedInt32Array(7, 5, 8), PackedInt32Array(8, 5, 9), PackedInt32Array(12, 11, 10), PackedInt32Array(14, 13, 12), PackedInt32Array(12, 10, 14), PackedInt32Array(14, 10, 15), PackedInt32Array(15, 10, 9), PackedInt32Array(10, 8, 9), PackedInt32Array(13, 14, 16), PackedInt32Array(16, 14, 17), PackedInt32Array(3, 4, 18), PackedInt32Array(18, 4, 19), PackedInt32Array(21, 20, 22), PackedInt32Array(22, 20, 23), PackedInt32Array(20, 25, 23), PackedInt32Array(23, 25, 24), PackedInt32Array(27, 26, 25), PackedInt32Array(25, 26, 24), PackedInt32Array(29, 28, 30), PackedInt32Array(30, 28, 31), PackedInt32Array(34, 33, 32), PackedInt32Array(34, 32, 35), PackedInt32Array(35, 32, 31), PackedInt32Array(32, 30, 31), PackedInt32Array(39, 38, 36), PackedInt32Array(36, 38, 37), PackedInt32Array(29, 40, 28), PackedInt32Array(28, 40, 41), PackedInt32Array(33, 34, 42), PackedInt32Array(42, 34, 43), PackedInt32Array(40, 42, 41), PackedInt32Array(41, 42, 43), PackedInt32Array(47, 46, 44), PackedInt32Array(44, 46, 45), PackedInt32Array(49, 48, 50), PackedInt32Array(50, 48, 51), PackedInt32Array(53, 52, 54), PackedInt32Array(54, 52, 55), PackedInt32Array(50, 51, 52), PackedInt32Array(52, 51, 55), PackedInt32Array(58, 57, 56), PackedInt32Array(18, 19, 58), PackedInt32Array(58, 56, 18), PackedInt32Array(18, 56, 59), PackedInt32Array(59, 56, 60), PackedInt32Array(56, 61, 60), PackedInt32Array(64, 63, 62), PackedInt32Array(62, 16, 17), PackedInt32Array(62, 17, 64), PackedInt32Array(64, 17, 66), PackedInt32Array(64, 66, 65), PackedInt32Array(65, 67, 64), PackedInt32Array(61, 67, 60), PackedInt32Array(60, 67, 65)]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+cell_size = 0.35
+cell_height = 0.2
+agent_height = 1.8
+agent_radius = 0.45
+agent_max_climb = 0.55
+filter_low_hanging_obstacles = true
+filter_ledge_spans = true
+filter_walkable_low_height_spans = true
+
+[node name="Baratie_Floating_Restaurant" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sdfur")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848048, 0.381192, -0.368113, 0, 0.694658, 0.71934, 0.529919, -0.610035, 0.589104, 0, 0, 0)
+light_color = Color(0.8, 0.9, 1, 1)
+light_energy = 1.3
+shadow_enabled = true
+shadow_bias = 0.06
+directional_shadow_max_distance = 65.0
+
+[node name="SoftFill" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 14)
+light_color = Color(0.864, 0.932, 1, 1)
+light_energy = 0.55
+omni_range = 42.0
+
+[node name="EnvironmentGeometry" type="Node3D" parent="." instance=ExtResource("1_dg57v")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+
+[node name="world" type="Node3D" parent="EnvironmentGeometry"]
+
+[node name="obj_0" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+material_override = SubResource("StandardMaterial3D_vncps")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_lagts")
+skeleton = NodePath("")
+
+[node name="obj_0_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_0"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_0/obj_0_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_5wnhr")
+
+[node name="obj_1" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+material_override = SubResource("StandardMaterial3D_k0grx")
+mesh = SubResource("ArrayMesh_0fdrq")
+skeleton = NodePath("")
+
+[node name="obj_1_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_1"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_1/obj_1_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_pfka4")
+
+[node name="obj_2" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+material_override = SubResource("StandardMaterial3D_k0grx")
+mesh = SubResource("ArrayMesh_02p8w")
+skeleton = NodePath("")
+
+[node name="obj_2_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_2"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_2/obj_2_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_v7qa8")
+
+[node name="obj_3" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_j4pd8")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_hhuoc")
+
+[node name="obj_3_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_3"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_3/obj_3_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_l2k4k")
+
+[node name="obj_4" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+material_override = SubResource("StandardMaterial3D_k0grx")
+mesh = SubResource("ArrayMesh_t57c6")
+skeleton = NodePath("")
+
+[node name="obj_4_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_4"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_4/obj_4_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_00cft")
+
+[node name="obj_5" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_xu3fc")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_sl7gf")
+
+[node name="obj_5_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_5"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_5/obj_5_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_ko8th")
+
+[node name="obj_6" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_ar7uh")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_thhdx")
+
+[node name="obj_6_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_6"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_6/obj_6_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_o0e1m")
+
+[node name="obj_7" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_nikic")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_jvv5f")
+
+[node name="obj_7_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_7"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_7/obj_7_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_eb47c")
+
+[node name="obj_8" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_uflw5")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_x8d0i")
+
+[node name="obj_8_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_8"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_8/obj_8_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_xo21n")
+
+[node name="obj_9" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_d863d")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_etwod")
+
+[node name="obj_9_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_9"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_9/obj_9_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_lnco2")
+
+[node name="obj_10" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_783ys")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_rsbug")
+
+[node name="obj_10_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_10"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_10/obj_10_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_rxu0k")
+
+[node name="obj_11" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_5gh5r")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_dm7dj")
+
+[node name="obj_11_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_11"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_11/obj_11_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_8jthb")
+
+[node name="obj_12" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_oi4p0")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_of0vp")
+
+[node name="obj_12_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_12"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_12/obj_12_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_kuixj")
+
+[node name="obj_13" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_6xvnb")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_81akx")
+
+[node name="obj_13_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_13"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_13/obj_13_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_2a5i3")
+
+[node name="obj_14" type="MeshInstance3D" parent="EnvironmentGeometry/world"]
+mesh = SubResource("ArrayMesh_jlk8t")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_gwynr")
+
+[node name="obj_14_StaticBody" type="StaticBody3D" parent="EnvironmentGeometry/world/obj_14"]
+
+[node name="TrimeshShape" type="CollisionShape3D" parent="EnvironmentGeometry/world/obj_14/obj_14_StaticBody"]
+shape = SubResource("ConcavePolygonShape3D_xdb06")
+
+[node name="GroundCollision" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+
+[node name="GroundShape" type="CollisionShape3D" parent="GroundCollision"]
+shape = SubResource("BoxShape3D_a55a0")
+
+[node name="WorldBorders" type="Node3D" parent="."]
+
+[node name="NorthBorder" type="StaticBody3D" parent="WorldBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -26.4)
+
+[node name="Shape" type="CollisionShape3D" parent="WorldBorders/NorthBorder"]
+shape = SubResource("BoxShape3D_vwlia")
+
+[node name="SouthBorder" type="StaticBody3D" parent="WorldBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 26.4)
+
+[node name="Shape" type="CollisionShape3D" parent="WorldBorders/SouthBorder"]
+shape = SubResource("BoxShape3D_temcn")
+
+[node name="WestBorder" type="StaticBody3D" parent="WorldBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.4, 6, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WorldBorders/WestBorder"]
+shape = SubResource("BoxShape3D_1xlw7")
+
+[node name="EastBorder" type="StaticBody3D" parent="WorldBorders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.4, 6, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WorldBorders/EastBorder"]
+shape = SubResource("BoxShape3D_w0c3f")
+
+[node name="WorldDressing" type="Node3D" parent="."]
+
+[node name="@MeshInstance3D@208" type="MeshInstance3D" parent="WorldDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3.8, 5.5)
+material_override = SubResource("StandardMaterial3D_6uprj")
+cast_shadow = 0
+visibility_range_end = 48.0
+mesh = SubResource("CylinderMesh_nhmsj")
+
+[node name="@MeshInstance3D@209" type="MeshInstance3D" parent="WorldDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 5.35, 5.5)
+material_override = SubResource("StandardMaterial3D_etxvl")
+cast_shadow = 0
+visibility_range_end = 52.0
+mesh = SubResource("SphereMesh_n2na0")
+
+[node name="@MeshInstance3D@210" type="MeshInstance3D" parent="WorldDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.8, 5.5)
+material_override = SubResource("StandardMaterial3D_6uprj")
+cast_shadow = 0
+visibility_range_end = 48.0
+mesh = SubResource("CylinderMesh_tjwh1")
+
+[node name="@MeshInstance3D@211" type="MeshInstance3D" parent="WorldDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 5.35, 5.5)
+material_override = SubResource("StandardMaterial3D_etxvl")
+cast_shadow = 0
+visibility_range_end = 52.0
+mesh = SubResource("SphereMesh_fqk51")
+
+[node name="@MeshInstance3D@212" type="MeshInstance3D" parent="WorldDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3.8, -5.5)
+material_override = SubResource("StandardMaterial3D_6uprj")
+cast_shadow = 0
+visibility_range_end = 48.0
+mesh = SubResource("CylinderMesh_6k0nu")
+
+[node name="@MeshInstance3D@213" type="MeshInstance3D" parent="WorldDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 5.35, -5.5)
+material_override = SubResource("StandardMaterial3D_etxvl")
+cast_shadow = 0
+visibility_range_end = 52.0
+mesh = SubResource("SphereMesh_ka767")
+
+[node name="@MeshInstance3D@214" type="MeshInstance3D" parent="WorldDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.8, -5.5)
+material_override = SubResource("StandardMaterial3D_6uprj")
+cast_shadow = 0
+visibility_range_end = 48.0
+mesh = SubResource("CylinderMesh_f166u")
+
+[node name="@MeshInstance3D@215" type="MeshInstance3D" parent="WorldDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 5.35, -5.5)
+material_override = SubResource("StandardMaterial3D_etxvl")
+cast_shadow = 0
+visibility_range_end = 52.0
+mesh = SubResource("SphereMesh_51jau")
+
+[node name="@MeshInstance3D@216" type="MeshInstance3D" parent="WorldDressing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_wvv4r")
+cast_shadow = 0
+visibility_range_end = 48.0
+mesh = SubResource("CylinderMesh_msx1v")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 5.5)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_e8xi3")
+
+[node name="NavLink_0" type="NavigationLink3D" parent="."]
+start_position = Vector3(-7, 1.85, 0)
+end_position = Vector3(-4, 2.45, 0)
+
+[node name="NavLink_1" type="NavigationLink3D" parent="."]
+start_position = Vector3(7, 1.85, 0)
+end_position = Vector3(4, 2.45, 0)

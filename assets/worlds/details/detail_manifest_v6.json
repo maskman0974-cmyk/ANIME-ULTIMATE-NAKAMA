@@ -1,0 +1,67 @@
+{
+  "title": "ANU World Detail Pass v6.0",
+  "worlds": [
+    {
+      "world": "Nexus_Hub",
+      "file": "Nexus_Hub_Detail.glb",
+      "mesh_objects": 256,
+      "faces": 12456,
+      "description": "Ornate gateway arches, crystalline energy ornaments, benches, lamps and plaza inlays."
+    },
+    {
+      "world": "Land_of_Waves",
+      "file": "Land_of_Waves_Detail.glb",
+      "mesh_objects": 586,
+      "faces": 24918,
+      "description": "Dense forest understory, varied trees, village fences, bridge lanterns, crates and barrels."
+    },
+    {
+      "world": "Arlong_Park",
+      "file": "Arlong_Park_Detail.glb",
+      "mesh_objects": 407,
+      "faces": 21476,
+      "description": "Tropical palm clusters, coral growth, fortress braziers and defensive wooden barriers."
+    },
+    {
+      "world": "West_City",
+      "file": "West_City_Detail.glb",
+      "mesh_objects": 91,
+      "faces": 3400,
+      "description": "Futuristic street furniture, luminous street lamps, kiosks, benches, planters and bollards."
+    },
+    {
+      "world": "Foosha_Village",
+      "file": "Foosha_Village_Detail.glb",
+      "mesh_objects": 195,
+      "faces": 6688,
+      "description": "Village market stalls, garden trees, tavern signs, dockside barrels and cargo crates."
+    },
+    {
+      "world": "Alabasta_Desert_City",
+      "file": "Alabasta_Desert_City_Detail.glb",
+      "mesh_objects": 128,
+      "faces": 7264,
+      "description": "Desert palms, fabric market awnings, ceramic urns and sandstone street furniture."
+    },
+    {
+      "world": "Namek_Landscape",
+      "file": "Namek_Landscape_Detail.glb",
+      "mesh_objects": 275,
+      "faces": 38800,
+      "description": "Alien bulbous flora, colored rock clusters and luminous fungal ground details."
+    },
+    {
+      "world": "Baratie_Floating_Restaurant",
+      "file": "Baratie_Floating_Restaurant_Detail.glb",
+      "mesh_objects": 108,
+      "faces": 3296,
+      "description": "Dining deck tables and chairs, cargo barrels, lifebuoys, rigging and ship lanterns."
+    }
+  ],
+  "notes": [
+    "Each detail GLB is a separate set-dressing layer intended to be placed on top of its matching v4/v5 base map.",
+    "Objects use per-face vertex colors; no separate texture dependency for this pass.",
+    "These are modular procedural props and foliage, not handcrafted AAA hero assets.",
+    "Review placement and scale in Godot; several details need snapping and collision assignment."
+  ]
+}

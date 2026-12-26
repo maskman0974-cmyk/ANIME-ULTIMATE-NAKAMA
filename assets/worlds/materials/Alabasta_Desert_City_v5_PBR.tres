@@ -1,0 +1,31 @@
+[gd_resource type="StandardMaterial3D" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Albedo_4K.png" id="1_od1tm"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Albedo_2K.png" id="2_86ijb"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_DetailMask_2K.png" id="3_0byel"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Height_2K.png" id="4_nosmo"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Normal_2K.png" id="5_jmvlp"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Roughness_2K.png" id="6_qqq2m"]
+
+[resource]
+resource_name = "Alabasta_Desert_City_v5_PBR"
+diffuse_mode = 3
+specular_mode = 1
+albedo_texture = ExtResource("1_od1tm")
+roughness = 0.92
+roughness_texture = ExtResource("6_qqq2m")
+normal_enabled = true
+normal_scale = 0.92
+normal_texture = ExtResource("5_jmvlp")
+heightmap_enabled = true
+heightmap_scale = 2.4
+heightmap_deep_parallax = true
+heightmap_min_layers = 4
+heightmap_max_layers = 12
+heightmap_texture = ExtResource("4_nosmo")
+detail_enabled = true
+detail_mask = ExtResource("3_0byel")
+detail_albedo = ExtResource("2_86ijb")
+uv1_scale = Vector3(0.09, 0.09, 0.09)
+uv1_triplanar = true
+uv1_world_triplanar = true

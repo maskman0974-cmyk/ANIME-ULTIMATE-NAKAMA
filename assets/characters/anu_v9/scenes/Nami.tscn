@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v9/Nami.glb" id="1_2ji6v"]
+
+[node name="Nami" type="Node3D"]
+metadata/anu_character_pack = "v9.0"
+metadata/rigged = false
+metadata/animation_mode = "root_body_pivot_only"
+
+[node name="BodyPivot" type="Node3D" parent="."]
+
+[node name="Model" type="Node3D" parent="BodyPivot" instance=ExtResource("1_2ji6v")]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, -0.0448, 0)

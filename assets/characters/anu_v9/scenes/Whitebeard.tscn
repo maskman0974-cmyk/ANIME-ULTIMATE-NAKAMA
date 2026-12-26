@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v9/Whitebeard.glb" id="1_ly2i1"]
+
+[node name="Whitebeard" type="Node3D"]
+metadata/anu_character_pack = "v9.0"
+metadata/rigged = false
+metadata/animation_mode = "root_body_pivot_only"
+
+[node name="BodyPivot" type="Node3D" parent="."]
+
+[node name="Model" type="Node3D" parent="BodyPivot" instance=ExtResource("1_ly2i1")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, -0.056, 0)

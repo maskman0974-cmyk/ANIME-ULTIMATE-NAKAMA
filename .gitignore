@@ -1,0 +1,19 @@
+export_presets.local.cfg
+
+# Godot generated cache
+.godot/
+
+# Local signing credentials
+export_presets.local.cfg
+*.keystore
+*.jks
+*.p12
+*.pfx
+
+# Build artifacts
+*.apk
+*.aab
+
+# Environment secrets
+.env
+.env.*

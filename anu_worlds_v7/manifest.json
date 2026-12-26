@@ -1,0 +1,77 @@
+{
+  "package": "ANU World Integration v7.0",
+  "engine": "Godot 4.3",
+  "worlds": [
+    {
+      "id": "Nexus_Hub",
+      "name": "Nexus Hub",
+      "water_shader": false,
+      "base_glb": "assets/worlds/Nexus_Hub.glb",
+      "detail_glb": "assets/worlds/Nexus_Hub_Detail.glb"
+    },
+    {
+      "id": "Land_of_Waves",
+      "name": "Land of Waves",
+      "water_shader": true,
+      "base_glb": "assets/worlds/Land_of_Waves.glb",
+      "detail_glb": "assets/worlds/Land_of_Waves_Detail.glb"
+    },
+    {
+      "id": "Arlong_Park",
+      "name": "Arlong Park",
+      "water_shader": true,
+      "base_glb": "assets/worlds/Arlong_Park.glb",
+      "detail_glb": "assets/worlds/Arlong_Park_Detail.glb"
+    },
+    {
+      "id": "West_City",
+      "name": "West City",
+      "water_shader": false,
+      "base_glb": "assets/worlds/West_City.glb",
+      "detail_glb": "assets/worlds/West_City_Detail.glb"
+    },
+    {
+      "id": "Foosha_Village",
+      "name": "Foosha Village",
+      "water_shader": true,
+      "base_glb": "assets/worlds/Foosha_Village.glb",
+      "detail_glb": "assets/worlds/Foosha_Village_Detail.glb"
+    },
+    {
+      "id": "Alabasta_Desert_City",
+      "name": "Alabasta Desert City",
+      "water_shader": false,
+      "base_glb": "assets/worlds/Alabasta_Desert_City.glb",
+      "detail_glb": "assets/worlds/Alabasta_Desert_City_Detail.glb"
+    },
+    {
+      "id": "Namek_Landscape",
+      "name": "Namek Landscape",
+      "water_shader": true,
+      "base_glb": "assets/worlds/Namek_Landscape.glb",
+      "detail_glb": "assets/worlds/Namek_Landscape_Detail.glb"
+    },
+    {
+      "id": "Baratie_Floating_Restaurant",
+      "name": "Baratie Floating Restaurant",
+      "water_shader": true,
+      "base_glb": "assets/worlds/Baratie_Floating_Restaurant.glb",
+      "detail_glb": "assets/worlds/Baratie_Floating_Restaurant_Detail.glb"
+    }
+  ],
+  "features": [
+    "8 generated scene shells",
+    "base GLB and detail GLB included",
+    "procedural trimesh collision pass for base geometry",
+    "spawn markers",
+    "portal anchor markers",
+    "navigation region placeholders",
+    "animated stylized water shader for 5 worlds"
+  ],
+  "limitations": [
+    "navigation meshes require manual bake and review",
+    "water height/size needs per-world adjustment",
+    "collision meshes may need mobile optimization",
+    "not finished AAA environments"
+  ]
+}

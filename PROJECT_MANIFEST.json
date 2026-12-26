@@ -1,0 +1,3016 @@
+{
+  "project_name": "Anime Ultimate Nakama (ANU)",
+  "source_snapshot": "v14 + World Upgrade v7.0 + Character Update v9.0 (exact source used for latest APK versionCode 15 / 9.0.0-v14-chars)",
+  "godot_version": "4.3.stable.official.77dcf97d8",
+  "exported_utc": "2026-12-25T15:06:49Z",
+  "excluded": [
+    ".godot/ (editor import cache)",
+    "*.apk",
+    "*.tmp"
+  ],
+  "total_files": 498,
+  "total_uncompressed_bytes": 437012722,
+  "parts_count": 10,
+  "parts": [
+    "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip",
+    "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip",
+    "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip",
+    "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip",
+    "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip",
+    "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip",
+    "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip",
+    "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip",
+    "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip",
+    "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+  ],
+  "files": [
+    {
+      "path": "ASSET_REQUIREMENTS_v12.md",
+      "size_bytes": 2209,
+      "sha256": "3e15894cf2c98e9c8ec38bc909391bca8163756448e8454277cb0bb28a75891f",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/ANU_World_Integration.gd",
+      "size_bytes": 1475,
+      "sha256": "f31c0b5e806ab8e2c8d6006148cd57262edc612ca37a61dfb301f88409946ede",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/anu_stylized_water.gdshader",
+      "size_bytes": 1275,
+      "sha256": "55d93563a21f154b7ff17fb631320dd2e0cdec8543d70b2ce750e3393007ccab",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/build_v7_worlds.gd",
+      "size_bytes": 16278,
+      "sha256": "9b4362f545cf159e1ca4451f40eec425bc273198f485cefc8d739b60482bf5a1",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/manifest.json",
+      "size_bytes": 2378,
+      "sha256": "b5b35dd73123c28bddb2ddbaf55fb3b6179e011e49e40c7ae0249f96b4d65eb3",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/scenes/Alabasta_Desert_City.tscn",
+      "size_bytes": 2376675,
+      "sha256": "628c78a47a4ea46af3ab019d0e74010d9c8b535087c030f939e89dcb4bbacf43",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/scenes/Arlong_Park.tscn",
+      "size_bytes": 4061102,
+      "sha256": "05a8f3d27bc18f0bc6ec8b404fc8943072d58f9dc791c15ee29b1b28ca5aa4e7",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/scenes/Baratie_Floating_Restaurant.tscn",
+      "size_bytes": 789481,
+      "sha256": "95c336fb404d9b72b7bfb5126c3b4b76264befb1243d826afdfd3cc6073307a3",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/scenes/Foosha_Village.tscn",
+      "size_bytes": 4416160,
+      "sha256": "12816eae6f714079d3e656d645351664cbed3abeebc488173dc9d218b09b9bd0",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/scenes/Land_of_Waves.tscn",
+      "size_bytes": 21308813,
+      "sha256": "71cd33ffbed1fe5ba7512b578f46240cb4c7ef116eed1f6da67a154d34a54221",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/scenes/Namek_Landscape.tscn",
+      "size_bytes": 6690307,
+      "sha256": "0d1dac625eddd17eaf4b3eb846027f71c6d7f1093384f4eea781f2920217a3d6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/scenes/Nexus_Hub.tscn",
+      "size_bytes": 3860955,
+      "sha256": "b2da0452f826445cb3d35f1c8a2d4beddd5cd96af9fecd86bf000803a1ebdd4e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "anu_worlds_v7/scenes/West_City.tscn",
+      "size_bytes": 2604307,
+      "sha256": "f6d4989d2a920e7c60d447ae90613c26ff8e43607a30b9ac5c6ce79e524f566c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/cutscene_arlong.jpg",
+      "size_bytes": 924468,
+      "sha256": "adeaf8da9fd9f9ae1d663833929accac12e3263d55759e0b5fc35b19f1cbfa3a",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/cutscene_arlong.jpg.import",
+      "size_bytes": 783,
+      "sha256": "368294b5785538ed55e2ed82b6e35af6a181ff20880f7575069d5915d798be9f",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/cutscene_konoha.jpg",
+      "size_bytes": 960874,
+      "sha256": "aff601e79933ed786bd87b0e36f10efce6f53cbaf55d9a5e102877e5f0d44a0e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/cutscene_konoha.jpg.import",
+      "size_bytes": 782,
+      "sha256": "4926dfb98d0c4504083d79621f4d144757435f65be66ef358a2742a367af838e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/cutscene_nexus.jpg",
+      "size_bytes": 924524,
+      "sha256": "dddf94858eaad62e7050e84485fb029d1f92fa82eeb45d750630d379de9feff9",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/cutscene_nexus.jpg.import",
+      "size_bytes": 780,
+      "sha256": "e25f882e626d106ed9bf97185e1f82e2bee3810c46664b99d5afd43744bc3382",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/cutscene_westcity.jpg",
+      "size_bytes": 1011076,
+      "sha256": "7a386be9f2c5650611594904adcb030950b91c7a31652c31e14101a892dbe1d8",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/cutscene_westcity.jpg.import",
+      "size_bytes": 789,
+      "sha256": "024f358767027d60d80a88f5b9e0c9aa8e661176a95940ad2e7c8a3b86150809",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/icon_192.png",
+      "size_bytes": 86840,
+      "sha256": "19126410d943aff73204158ebecacc298af6be1909197f28d90396d0a9da8cab",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/icon_192.png.import",
+      "size_bytes": 761,
+      "sha256": "8fbf56b25730ed6e6c348644c09888bc6e6f1a613a134f1ef93764dbbd4ce523",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/icon_432.png",
+      "size_bytes": 378086,
+      "sha256": "f21c2eaf313a92078961e484679eafdc52bbdbfcd966c4a64b13289c37df1a2e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/icon_432.png.import",
+      "size_bytes": 762,
+      "sha256": "46180c42bdacd40ac0066f416ddfb543fedf1b55bf541f5b23044febc9159f87",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/icon_luffy.jpg",
+      "size_bytes": 771771,
+      "sha256": "7c5e4383758598ba3e4f9562834c7ae1b6522ce880271bec81c24149e7f59459",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/icon_luffy.jpg.import",
+      "size_bytes": 768,
+      "sha256": "beba2e78c264c2d6edebbe9c564e76f2dac234cc3e0115092e5e95c4b0fe81ea",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/title_bg.jpg",
+      "size_bytes": 862739,
+      "sha256": "046d88503dbec8c886ad1401faf0d441b935426670c49b55e0918d44ba94a851",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "art/title_bg.jpg.import",
+      "size_bytes": 762,
+      "sha256": "02270107ef2e08003f149b8b48efc2f0a508d026653302a4d88192d41ba15af6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Android_18.glb",
+      "size_bytes": 192284,
+      "sha256": "7fbd4b646cceb429e0dbbc350a8ae53089db4c2d8b706c0f21f579e8de40766e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Android_18.glb.import",
+      "size_bytes": 902,
+      "sha256": "0bb8e6abbecd9f317df69fc5f006021577c92584f56ba5e08f5b5afeb00d54eb",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Frieza.glb",
+      "size_bytes": 214108,
+      "sha256": "9a7e7681323976d643219a24c2de5d5aa8ca199cba7d88a983897ab723fe5f87",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Frieza.glb.import",
+      "size_bytes": 890,
+      "sha256": "4d0663ef7532cd506b161f5a03726899676e62aa09c1ba929a14c9f514dca6a6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Future_Trunks.glb",
+      "size_bytes": 196744,
+      "sha256": "36ec08fad6a3ca23492fe7cbb7d195a4f028902bb5b9479a7b267f82f52e142e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Future_Trunks.glb.import",
+      "size_bytes": 911,
+      "sha256": "b37c89489dc824307fbf39738f99f52a132ff201ca5de9163a57e947cb3f580d",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Gaara.glb",
+      "size_bytes": 189076,
+      "sha256": "98b06957bc0f060993561ce6ff67b458d72d9b510eb4764bf9e7100a73dbb2ce",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Gaara.glb.import",
+      "size_bytes": 887,
+      "sha256": "a048ad24aefee7629b4d7a3cb9962c2ab51a0b354b4efcf61362e705a3b4e04f",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Gohan.glb",
+      "size_bytes": 185348,
+      "sha256": "2b77fcbc7957421dc28889ddc0e652a0706566cbb9e400a2d0d28fda476cb713",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Gohan.glb.import",
+      "size_bytes": 887,
+      "sha256": "3487cebcba2f57cd09e52a349f3576b60bc28e39740fa976834057f9903cd93d",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Itachi.glb",
+      "size_bytes": 193168,
+      "sha256": "76617d88eea9e8d21421ac2e228e67acb2d0cdbc19d4b889ead9fae6bdc5d75a",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Itachi.glb.import",
+      "size_bytes": 890,
+      "sha256": "a3f047f1be4634af9d5495e6874a42861acd808d2f61bdd74f91b80d1b04e287",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Madara.glb",
+      "size_bytes": 210440,
+      "sha256": "3e61f3122d23dbc4e89227d6e197b55239e7dad7f2f0af1b88992de640951d58",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Madara.glb.import",
+      "size_bytes": 890,
+      "sha256": "8fdc824ab77830d00396e1d28ec79d2b313267b84539009d2a1884896c148859",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Nami.glb",
+      "size_bytes": 192220,
+      "sha256": "1d06d6854c445c9b9c1d96f7a7f3f6fd331b9d99056d1d85b84187317e1a780c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Nami.glb.import",
+      "size_bytes": 884,
+      "sha256": "13a9d2b34a735faa84845f3aa48d500a4c09e96910538dc2e1f3078c190db2e7",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Piccolo.glb",
+      "size_bytes": 214084,
+      "sha256": "ccfdd7b276e43e986c092584782b9604586ed4d6204cc20d99efc57ac325764b",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Piccolo.glb.import",
+      "size_bytes": 893,
+      "sha256": "0248184568186094a62990f9de4b68aeb4252abd13f4eee6875870e3361674ee",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Sakura.glb",
+      "size_bytes": 181356,
+      "sha256": "1c61b8fed229a77a6d33619c55fbfb94999269bfde90ef26c17184038e5aee06",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Sakura.glb.import",
+      "size_bytes": 890,
+      "sha256": "17ccfac6b674862e7043d413c2e10c3ff8c371d1cfeff47fb28fff0348eda703",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Sanji.glb",
+      "size_bytes": 193920,
+      "sha256": "2f862044c53a6e3e591af0d9798ff24abbd9f339db8c626e33569245240f9398",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Sanji.glb.import",
+      "size_bytes": 886,
+      "sha256": "96c6a4212744c63efd7702b4db1c88cd7e22414ec523085c5cfb90b97bcd7c09",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Sasuke.glb",
+      "size_bytes": 189332,
+      "sha256": "fad28ba4dedd6c1656bb9f3d4e10d3f49a664393b7b855818adf27967ea2e9a5",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Sasuke.glb.import",
+      "size_bytes": 890,
+      "sha256": "d25be4872c0ae76e09ce268188cc5687947ce90012a81336ce91a05f911f8efe",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Shanks.glb",
+      "size_bytes": 195876,
+      "sha256": "4ec839e2f2e7244592ede22d554d735326f4cbde8eb755127cd88890ee0a7193",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Shanks.glb.import",
+      "size_bytes": 889,
+      "sha256": "c1285a97da0f950432c33f0799e079785d4834189bb7ea2e9c78c8778315cbc7",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Trafalgar_Law.glb",
+      "size_bytes": 193564,
+      "sha256": "642bb95f8337b219b2a191b089634f755957e587590d5d5ee91075ee9ecbf880",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Trafalgar_Law.glb.import",
+      "size_bytes": 911,
+      "sha256": "f860c0f653c7e9356521d74b3a1cc04d0cd14afd93e9634570c39bd2473ea2e3",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Vegeta.glb",
+      "size_bytes": 217360,
+      "sha256": "0ad546c5582366ffe828c23526c3c79ccc7a8040e4958f7359824082f12a2a89",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Vegeta.glb.import",
+      "size_bytes": 890,
+      "sha256": "240cee6af075e886589583fcfa8ccb79aa2c376f23f4a71d5c6f30c713b12fb1",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Whitebeard.glb",
+      "size_bytes": 192724,
+      "sha256": "f2b4693f18167fcc2f549693183a0b87bf9aa2f5f1ea833e57a14bb203e78ea4",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/Whitebeard.glb.import",
+      "size_bytes": 902,
+      "sha256": "c8c3d266fc8144d12c32b844db6bb5909f9d387412ebde08d4bff7f41b302156",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Android_18.tscn",
+      "size_bytes": 495,
+      "sha256": "abfdf56f6c144449c3c27714f3569574af63ae0721ad0d64f1814faf8ccc407a",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Frieza.tscn",
+      "size_bytes": 486,
+      "sha256": "43e667ccdf4b1bb486df4a6eb9550538924d67bc5b5df6277c81e3211ce2513c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Future_Trunks.tscn",
+      "size_bytes": 501,
+      "sha256": "29f229ec01cc03144c3ad9c65174727b8df11b97f03e42a1ace63c15fac4705d",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Gaara.tscn",
+      "size_bytes": 485,
+      "sha256": "1c14f0a5c8539f34e335c412c2ffbdee85f62c4b98d8ef6349c26e73cccefcba",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Gohan.tscn",
+      "size_bytes": 485,
+      "sha256": "2a7ace29c78ed138840fa5526715ef3aa306a44c28e78991ef792d8546f2d8d7",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Itachi.tscn",
+      "size_bytes": 487,
+      "sha256": "7332f5dac3315ac7bc60ca07b8f6da817d6548c47ce130823582ff019b464773",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Madara.tscn",
+      "size_bytes": 487,
+      "sha256": "a2db17e80868a9c000840c624dadc9a37838c9cc0f7cfee89f79f36e2a501748",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Nami.tscn",
+      "size_bytes": 483,
+      "sha256": "a30d6eb268e7b138c1918a243adc4e24e5c5815d04077d0343da553b25aa1f7b",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Piccolo.tscn",
+      "size_bytes": 489,
+      "sha256": "38f3636780e3da98aaaa45a52fad5a3eec53765552580a293b046e4051dedf15",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Sakura.tscn",
+      "size_bytes": 486,
+      "sha256": "2b93c4091638705cf3f637f880bfa49cced11235afd71260fe816269487d346a",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Sanji.tscn",
+      "size_bytes": 485,
+      "sha256": "f98922c68bf0a40a45b079a52bac899de1a8a9f6011c4d573158d98402f854ab",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Sasuke.tscn",
+      "size_bytes": 487,
+      "sha256": "1b084d4d39388d76d9a6cee75fe60a79d34ad17684d733d2d2d0bc1d1af14d05",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Shanks.tscn",
+      "size_bytes": 487,
+      "sha256": "d2090286e2d66b5f62ba262568374646858801750b50e590397467b3146cc18b",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Trafalgar_Law.tscn",
+      "size_bytes": 497,
+      "sha256": "02f8835b1d77ff9ba34a839342e079df98ca79f532a67705ccf88637bce377c2",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Vegeta.tscn",
+      "size_bytes": 487,
+      "sha256": "85f12c1ca71b1b8b7421c6890f7d425790cdd3c8c38bfffbe6c1d2e45de74ca1",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/characters/anu_v9/scenes/Whitebeard.tscn",
+      "size_bytes": 491,
+      "sha256": "b776a13095bdf4959b36261297cfc47af789ed0160a7d04d6f0ebc954222dad0",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Alabasta_Desert_City.glb",
+      "size_bytes": 188568,
+      "sha256": "b382f14c6dc46ff11cf863a394fbfb9b344a2f30d52abe137df25fa8ebcdb914",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Alabasta_Desert_City.glb.import",
+      "size_bytes": 921,
+      "sha256": "ff393cbb1f731f8a9728d0b08eacda3cb482c00abe24c056375e6ec91077d59d",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Alabasta_Desert_City_Detail.glb",
+      "size_bytes": 117188,
+      "sha256": "b5854c1b582127735ad7a357dab4f98a40b9e598e698c720d0a75cecce064dd6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Alabasta_Desert_City_Detail.glb.import",
+      "size_bytes": 942,
+      "sha256": "49165e5736e09b2cdb19a86e33f88ca68d1c929f9e04649f64a3ee1b4c14c711",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Arlong_Park.glb",
+      "size_bytes": 205504,
+      "sha256": "512b5849976fea10f1bb53166fa37e709a9ae9d6e0e32857b8fcd7489b9e3aae",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Arlong_Park.glb.import",
+      "size_bytes": 894,
+      "sha256": "d3f8456c972e3c8665b0c78b166720c8abc214a2a6b7fb737cbddf6e686762ea",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Arlong_Park_Detail.glb",
+      "size_bytes": 337192,
+      "sha256": "05c4cf3f738da7df7dba59246eb9eddbbea37b3f6add63c0048034a2513bc2f5",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Arlong_Park_Detail.glb.import",
+      "size_bytes": 914,
+      "sha256": "41095e4983bf756e194d657f440f03e061fc39852beb116c253a0042d676e1f1",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Baratie_Floating_Restaurant.glb",
+      "size_bytes": 40680,
+      "sha256": "f4c1b985ca96bb54f8da86752b41ca674eb277eb3120bda70221edd8d03508ce",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Baratie_Floating_Restaurant.glb.import",
+      "size_bytes": 942,
+      "sha256": "e96723d186d75186ac93830a8ad1e7914a25752303faf54e741c5766df91f292",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Baratie_Floating_Restaurant_Detail.glb",
+      "size_bytes": 85184,
+      "sha256": "17b4fc5e516a892928f266d76d15a8ad3c2112d7a7b30b71e9a95cbb3315f831",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Baratie_Floating_Restaurant_Detail.glb.import",
+      "size_bytes": 963,
+      "sha256": "630aba214e3f42ee4493fe0ac64a720360bb971749086bf6e0953dcd0523ea75",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Foosha_Village.glb",
+      "size_bytes": 311288,
+      "sha256": "2b9f07057b9e2a73a59cd1be639b57092d7f723a5cd3bee76a6eb49c9d59ac76",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Foosha_Village.glb.import",
+      "size_bytes": 903,
+      "sha256": "2ee583aee4ee14758d97a5172daafcd924ceed25a30eb852f5aef53920663ea3",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Foosha_Village_Detail.glb",
+      "size_bytes": 148608,
+      "sha256": "8f4184e7c5d18bb7bfd5793863d68c66423b6f2ded3fa7c9eeb969c39670dca0",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Foosha_Village_Detail.glb.import",
+      "size_bytes": 924,
+      "sha256": "b6c7ce4758a93197ebaf10037054f32e0c4ce5dd4735c75b306e45a17bdc344a",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Land_of_Waves.glb",
+      "size_bytes": 1118696,
+      "sha256": "dcf3431f8a004b3177dd95dd9640368191359b771d457a92fe8a2340a4d94a5d",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Land_of_Waves.glb.import",
+      "size_bytes": 900,
+      "sha256": "39c5e4a359064617822c00a1e9b3751a59d0c89e26a8210deacd9267a1677a78",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Land_of_Waves_Detail.glb",
+      "size_bytes": 461260,
+      "sha256": "68107a051319b26807fed6ee1b6258115aa6651d5e4ecdae601375d6de1eea59",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Land_of_Waves_Detail.glb.import",
+      "size_bytes": 920,
+      "sha256": "fd07ad84e496ce9a10632c3fd2190e5a8417f63667fbf6a8b2ecb21851f1adc5",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Namek_Landscape.glb",
+      "size_bytes": 308360,
+      "sha256": "ee1fe55fbe6f7191f9d3309ce4615270b123325242c6c0d51848e8269336a241",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Namek_Landscape.glb.import",
+      "size_bytes": 906,
+      "sha256": "b79cb09cf0a4a04b2d13bfd48583371c572ae47e797668882cddf6ed9549d84c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Namek_Landscape_Detail.glb",
+      "size_bytes": 378508,
+      "sha256": "2716d5654eed99594bee61da382e2e8a1238378f514764991dc8a0cc7b873683",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Namek_Landscape_Detail.glb.import",
+      "size_bytes": 927,
+      "sha256": "925fc4f3e98bcd8de13227ca19c3c791821904e3fa297bab464729adde7fe47b",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Nexus_Hub.glb",
+      "size_bytes": 268632,
+      "sha256": "08f0997f70386f85a55c23462cdd7e8593396ac9053273799dd3b8377d9f5cd6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Nexus_Hub.glb.import",
+      "size_bytes": 888,
+      "sha256": "107c847a3ad81efd431343656d39dc7116d615a3635b461aa51cb8e05800d967",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Nexus_Hub_Detail.glb",
+      "size_bytes": 207940,
+      "sha256": "f2fec3d230bc1f92fbb053fde8cd76f11cfefb23b18c9bd5cbfb80f39cd98904",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/Nexus_Hub_Detail.glb.import",
+      "size_bytes": 909,
+      "sha256": "a42ee70b3fe53cc178f760a9e6ad1dfcd7a192c786436fb628a93d00947da2ee",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/West_City.glb",
+      "size_bytes": 270124,
+      "sha256": "1da966ff4657ad1559abbb771a9ec6d13474d8ce7366dd66941b273a12ae14a4",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/West_City.glb.import",
+      "size_bytes": 887,
+      "sha256": "5d01a3fde90cd37ae2a78df9186931eec85a93bcfe096cad4c15654f9c1291a5",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/West_City_Detail.glb",
+      "size_bytes": 70296,
+      "sha256": "cdc8f6706667b896c0c1742218e76f8ce35c42b80059e0358ad0f2754dc4f43c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/West_City_Detail.glb.import",
+      "size_bytes": 909,
+      "sha256": "7e72764ff8165218eaaad8f770f7226b615e2fbad60e5f5d2157bcf70feab866",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Alabasta_Desert_City.glb",
+      "size_bytes": 72812,
+      "sha256": "69829d23d7ac8d522ec08f3324a925d9906d77acd0e1af4f2b5b1489e93eb84c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Alabasta_Desert_City.glb.import",
+      "size_bytes": 928,
+      "sha256": "9fe9cccad7e92665524eb89d57c66622d9da0efb4c90859758e4541ad2fd7a69",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Arlong_Park.glb",
+      "size_bytes": 59764,
+      "sha256": "71411fb1f6329863a719bd925fd327f987d3195dc84b8eb3a3d11d949d656f82",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Arlong_Park.glb.import",
+      "size_bytes": 901,
+      "sha256": "26d23faa1def29299f1f9d6481995f993798e08f0f0176ba46befcb19feac621",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Baratie_Floating_Restaurant.glb",
+      "size_bytes": 10236,
+      "sha256": "2dcfae2bdd626c28992547e26aa507eba78bd1d1218e2a0d32fa5ced30217db0",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Baratie_Floating_Restaurant.glb.import",
+      "size_bytes": 949,
+      "sha256": "aa3d5eedab8c9ba49b821be3994a7555a2a8eb8f1ebc86e6f4364ea4782cec3e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Foosha_Village.glb",
+      "size_bytes": 71404,
+      "sha256": "2fcccd0a556c312d067af7634f0b1658e8e7d7b72ea8482aa6e7426584fee525",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Foosha_Village.glb.import",
+      "size_bytes": 909,
+      "sha256": "fa8465c265ca4fe9e5eac06d37eadde8298791aed3f1cb190726f7c909f7d941",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Land_of_Waves.glb",
+      "size_bytes": 107744,
+      "sha256": "1af26341b71b94e015464d3e80cade00f20ea793dd5af84292b95c42eae69087",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Land_of_Waves.glb.import",
+      "size_bytes": 907,
+      "sha256": "8a57e86c59d082a9e18deb7efbe548561ee93e5a065816a4e01d22a84f0fe275",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Namek_Landscape.glb",
+      "size_bytes": 83288,
+      "sha256": "d663e7b3a857e7768745a96858d02f8cb232a4174466a543c00de8c179c2acb6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Namek_Landscape.glb.import",
+      "size_bytes": 913,
+      "sha256": "8b2d6e982dff7aa33d8ab5eb69cff7ffab64ee0aa969bcada05d6299fc941738",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Nexus_Hub.glb",
+      "size_bytes": 55084,
+      "sha256": "83b768c99ef91cc0f90e48fd5c88beef2aaa42de5127778bdd7d1eb0d1057ef3",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/Nexus_Hub.glb.import",
+      "size_bytes": 895,
+      "sha256": "1357afd957530b4da2a7fa296fcd5aab6f6a0c9125a8437cc41fb3ada336fcf1",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/West_City.glb",
+      "size_bytes": 70140,
+      "sha256": "59039ef4b4b8045dda555eef10fd484340c8fa09811051493f48cf0ece6fe78e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/West_City.glb.import",
+      "size_bytes": 894,
+      "sha256": "8316ca1c235a6dffbb2bb38a3ffa50d31e8866c88d3483aed27a50b18a1a50c6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v2/world_manifest.json",
+      "size_bytes": 2126,
+      "sha256": "5ab41d059a49c7598a829e8af907519437c649a3de998ac2813b6cbe5a37808c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/manifest.json",
+      "size_bytes": 570,
+      "sha256": "a0adac61334b703a53512b74e30b6c297ad0ae5a3207947818ed43b2509523ee",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/alabasta_painted_albedo.png",
+      "size_bytes": 256111,
+      "sha256": "cd735ff95cc1c67f4b54a6f111b2729ac380a3cd64d4b5abe4d8f9dce041af2f",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/alabasta_painted_albedo.png.import",
+      "size_bytes": 833,
+      "sha256": "767c0f943bd66478efd9ddec9e210763c853e69e361831f5842a2f4c4e32a2a2",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/alabasta_painted_normal.png",
+      "size_bytes": 407358,
+      "sha256": "8cccb935aec20f1fdde70844200f987cee4e973a71c84449bee77fa96c2fff73",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/alabasta_painted_normal.png.import",
+      "size_bytes": 833,
+      "sha256": "00067fb9c4eecae9bf8aecbc083062f164e7eb932b2ca13419bed21ed21f79d7",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/alabasta_roughness.png",
+      "size_bytes": 68771,
+      "sha256": "7855cd8821eeb637546c1426c8b41af31db0062f2db83c2a90f9914fd320122b",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/alabasta_roughness.png.import",
+      "size_bytes": 817,
+      "sha256": "a863d2fe4b3a06c35c7ed496eba12af908afaf51dc4bc8a68ed9389a904b3c98",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/arlong_painted_albedo.png",
+      "size_bytes": 237048,
+      "sha256": "cbe2de0aea6719cc663b42bdd827f79a5c14bad2733f54349401fe77f3e7705e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/arlong_painted_albedo.png.import",
+      "size_bytes": 827,
+      "sha256": "1563decca92b648df84ed6ca69795ef7eeea8529febb89ad666c275231ad8390",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/arlong_painted_normal.png",
+      "size_bytes": 394654,
+      "sha256": "fb4a0fe956c85e94a0eccf8312f99b410365fc132acfdbf4c3ddd4253f921181",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/arlong_painted_normal.png.import",
+      "size_bytes": 827,
+      "sha256": "56ef96e6fc331a9c133a57e4f8ae2ccf69f63b8cfc2653ca2c080783c9add7b0",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/arlong_roughness.png",
+      "size_bytes": 60750,
+      "sha256": "5a4d2ec10d869a954b0f761d0a890d3c56b0a914ee2e2f134add08c34037d5ab",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/arlong_roughness.png.import",
+      "size_bytes": 812,
+      "sha256": "83d9c1df007fd223b8e9ad7c08059bfc2252d4b1de06567281bb5ee9d231ad57",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/baratie_painted_albedo.png",
+      "size_bytes": 227949,
+      "sha256": "f8867b9b413cd365a20621c8bf514c13bb1ffadaef4ac755db43b63718599adf",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/baratie_painted_albedo.png.import",
+      "size_bytes": 829,
+      "sha256": "5b4994a4f2927f8754b1303fd648ccac991ac34302272b14bd77905826c7f1a4",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/baratie_painted_normal.png",
+      "size_bytes": 411059,
+      "sha256": "894928be75c7030633274d3c357bf00d54053f6eff1290da5083c8032be2152b",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/baratie_painted_normal.png.import",
+      "size_bytes": 830,
+      "sha256": "3b43952af5388ca629ed8b4df1ea88ae013cd4a91724bc60f4894499a16cee75",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/baratie_roughness.png",
+      "size_bytes": 59670,
+      "sha256": "2a7661b46a09f6b7b84cad842925087393a645dd5161d6b1a6764148bb8f87eb",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/baratie_roughness.png.import",
+      "size_bytes": 815,
+      "sha256": "39d9956ada2e6b07680d6b3077e2852e659269f357af14c22e2e18e08163c446",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/foosha_painted_albedo.png",
+      "size_bytes": 233566,
+      "sha256": "e6dffc04446e9748d5f6ad160bce8d5ef60519251fb6ca1e04b65788a9bf2cdf",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/foosha_painted_albedo.png.import",
+      "size_bytes": 826,
+      "sha256": "ac5842a900d50419b983b51ced1a5709ec24b3d6f12c882497b9a0e7fe5b998b",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/foosha_painted_normal.png",
+      "size_bytes": 364572,
+      "sha256": "a298d8f5d9ca328ad589673f4579114d418db314249c47231762137ddfa87c2e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/foosha_painted_normal.png.import",
+      "size_bytes": 826,
+      "sha256": "25c5a2e45b2581ff322d1b1d934113b1e6e40ad8c67a634df02164ed7fad61cf",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/foosha_roughness.png",
+      "size_bytes": 45902,
+      "sha256": "7b4c610d579008525e5f2ab4a6ebb13171c52905acb86a01cd624dd7465a8563",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/foosha_roughness.png.import",
+      "size_bytes": 811,
+      "sha256": "a823fd28731bb9b3ef6570dd8652a5bff5aa5a60e85157be3f21bdcdc93a933c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/namek_painted_albedo.png",
+      "size_bytes": 230651,
+      "sha256": "6eb6292737a63be26e36b5f4b08418bf9eb0d1efd795eb1a9715f6f1541269e5",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/namek_painted_albedo.png.import",
+      "size_bytes": 824,
+      "sha256": "4cbfc48b97fbc8511579a32f11b760c15684cb307b6ad218c6683bf59fbed171",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/namek_painted_normal.png",
+      "size_bytes": 361277,
+      "sha256": "f034ad97f57ecaeb2b040401e6990a0996aa799ae52a1c03626ddc9e8c8109ae",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/namek_painted_normal.png.import",
+      "size_bytes": 824,
+      "sha256": "b6a70cd35aff08da74ed80a730e1517e922543e5f1cb68db4bf042eb12ed3846",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/namek_roughness.png",
+      "size_bytes": 42344,
+      "sha256": "714d61316f3ba3df3eba1ddc95deb5fde0e8b4dcb967f37e7e8a85fc712dc9f5",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/namek_roughness.png.import",
+      "size_bytes": 808,
+      "sha256": "22ee0d7ff3cf37c682b0550f524f8f897e7731974abf7a8d0275b78c7a7e622f",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/nexus_painted_albedo.png",
+      "size_bytes": 258772,
+      "sha256": "387396a98cf1da790b6be487e38521f70f9b60d523d7835a1b3d6b8cc1918cf0",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/nexus_painted_albedo.png.import",
+      "size_bytes": 824,
+      "sha256": "b8312fc8fbbc050c722a717a8bd0f1c644fa8c0df7372ad2280f26f51cdaa437",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/nexus_painted_normal.png",
+      "size_bytes": 404117,
+      "sha256": "1133b346dec3a0c2d4743fd4b056fc7f9736236950de771d489ddd48d24f6cf6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/nexus_painted_normal.png.import",
+      "size_bytes": 824,
+      "sha256": "07cd6b5e67a1f329ccde6b4818da78426586bec49e000281e7a588f37f8f926c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/nexus_roughness.png",
+      "size_bytes": 63264,
+      "sha256": "9b7f4d266dbe753b3440100003eabd80708fa10c3e4435cacbe2ce94f7de0268",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/nexus_roughness.png.import",
+      "size_bytes": 808,
+      "sha256": "b9870f7bbe3b243b0887e8f038bb7d0e1403eb092779ad317b7702ffb51fbdd3",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/waves_painted_albedo.png",
+      "size_bytes": 237512,
+      "sha256": "3d00e224eb4f48779265ba1ec099d81908e527a9ce5b172769077dc509cb7058",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/waves_painted_albedo.png.import",
+      "size_bytes": 824,
+      "sha256": "6ee00fb5731e037b146a8aa1867a790505b7fb53b7dcda2a47379c0735c09ffb",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/waves_painted_normal.png",
+      "size_bytes": 379286,
+      "sha256": "2b7f52f5d01204c0d66297ed2517768d37564bf0740979e4742b6860ec5b5a43",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/waves_painted_normal.png.import",
+      "size_bytes": 823,
+      "sha256": "e69adbb2feb75bac454fe86d99d8ba6de173fdf88dd9b13cc87cfe21b3783531",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/waves_roughness.png",
+      "size_bytes": 48836,
+      "sha256": "25315570c5e11a9116adf316399c6d024af16d40261dcc33d0af5991b78ab7f3",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/waves_roughness.png.import",
+      "size_bytes": 809,
+      "sha256": "1d6759ddbdd73e12fadf9ed41434025ff7e15ecb14b1fcd0172ab61d1f7128e3",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/west_city_painted_albedo.png",
+      "size_bytes": 251353,
+      "sha256": "f7e37fd598b33b0e3a59c98c401f6bef9a060434da1506015c9db05eab298a7e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/west_city_painted_albedo.png.import",
+      "size_bytes": 836,
+      "sha256": "a24c43345ce67653f69f7b03c487aa5580f24bc42b8ff2dd0f7fdbc0c1576f66",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/west_city_painted_normal.png",
+      "size_bytes": 351039,
+      "sha256": "afe6da2a0f3b33cd7819d94529173389f930e2017e51ef1a7d440ee83c9f6dba",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/west_city_painted_normal.png.import",
+      "size_bytes": 836,
+      "sha256": "e5f5db2805d0806064809b03adc4742480b17899a792af6a4cdcd8b9c369130e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/west_city_roughness.png",
+      "size_bytes": 50937,
+      "sha256": "67a525a84da2f4bfad80dc3ec9cf3bb22078ef998c1f471bcec16fa3be38496e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/anu_v3/textures/west_city_roughness.png.import",
+      "size_bytes": 820,
+      "sha256": "4e92a518eb9904628ef18b509f1494744b5d725935f928df716790c389ea1aeb",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/details/detail_manifest_v6.json",
+      "size_bytes": 2455,
+      "sha256": "e877dd2edf3da00d47fa0bb44265572bc05fe05f45add28ddd2eee907d8af115",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/materials/Alabasta_Desert_City_v5_PBR.tres",
+      "size_bytes": 1535,
+      "sha256": "31d8ac37ab75b56611a4cc80b8c3844e48896dde3c73077dda0e8d1e15c660b9",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/materials/Arlong_Park_v5_PBR.tres",
+      "size_bytes": 1418,
+      "sha256": "b069869d15cef9dd0e165f029cc3aabd11e2483c2b84b32e45705bd7be50961d",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/materials/Baratie_Floating_Restaurant_v5_PBR.tres",
+      "size_bytes": 1626,
+      "sha256": "4a5b17d6e9198e1815c263fbad89ac2742e496cbe7df91ec34979877138b50ae",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/materials/Foosha_Village_v5_PBR.tres",
+      "size_bytes": 1457,
+      "sha256": "1b7409cc7b9faff6fb4836a080494210373ce5c74b523544bca3e4f97bdf9741",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/materials/Land_of_Waves_v5_PBR.tres",
+      "size_bytes": 1444,
+      "sha256": "6fde29131abe2230b91a39c0ac72d5e6a0ba114feb0e37786b2c68774bbfab50",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/materials/Namek_Landscape_v5_PBR.tres",
+      "size_bytes": 1470,
+      "sha256": "06efade47284d320a3b01c8e78b73047f1b26f1d6019c30db69a2e12cf18a3ad",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/materials/Nexus_Hub_v5_PBR.tres",
+      "size_bytes": 1392,
+      "sha256": "241c6a8be90ac883fdd20d5b720ad0f6581d374b862f1119ac0c1751b6fcdc0c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/materials/West_City_v5_PBR.tres",
+      "size_bytes": 1392,
+      "sha256": "9c61ff7ecb00186f7521cff7b27fc131c7d5ed3e4fd218569b39380415b6c06e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Albedo_2K.png",
+      "size_bytes": 6079912,
+      "sha256": "4cfe646d0cf26d53717a47c7e17cc32b9deafe7fb02e0cc4924f870bb6fe9875",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Albedo_2K.png.import",
+      "size_bytes": 1153,
+      "sha256": "f2c280e08d404c2ddec6d1030f0f2411d4101099c42f201c1864f5e95e36e6f2",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Albedo_4K.png",
+      "size_bytes": 26225879,
+      "sha256": "11a6e256ca6371e1d055dd3f7518799a6c7cc703758308e5702e57d169a1f142",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Albedo_4K.png.import",
+      "size_bytes": 1154,
+      "sha256": "10e439be5b714474f9c57be24923557b613265bc9baa272143b22e31b6e5a781",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_DetailMask_2K.png",
+      "size_bytes": 367246,
+      "sha256": "0e62b5b3f0dee23eedbf6d4182d13e8c5d87cacef078f2fff3921d8d4289b4af",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_DetailMask_2K.png.import",
+      "size_bytes": 1174,
+      "sha256": "10fd743f9c3ce789b6ba7ace4ae1a9ee986503db34b3ad337068d7f3bb392249",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Height_2K.png",
+      "size_bytes": 322349,
+      "sha256": "7e2bf97c0ab5f32e2fb4583d0d601fbd2038dfa1b7637c53830d0bdcf53d53d4",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Height_2K.png.import",
+      "size_bytes": 1154,
+      "sha256": "633156b736030bb27699a0113f3514422f1b1740e477d6cee47fee292a0b6127",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Normal_2K.png",
+      "size_bytes": 7865065,
+      "sha256": "184f24cacca862dda140f376b669880dfd5bda9b918c3f2d9237b75dd8e494c4",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Normal_2K.png.import",
+      "size_bytes": 1153,
+      "sha256": "ffc18f067286f8786f3f8ca46d05243a70aa44998aa220b60dbc626b081abf68",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Roughness_2K.png",
+      "size_bytes": 234139,
+      "sha256": "b35fa0c2e62afae7dc3cd39234272a747277929cedaabf41bdd9249ebcdb7523",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Alabasta_Desert_City/T_Alabasta_Desert_City_Roughness_2K.png.import",
+      "size_bytes": 1169,
+      "sha256": "b2cb55ff98b2185fcfb56d9c2f7019971a58a9b2e9cb059cab053c39106eb5e1",
+      "archive_part": "ANU_Godot4.3_Source_Part08_of_10_Textures_Alabasta_Desert_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Albedo_2K.png",
+      "size_bytes": 6129953,
+      "sha256": "65aee383f576b0f185eb003729180d30010ed1147b9ee198bb7730d1ee408e1e",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Albedo_2K.png.import",
+      "size_bytes": 1100,
+      "sha256": "b36f4cdac064ebc0809e2f4f75cd8c9e617812d9295937fc0214768bb1a593fc",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Albedo_4K.png",
+      "size_bytes": 26369623,
+      "sha256": "26d894fd35fa778376c0163253a8f2247ca7bec642d08f0dc9fe3741ffe39609",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Albedo_4K.png.import",
+      "size_bytes": 1099,
+      "sha256": "617bab301bb765621938143921f0698779996fdd222bfdd6397f2d4c81b8cf08",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_DetailMask_2K.png",
+      "size_bytes": 350793,
+      "sha256": "1911fd1044008037c2342b06bde3d56c9be706aadb01b197f99f94aa33f16f52",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_DetailMask_2K.png.import",
+      "size_bytes": 1120,
+      "sha256": "7e929b30ed6ddd5661060ad2ce1723381ca1245de87ac924e7f89a8ba00514b1",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Height_2K.png",
+      "size_bytes": 330706,
+      "sha256": "a03d67b2785d7b15f42a9d0d72db96d3cbfc0213a35f2f9f6117be4f8bf22f2b",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Height_2K.png.import",
+      "size_bytes": 1100,
+      "sha256": "377d225fb598dfbeb95d35c0f9c185a9d1c2f5d085a01725a0f818b13f1021e9",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Normal_2K.png",
+      "size_bytes": 7959751,
+      "sha256": "a070cc095589c779b4c22653d7cacde9a73357e4c56f9cb65167df7fcefdff4f",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Normal_2K.png.import",
+      "size_bytes": 1099,
+      "sha256": "9cc9244e55c1b335ebf4c866b29ecfa77111df47e05e6e07cc4c52adf52a238c",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Roughness_2K.png",
+      "size_bytes": 243585,
+      "sha256": "a17005dde4626de49a74e14188be8ff6cb1f845ef17d4a30edce67cc191560ba",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Arlong_Park/T_Arlong_Park_Roughness_2K.png.import",
+      "size_bytes": 1115,
+      "sha256": "5aaa2e22931e4e0da20149f41d3b9a1a110221a06c7542c92af152dfd84e1e1e",
+      "archive_part": "ANU_Godot4.3_Source_Part05_of_10_Textures_Arlong_Park.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Albedo_2K.png",
+      "size_bytes": 6158554,
+      "sha256": "438118430e749cf48d61bf5b0b95e418cdec69798dcff4f5e4d233bb288362bc",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Albedo_2K.png.import",
+      "size_bytes": 1196,
+      "sha256": "9ccda6fe205b3df0cc8a699f5dfe90892d24213cce866c180028718b6bfb0070",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Albedo_4K.png",
+      "size_bytes": 26539257,
+      "sha256": "98e2bed43b06862396144f07a96a37fb8d978e526c0a7c512dd2bc8cb33699b1",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Albedo_4K.png.import",
+      "size_bytes": 1196,
+      "sha256": "0c0b3e203919f7bf0f165eb7f06fbc92acedbb2485fbfc8eeccc4a10efeeaaa5",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_DetailMask_2K.png",
+      "size_bytes": 367222,
+      "sha256": "c456e8899b649167b42012664abfb9866476c2ab0bd712c701c74237ed9f1cb5",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_DetailMask_2K.png.import",
+      "size_bytes": 1216,
+      "sha256": "88a54fd4a23c7b6c2b33296acd1dac59c8c791709cbda342d8988e42dd4d6ce1",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Height_2K.png",
+      "size_bytes": 331531,
+      "sha256": "f06d3c040503b22631008d1810a44ca4678abc4f72629ed503d65c3cea05a51f",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Height_2K.png.import",
+      "size_bytes": 1196,
+      "sha256": "e51c87f51a79b87580686b7e1b526d35eb04f7485b69a378a6ce14a73ae831d1",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Normal_2K.png",
+      "size_bytes": 7923215,
+      "sha256": "ca81731a46fe195726924609bdf689527720096bd59fec88361ee8638d200fa2",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Normal_2K.png.import",
+      "size_bytes": 1196,
+      "sha256": "f8f9b7ede3bfc52e59341822de7f81d1f480a92fcef831af33db94213642cf8f",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Roughness_2K.png",
+      "size_bytes": 241131,
+      "sha256": "41c9a44993bdbe02905bbff9afef4436ff1192dcfac5e9ab008ce4df726d085e",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Baratie_Floating_Restaurant/T_Baratie_Floating_Restaurant_Roughness_2K.png.import",
+      "size_bytes": 1211,
+      "sha256": "c07e6d1220bcc49f592d2830901c04a08cd2f401d9c994de9323625c5462e7a3",
+      "archive_part": "ANU_Godot4.3_Source_Part10_of_10_Textures_Baratie_Floating_Restaurant.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Albedo_2K.png",
+      "size_bytes": 6099162,
+      "sha256": "615c64298fb825bcbeac0195f44d6b40241909a9993f28a7669f534f5f75cddb",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Albedo_2K.png.import",
+      "size_bytes": 1118,
+      "sha256": "2a4869015c0183a0302abe34b47f8dd3b8bf97a1dcc68b2577ace9815438ddd3",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Albedo_4K.png",
+      "size_bytes": 26389356,
+      "sha256": "27a213216c19244b296d57d32709e59caf378cdcb822665113e8175f3413f21a",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Albedo_4K.png.import",
+      "size_bytes": 1118,
+      "sha256": "b603b68c0188b11a924be6727258dcb028aaace5a0c4c7511d6ca673c316aea2",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_DetailMask_2K.png",
+      "size_bytes": 365051,
+      "sha256": "87be5bddfba0753b165c77c1a7151ab1769951e9d6ea58bcde25d33a74b2886e",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_DetailMask_2K.png.import",
+      "size_bytes": 1138,
+      "sha256": "acdab51eeaaf5705598743b00972b0ae2cbb1e6a2e375325001225f3c0ac8e18",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Height_2K.png",
+      "size_bytes": 344542,
+      "sha256": "906c247205f450d86e45b2e3587aea66f0abd2351f93dfee12e5d939e32f080a",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Height_2K.png.import",
+      "size_bytes": 1117,
+      "sha256": "f0e6b65ba63ae793b6fc26ee6e4561615e0647eed40c7349d4e6a3b7eff8c301",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Normal_2K.png",
+      "size_bytes": 7824349,
+      "sha256": "8f6dba399a430539403b31befe9fb5bcf0c8e486f94fdc3fd3287f23c9364da3",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Normal_2K.png.import",
+      "size_bytes": 1118,
+      "sha256": "d6e923a255feba9747cdf356a68337ef7e26b7fb02892591dc330b4e91b5e9ee",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Roughness_2K.png",
+      "size_bytes": 248091,
+      "sha256": "6998cc2406cc9da26ec5e25f1a91b88a3ceb6b7aaf124d5e4d9015490f954a55",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Foosha_Village/T_Foosha_Village_Roughness_2K.png.import",
+      "size_bytes": 1132,
+      "sha256": "fc3527decf1dc944bac552f1ee3e59e279122f8eb3c1b5f91de47571cf9f891b",
+      "archive_part": "ANU_Godot4.3_Source_Part07_of_10_Textures_Foosha_Village.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Albedo_2K.png",
+      "size_bytes": 6098615,
+      "sha256": "566b3a89f53fdb1dc0469c6b5a33e44a4cefc8f9a6bf93fde713e15b2f0fb293",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Albedo_2K.png.import",
+      "size_bytes": 1111,
+      "sha256": "2a8048fa5a2652ba62bf1f941e9b4acdf59290cc4b60dd1fdf5da4f45867e4f9",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Albedo_4K.png",
+      "size_bytes": 26390246,
+      "sha256": "323885c8ece4a77c138aa0bcd3838d431bfc6387fa7906e475b0c5111321ea26",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Albedo_4K.png.import",
+      "size_bytes": 1112,
+      "sha256": "3f3a1d7f502623e3c47f7eba6ee0b0a719d29b1f4642b84293e56b3d7c607856",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_DetailMask_2K.png",
+      "size_bytes": 363610,
+      "sha256": "c4bf93179a03a7509c3054a44e02d5c5ca29408edb25e3a530a12643d6eddab2",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_DetailMask_2K.png.import",
+      "size_bytes": 1131,
+      "sha256": "0ed6afcd9951ad312d68ac4a0ef6394eb427c3ba27f2fe5b60180cbcc9187015",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Height_2K.png",
+      "size_bytes": 324298,
+      "sha256": "e60a54802ba0c041edf8b7e4841de4652d4fa00d9f16b1466cd069d028094881",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Height_2K.png.import",
+      "size_bytes": 1111,
+      "sha256": "077d4e80145f289179c10328862a3be0373d113efe9dd4d5d7e93d2c8e577dae",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Normal_2K.png",
+      "size_bytes": 7824626,
+      "sha256": "bff42e08753a7bbec51edddbf65ca0bca2bdb665c3e723a41b06f9b3c6f1869b",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Normal_2K.png.import",
+      "size_bytes": 1111,
+      "sha256": "a370797a43036593a2feae5ea56d33440afce8ae280a9ed35f595f5646835a68",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Roughness_2K.png",
+      "size_bytes": 232698,
+      "sha256": "12ca9c7770474d74962593cfc206deaf1c28e35fa09f77657b4e9c6a37b23380",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Land_of_Waves/T_Land_of_Waves_Roughness_2K.png.import",
+      "size_bytes": 1126,
+      "sha256": "9a2aea3432aafd9b5b37c870d058e557f091f6c0f866351e6d1dc285bb16414d",
+      "archive_part": "ANU_Godot4.3_Source_Part04_of_10_Textures_Land_of_Waves.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Albedo_2K.png",
+      "size_bytes": 6085050,
+      "sha256": "7b76c1ec8bed60b0aae8bbf050f591650ea7ea388e612a0869f39f50b132f3df",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Albedo_2K.png.import",
+      "size_bytes": 1123,
+      "sha256": "9681af8628063417f4695b2a9dfd8c7032bd41f0a3e8ba5ba18da89d78379a21",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Albedo_4K.png",
+      "size_bytes": 26336895,
+      "sha256": "9c097d36269b82b8646318ccbcefd2a89c8d13f649f10404d7cfa2c846680066",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Albedo_4K.png.import",
+      "size_bytes": 1123,
+      "sha256": "71695be38415a002a70d2dafb9dd1912e3261ef1a82d4a4e003d34742f513526",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_DetailMask_2K.png",
+      "size_bytes": 390952,
+      "sha256": "bb15ce2fbda22598e3ddc7d189e272b7128ffb3d0f5a0d98a4cb655e55a93917",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_DetailMask_2K.png.import",
+      "size_bytes": 1144,
+      "sha256": "c2ae61abe9413662cb88454df8dd1a26f3da11147b8a5786f8b27a853c59d5e7",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Height_2K.png",
+      "size_bytes": 337035,
+      "sha256": "c46bc31de24ba7ce91ae288c1ea040cb75f4c5ad0c4cd087f2782b5067dc4190",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Height_2K.png.import",
+      "size_bytes": 1124,
+      "sha256": "0827c81dcd355bb60179e5e4dfde0651d5415bf313c203b4b9d1a1c330672b49",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Normal_2K.png",
+      "size_bytes": 7831297,
+      "sha256": "234409f5da07d69291535082c7f1021881006879ce9b2ef80d502d54052e7b6f",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Normal_2K.png.import",
+      "size_bytes": 1124,
+      "sha256": "b1dd88066e402bae28933aa2c5cd53395368807cb0c7216ad9b34d15b9818545",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Roughness_2K.png",
+      "size_bytes": 243289,
+      "sha256": "1f7f09e616dffaa1811ee78e8f1d1d3af373718296e1ed7af2d3460ea1df40e0",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Namek_Landscape/T_Namek_Landscape_Roughness_2K.png.import",
+      "size_bytes": 1139,
+      "sha256": "def07369449bf9d4860f53cbbb70e072153d2e0b30a52d303d859dd46d299389",
+      "archive_part": "ANU_Godot4.3_Source_Part09_of_10_Textures_Namek_Landscape.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Albedo_2K.png",
+      "size_bytes": 6125061,
+      "sha256": "3266e0ef1e8a620defaa19ee83d6297fe5b835acd294043c4e7c138d89ade63d",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Albedo_2K.png.import",
+      "size_bytes": 1088,
+      "sha256": "621a27e7df0dec32e9eea93a0fe64421742f880397ca81a8ee6c605d399913bf",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Albedo_4K.png",
+      "size_bytes": 25933015,
+      "sha256": "5f7266be178d9b5a5aac2319675ce841712617af688284829656513d88b75292",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Albedo_4K.png.import",
+      "size_bytes": 1087,
+      "sha256": "ce42664c61cf702008b89977aec0a9c56ad69b8bc37cfb65cdc01c5752b09cc9",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_DetailMask_2K.png",
+      "size_bytes": 357670,
+      "sha256": "662e4d8c4dca7c546b4185cb1879d9ef75c6a8f4eca1588a927cfccc5798a57d",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_DetailMask_2K.png.import",
+      "size_bytes": 1108,
+      "sha256": "aef972e5514d22e5ef46e3e4ca78ddb6fc81a6e552406c668af24432d5722954",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Height_2K.png",
+      "size_bytes": 327279,
+      "sha256": "728fb9bf79cb53e449e9b03f1bf6336efc60fc1efa046962736715e148e58dee",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Height_2K.png.import",
+      "size_bytes": 1088,
+      "sha256": "7d8e9046e2f0e82315c31c0c081baf1b93d7020908a43983f8709eb407c237f8",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Normal_2K.png",
+      "size_bytes": 8070602,
+      "sha256": "da5a3e429145c4078ce6420c417413de152ee884af29e0d29a907046eb886621",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Normal_2K.png.import",
+      "size_bytes": 1088,
+      "sha256": "d8b5b2386df7adf9a79b6c3c8023c055eb29c35da67d82aeee42875ca50ad952",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Roughness_2K.png",
+      "size_bytes": 238702,
+      "sha256": "7ce5e205b4a55b73c1dfddbdc1a02d0b02211d263731ad1e475ee59137702de6",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Roughness_2K.png.import",
+      "size_bytes": 1103,
+      "sha256": "4ce58658a9425c52c029f29a8cdfa85d5afc8545a9e54cfb50ea6b48f7bac89b",
+      "archive_part": "ANU_Godot4.3_Source_Part03_of_10_Textures_Nexus_Hub.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Albedo_2K.png",
+      "size_bytes": 6037824,
+      "sha256": "ff6ded0be937ed2b341851949a6b59f541b619c5394ac59987d7c3acefcce367",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Albedo_2K.png.import",
+      "size_bytes": 1088,
+      "sha256": "a92e0eae72e7ba5b21a4138f539a9e788efaa8bb03c026b75505e91dd6fa7c47",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Albedo_4K.png",
+      "size_bytes": 25983133,
+      "sha256": "8c57d52bad42f09e5216bbedcec97afb2ee28c2c9c3c8b44a80aeabc79c538f0",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Albedo_4K.png.import",
+      "size_bytes": 1087,
+      "sha256": "b57c19d3a984382775513e29dba7f8064b04cc7a521c26bbebee311213da5135",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_DetailMask_2K.png",
+      "size_bytes": 368059,
+      "sha256": "f7d0d719e2bf5128b4ef0704f5c3b34bebd7981b17ba918d563fb90ed3478880",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_DetailMask_2K.png.import",
+      "size_bytes": 1108,
+      "sha256": "238af5e00aa032b998e67f0571302d09c841287f1699fc346ab5eebde9b44967",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Height_2K.png",
+      "size_bytes": 345921,
+      "sha256": "3ad6553d4d441478c7315c96c8aac6804ed0d7248faae42e08a93ee5a15f835f",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Height_2K.png.import",
+      "size_bytes": 1087,
+      "sha256": "6d742b50ee461cf8328ea3490ff191f884a63046c22f95b53bf5dd1df0928bea",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Normal_2K.png",
+      "size_bytes": 7850353,
+      "sha256": "eaf2463e4de4deaf9a2360558f8ca83eb0acd2f5c8e30e27f99699afcf7ebd35",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Normal_2K.png.import",
+      "size_bytes": 1087,
+      "sha256": "e4532b3630341fe66b2c55409911236b6eb7fc7f8b1bb09a0f4fab8da297459d",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Roughness_2K.png",
+      "size_bytes": 244231,
+      "sha256": "16dd00ff7a208881e46d9a78b24b38714fa7d9dbc3510cc9d9fef36ab545cab0",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/textures/West_City/T_West_City_Roughness_2K.png.import",
+      "size_bytes": 1103,
+      "sha256": "0842ee42ddc9ec5a4cad58c30bcbd15c6764981a632c9fc0b5d7d3210a5fe656",
+      "archive_part": "ANU_Godot4.3_Source_Part06_of_10_Textures_West_City.zip"
+    },
+    {
+      "path": "assets/worlds/world_manifest_v4.json",
+      "size_bytes": 2589,
+      "sha256": "2e404401ce55d0f6959804db0c2969a89601efadf4cc10f846b5eb86c1a79d1c",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "export_presets.cfg",
+      "size_bytes": 1097,
+      "sha256": "ca4793789b0a51dc19fde8aad3c8df48dcc2469f4d07efb51e6f49fe75a58299",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "icon.png",
+      "size_bytes": 514947,
+      "sha256": "37f7fae18ee5011a00cff4dc603b0a7242596d6991c4eba35009321c1b70a9d7",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "icon.png.import",
+      "size_bytes": 745,
+      "sha256": "6252b42f9aa55e7166fe2ecb170c10e1dbda15e7c08c14455395b71cb7eb09fa",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "models/enemy_arlong.glb",
+      "size_bytes": 189584,
+      "sha256": "37d4c54946a5de74866297727f2aa83d98f49296c2384cd04c011bee10e3fbb5",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_arlong.glb.import",
+      "size_bytes": 890,
+      "sha256": "7d2717fda9c555259b8c899f1f65baa930299d99e7b1da19571e415b048c5b44",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_arlong_face_arlong.png",
+      "size_bytes": 3498,
+      "sha256": "0041bfc05714184e3be74cdac7575f1af08b42caaa09fc48057afa9b9b0c72bc",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_arlong_face_arlong.png.import",
+      "size_bytes": 879,
+      "sha256": "90ab0a4edf3d425f5cb85b5ffa14cfd6d53ea1a082ec0034105ab96eb6b1989b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_buggy.glb",
+      "size_bytes": 170720,
+      "sha256": "56a4eac129404132c8687798eb785e2934282d5d82841019131bbc659fc1a8ea",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_buggy.glb.import",
+      "size_bytes": 887,
+      "sha256": "08ae6f14bbf733ffed19ee563c7a0a9ce00904303335dd4773f9734a95644590",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_buggy_face_buggy.png",
+      "size_bytes": 3858,
+      "sha256": "972e6457645e96063aa8819907424630659297c65e8b8913846214dbe4c1efc6",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_buggy_face_buggy.png.import",
+      "size_bytes": 872,
+      "sha256": "3b7ea125c7b6bcb857333eec9f6d3603f4c9ffb5783f30c5e220eda4c4a63b05",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_cell.glb",
+      "size_bytes": 171236,
+      "sha256": "72b04a157af6598ece183e840040dad3d8f724a678273443797871409090da79",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_cell.glb.import",
+      "size_bytes": 884,
+      "sha256": "662a4016dcb265b97395ef9d0db0ca75b83c4494b6fb7d33c0af55c02f157318",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_cell_face_cell.png",
+      "size_bytes": 3326,
+      "sha256": "be1bf3cbc1a76373d45003b90a37d655f161ff9902b592ddf1d82373438d4376",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_cell_face_cell.png.import",
+      "size_bytes": 867,
+      "sha256": "a2799689d71ea65ba8c34b5c2a113971333d1a50a91eb12321f8c050e9868899",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_frieza.glb",
+      "size_bytes": 170600,
+      "sha256": "df409c0fe12d897b9d989a1a2d8073e4b2be37e3e701becb490c789b508b1ccd",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_frieza.glb.import",
+      "size_bytes": 890,
+      "sha256": "1e0009901237f2a70fa66e8c822b4e3660702c4f06151df8678afad36a051885",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_frieza_face_frieza.png",
+      "size_bytes": 3433,
+      "sha256": "93f05ad96b782fe1471c071894508bbbedd7f4b361dbdf0603159ebbc9271242",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_frieza_face_frieza.png.import",
+      "size_bytes": 879,
+      "sha256": "73c5bcee5aa1d2064f53154b33165850466b7f3284bc761385f57a630f6ece69",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_itachi.glb",
+      "size_bytes": 238176,
+      "sha256": "b1480b2ba5eec0580e933351c91eedd66fe634604c7145d47f23d304abc22549",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_itachi.glb.import",
+      "size_bytes": 890,
+      "sha256": "38da702402ad36ef43fa47958950dc076ae84d9132d9c440fe1cb26e0a54fdbd",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_itachi_face_itachi.png",
+      "size_bytes": 3358,
+      "sha256": "0fc903ee1b701f383410c8c320e6764d1f1dfad7efc42a388a82615bad8565ec",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_itachi_face_itachi.png.import",
+      "size_bytes": 879,
+      "sha256": "7184139297a721fb0c5ff67cad0d6417d76231a3fa70d06e01fc17797f1aed57",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_zabuza.glb",
+      "size_bytes": 194832,
+      "sha256": "80a484aafde6193ce00c2e53654e378d67eb08cc58c2415672c89695e4c13053",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_zabuza.glb.import",
+      "size_bytes": 890,
+      "sha256": "c06c6f15d20fc060616bd0b119004100d72e65a54dd3f460f38740c3b2db8882",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_zabuza_face_zabuza.png",
+      "size_bytes": 3663,
+      "sha256": "0656608a84b185349e3d3fabfe22e8fdd77ab1317f7af97de61a3c5c1ec766a5",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/enemy_zabuza_face_zabuza.png.import",
+      "size_bytes": 879,
+      "sha256": "a57842b393d38449f56f2ac2b581676441f8bae79fbbd9bb66861f6dda5be96d",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_a18.glb",
+      "size_bytes": 167144,
+      "sha256": "488809df79aa71f59e85ed569ad074e8404a5a425e1f7d7bdbe6d0be232f17f3",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_a18.glb.import",
+      "size_bytes": 877,
+      "sha256": "5074da9b27bf37bf463cacee99e791ef755f451c60b5a00bc5ed32d34d0beef4",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_a18_face_a18.png",
+      "size_bytes": 3382,
+      "sha256": "7a8e94158ba99e5ba00eea8d7284c94f3845ce2ad12bb202ecbb2ae4fd693e73",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_a18_face_a18.png.import",
+      "size_bytes": 858,
+      "sha256": "d645ee7214fa280c1a5a2b8fd09d58165062e6c3c7fbad6c7b750ad26f126443",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_goku.glb",
+      "size_bytes": 731040,
+      "sha256": "e1894718ea267ec009d8c93b914910a0eba880dacddc2026eb0bdfee3d7259a3",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_goku.glb.import",
+      "size_bytes": 881,
+      "sha256": "155ea481710cf36bd787820b17daa3f25ef3c297a5cfc855006ba4be82d91355",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_goku_Image_0.jpg",
+      "size_bytes": 340768,
+      "sha256": "08490d5616cb6b8541a961a22fbb21a2b3a592ea97dc5af4ea10153163d05dbf",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_goku_Image_0.jpg.import",
+      "size_bytes": 858,
+      "sha256": "703004526f67e45c136406cdb69eee4798af93dbe141d7bf8db9c8052d431bf6",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi.glb",
+      "size_bytes": 774004,
+      "sha256": "40d09a36af5e2d3786f1a6266dd70a2358a5c5ad0ad75ba10a5a2fffd774295b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi.glb.import",
+      "size_bytes": 890,
+      "sha256": "b9c89708aabb237b38bd7d5aa838244c20eef2501062c3ef618070707a60ea54",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi_Image_0.png",
+      "size_bytes": 21149,
+      "sha256": "b9d33c07def551d0377dbf27175c30a18e95a79ae895a802c3aff9ab1d23cce6",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi_Image_0.png.import",
+      "size_bytes": 867,
+      "sha256": "6970661fd4970f996266cbc3842de08ab51f065e06314e486ddfbd10bf326400",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi_Image_1.png",
+      "size_bytes": 20858,
+      "sha256": "88c884233825b1b60e459018a5fb324c0a1378586be32463810bdd3a293de747",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi_Image_1.png.import",
+      "size_bytes": 867,
+      "sha256": "7d166abfb617f2ab2a555ccfcdafec1b3c439d0135fbdc8afc7a4da5c97895df",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi_Image_2.png",
+      "size_bytes": 67220,
+      "sha256": "2587b3c72cfd737e6ad4524b085dec01305057e8fccb6646e7e1d6a37599c3dc",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi_Image_2.png.import",
+      "size_bytes": 867,
+      "sha256": "90752d3acb3852ec149caab429685a425a35a4dcbbf616c512830d444d86b9a7",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi_Image_3.png",
+      "size_bytes": 51303,
+      "sha256": "953b1a216c787580af3d821bd8419c0745c1858898a12760b350fa6743d02667",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_kakashi_Image_3.png.import",
+      "size_bytes": 866,
+      "sha256": "e8d4899b0e86b61c4d8e25521d4a223d1ddc55de7670ec6fa58b1800e451abea",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy.glb",
+      "size_bytes": 7151636,
+      "sha256": "14fae1f03a8ddf2385707256bf2ae4974c64076d98db3d1926d2f77d6e03365e",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy.glb.import",
+      "size_bytes": 883,
+      "sha256": "d2fe93e9fe575e881a06376e9c9bbbda34adc2811bf57eec6b0d9414f5875e52",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_0.jpg",
+      "size_bytes": 832,
+      "sha256": "bb17cb859417b0443bd5668e69f7ec2f1b9412f546971ab095d37b2f377f07b6",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_0.jpg.import",
+      "size_bytes": 860,
+      "sha256": "451b9d4841f3887707697f89bf19d58ead1adcffed36e78524a44b92fb00462e",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_1.jpg",
+      "size_bytes": 46093,
+      "sha256": "0989bfd27e4520f63abe7f3990dda71c33350796f3a4b37a2199cfe6680ef697",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_1.jpg.import",
+      "size_bytes": 860,
+      "sha256": "7c8a619a841560572a503fa3f77ab66eacb74de37baa4eb0bb345148a8f9a092",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_2.jpg",
+      "size_bytes": 26381,
+      "sha256": "b06dba19619b9d6ea77c79376681fbd548ee9c0485b3d5daa8cc4bf24f13ab6b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_2.jpg.import",
+      "size_bytes": 860,
+      "sha256": "54c0793fcfb0539d864e5119936c2249c0a1cf89f979d53244ffdff92aedf16d",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_3.jpg",
+      "size_bytes": 538,
+      "sha256": "299f3860fd9f3d75214f541d1e97ef8b1307b9e27fd8553bf0976de86d99185a",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_3.jpg.import",
+      "size_bytes": 861,
+      "sha256": "ee86f6c8dc0856a3435c5a36b54bc0e2eb1abf8935e9a479b8a5673fb0c659ab",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_3.png",
+      "size_bytes": 90,
+      "sha256": "7090e4525522bed0c0f82307d6b73e9e12f51a8e9a3aff46fdb31ce296170a1c",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_3.png.import",
+      "size_bytes": 860,
+      "sha256": "095d1707d20a0876eadeeaa824b6c5655b87999fe714d9a954978ca79c3d3e42",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_4.jpg",
+      "size_bytes": 82540,
+      "sha256": "ef677b3dbf75d73160fd23903463d996aa58eec70b8e298807ac5b06bc2105e2",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_4.jpg.import",
+      "size_bytes": 861,
+      "sha256": "28158cb3fa25f5bc240003cea72e6f636cdc9626770020295a0163812b83a6d8",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_5.jpg",
+      "size_bytes": 58377,
+      "sha256": "d9475084ab498f591d7b8a2d9ba61dbb342ccad3d529ad1bf900096a9850129a",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_5.jpg.import",
+      "size_bytes": 861,
+      "sha256": "6fe53abc02e30177ac72e961b3945ffdc651757a722d4cb52cd9d44786711830",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_6.jpg",
+      "size_bytes": 137512,
+      "sha256": "03da7b19a65ad3966ddd434fa28eaf407fbc2d9b302fdae85e323c8b1a1b8cdf",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_6.jpg.import",
+      "size_bytes": 861,
+      "sha256": "6d9ddc4fa1059f074d2b6d271054130853624e24c6ba9da0838c8cbadf448302",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_7.jpg",
+      "size_bytes": 1504177,
+      "sha256": "a1f791f1fb5396845977830263ffa4a661dffcf7240dbbed1a974a2a4e054af4",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_7.jpg.import",
+      "size_bytes": 861,
+      "sha256": "049e85c16822c1cead2aca5b0c220c58d60316bcdc09857683c97e91bb73db4b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_8.png",
+      "size_bytes": 9110,
+      "sha256": "dd4a7e5462018fdcc6a8482c5b73fd037b4a2e5357dfd41d9cc0ec6199090c5b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_luffy_Image_8.png.import",
+      "size_bytes": 861,
+      "sha256": "b48a6012a6d8b78533da6077bb457f51c41fb70085cd03caf3d3b1afb2d9e214",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_nami.glb",
+      "size_bytes": 182028,
+      "sha256": "96a948d15becd52f9f042a423ff0f9df89e1022cfd9a1cd3dcda00bf3ae69e73",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_nami.glb.import",
+      "size_bytes": 881,
+      "sha256": "c8438b42e1354a3ca633b8fe33b54863efe94f0ed8d43059b1830692c45213aa",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_nami_face_nami.png",
+      "size_bytes": 3318,
+      "sha256": "506a21bd68e06bc84e6572f9683980227622ca6b04352c5168f7fdb78724c317",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_nami_face_nami.png.import",
+      "size_bytes": 864,
+      "sha256": "8390c32ac4413f8a275dc68623f984edb4347bcd40883f4a16aac7dd3d2a0572",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_naruto.glb",
+      "size_bytes": 361196,
+      "sha256": "a19ca003e51f8aa2691227294331e12e354d5c902eb15a5fe52795091fe2ee22",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_naruto.glb.import",
+      "size_bytes": 887,
+      "sha256": "7d6fdd48d063a1911805ee6d267e68b07e817b813117334d37a1c2c2d012a2d1",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_naruto_Image_0.png",
+      "size_bytes": 6257,
+      "sha256": "e6541721956087a48d53c7bfff025c85e5ed0fd321d75f5580d3849597d4879b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_naruto_Image_0.png.import",
+      "size_bytes": 864,
+      "sha256": "d852b85302bda6ffd6b5b3e8ff671898f123d76b27b29370d99524cabb8639d4",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_naruto_Image_1.png",
+      "size_bytes": 17677,
+      "sha256": "bae5a42c17e46371a9176759f97e8a430b9afbead77e188a2ab4999c44bc730d",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_naruto_Image_1.png.import",
+      "size_bytes": 864,
+      "sha256": "cc80fa1998ca1fa3b96cc7efbfc66d042170f8b81272284cf45968ee6f3bc1ec",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_naruto_Image_2.png",
+      "size_bytes": 25534,
+      "sha256": "39f65c6531b07fa24003bad3893069dea7104b44eff77773c4e733ff8fd0e55c",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_naruto_Image_2.png.import",
+      "size_bytes": 864,
+      "sha256": "1fab54f30afb7c8ac5366f3649aee684c7f20e55dfce8e4cb216724d3da85b5d",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_sasuke.glb",
+      "size_bytes": 180128,
+      "sha256": "27d77b46cffa49a5fc865323a2eccf4c3f29ed2a11c32875e5a55c4c7e3ab5d7",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_sasuke.glb.import",
+      "size_bytes": 887,
+      "sha256": "990d6e5935a0fd9e893d2dbaae55c1e3036fdb16615cd6a2ed6edfadee9aadee",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_sasuke_face_sasuke.png",
+      "size_bytes": 3366,
+      "sha256": "aa18255b42224b0d057fe939a6d192b6f185f2662ac21e3ee7d891d190b85712",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_sasuke_face_sasuke.png.import",
+      "size_bytes": 876,
+      "sha256": "a0e7111f9898605687108dcf13fee6ceadb1bca2b329482e42e2fbbc3753600e",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_vegeta.glb",
+      "size_bytes": 171360,
+      "sha256": "5672be988fead258ab7310ec0447793e4d6834b39a3c5d2da482c65593abe77f",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_vegeta.glb.import",
+      "size_bytes": 886,
+      "sha256": "a238d30bee5a56a84606053179dd49b3db1c2655fd437c64bc9c0643cb7d4e3e",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_vegeta_face_vegeta.png",
+      "size_bytes": 3374,
+      "sha256": "f45214fc9d653c85d99ce4b3684460e2ac1b015bb7d094be98d4dc73c1189d26",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_vegeta_face_vegeta.png.import",
+      "size_bytes": 876,
+      "sha256": "81a97e4eee0fb56bbe5a5de55701808009de3611c61da6991f2a85af474031a2",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_zoro.glb",
+      "size_bytes": 5129040,
+      "sha256": "1ddf93991e25b201cf2a4737a8ecb21a3d5a2ffc00c8c2bc5451532fe1470d96",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_zoro.glb.import",
+      "size_bytes": 881,
+      "sha256": "d6afc7294baa5807b9460d0d4f378a1e813dc0de1cd52c716a9f0eacb98502ec",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_zoro_Image_0.png",
+      "size_bytes": 661366,
+      "sha256": "7962ef8c19d4c891d109021af086d1c064fdae0f8f528186f89c5026d3099621",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/hero_zoro_Image_0.png.import",
+      "size_bytes": 857,
+      "sha256": "1cecc30b9ac4d49b8bf2a754d32ab3d4b693b79d1b4260579238b0e51f8acf9a",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park.glb",
+      "size_bytes": 7340356,
+      "sha256": "450427c56e89ced5b5e9815ba6a5138583044dcb308668fc09fd5f1310f7c157",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park.glb.import",
+      "size_bytes": 898,
+      "sha256": "e53e26c62c3e9b9774421f533e49db094cce30315bbf965da01f58925d4dd7fb",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_0.jpg",
+      "size_bytes": 4739,
+      "sha256": "676b51519c2cd7ecec22ad37057846089dfcec42b4bd355c128486289e8c64e8",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_0.jpg.import",
+      "size_bytes": 876,
+      "sha256": "637e331e7e328003e895cc6d424c80db4e618bf1fe68cd3995f8e105084f6dd9",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_1.jpg",
+      "size_bytes": 4741,
+      "sha256": "c860970f6fcbfe9f36d5dc69e5c612b4d4c895121ba4cd2819d00e440eb3946b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_1.jpg.import",
+      "size_bytes": 875,
+      "sha256": "9ef4f317b38068480ada92d618367dc4e2fa2eafc5c27c690254103e9ec9675c",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_10.jpg",
+      "size_bytes": 27862,
+      "sha256": "e154b107cd7d06d578bb3260822b02f51de24bb4afccad8f1a0001afa1499949",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_10.jpg.import",
+      "size_bytes": 879,
+      "sha256": "deb8581cd8afe6a642afdd78d3b56cc7428641c901f6eb37fea334a242b9d528",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_11.jpg",
+      "size_bytes": 15812,
+      "sha256": "c311fa405acc926521def0d0cc7f060fb3bb2e96793dae04e5fa822cbb6eaf6d",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_11.jpg.import",
+      "size_bytes": 879,
+      "sha256": "988452b04bd376649191fc67484100aac09222a8ee8d91a5f661fc04d1103078",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_12.jpg",
+      "size_bytes": 22945,
+      "sha256": "0faf8e23da697878439812725b61fd763e211c9036edc5e26425d54b9962ebfa",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_12.jpg.import",
+      "size_bytes": 878,
+      "sha256": "c84c47b3f5a0576fe4619c674113dd389dad9f3cf661f6ce2c966286a1f1127f",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_13.jpg",
+      "size_bytes": 19279,
+      "sha256": "bad30acd10df63b2209e15e00d263590fc5c27a3f3d7486a2cfd268872f19660",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_13.jpg.import",
+      "size_bytes": 879,
+      "sha256": "fb15f1af00b841738ddec1905757b74d5731bf8b93a3e3b0cb2150921bed95b9",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_14.jpg",
+      "size_bytes": 11319,
+      "sha256": "d719de83b757889b3f6a222dc977d53aac102f536b81f36ba7673c249820a869",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_14.jpg.import",
+      "size_bytes": 878,
+      "sha256": "f569c43b4e67137e25cc61d3894bf4acf85b0fe48efd9ae406545079fe100895",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_15.jpg",
+      "size_bytes": 47879,
+      "sha256": "149dac44c7a28972228278f678f9dc672c0d02b2282d8379122da3b10074eb97",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_15.jpg.import",
+      "size_bytes": 879,
+      "sha256": "d9f7c058b5e3efc08399effbc76285cbe414fbc6e680640f2229ff37d16e8b9e",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_16.jpg",
+      "size_bytes": 41622,
+      "sha256": "aa99865a80b7ff90ed2956a6ddd890f820325468075f259b02478d9dc0bb17d7",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_16.jpg.import",
+      "size_bytes": 879,
+      "sha256": "4817dfee4fdce56a273535966d5662373b7dd5cf67e3b3daf254bc28bc7d673f",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_17.jpg",
+      "size_bytes": 21413,
+      "sha256": "378a092afcc27dee38fd60da817491964b7b2fd4a8744c731e84ff1e50b9c289",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_17.jpg.import",
+      "size_bytes": 879,
+      "sha256": "a4fc97cdaf982fa95b5ac22defdf401edf3eeae3515db9c61f249fec259d1f15",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_18.jpg",
+      "size_bytes": 16333,
+      "sha256": "8aa1e74b7fda8b01d5c8efe652bf8c271b0df26be38eaa8ce00dc7687d231d6f",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_18.jpg.import",
+      "size_bytes": 879,
+      "sha256": "beac8c69f1e16c01ace7f99b544ce83f7c74698700eab331feca0e1cab14a50b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_19.jpg",
+      "size_bytes": 37896,
+      "sha256": "949f5eadcfbeec70d90d767ea2a0b16f38894d2a683c0ac31812252a1cfcc492",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_19.jpg.import",
+      "size_bytes": 879,
+      "sha256": "f3ce890493b1838dfb0eb2240b588e88ba026bba3ee85a994974f12850ae7204",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_2.jpg",
+      "size_bytes": 4739,
+      "sha256": "67307f860a048849cae1e15310bf052901a1e3fd87bcf93ddcdbc55a7bdd5696",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_2.jpg.import",
+      "size_bytes": 876,
+      "sha256": "16a25a3107cd7921a8e05a3c85744489bf023c00d4a9354307f12ec3244bd69b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_20.jpg",
+      "size_bytes": 22558,
+      "sha256": "ffd202e3c7f32a20a6919120fe25756c685da399707bd8316e8c8184afaac3fc",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_20.jpg.import",
+      "size_bytes": 878,
+      "sha256": "96f33a686e22deb784343fc0a617bf4216f08480e67de6972b33618275a69611",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_21.jpg",
+      "size_bytes": 32868,
+      "sha256": "fb913a18355cd65cba72e27f544a81a295891312a33049b47b2083eda14958e4",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_21.jpg.import",
+      "size_bytes": 879,
+      "sha256": "0754b1f4ebcf1fe9b8cda90493f6a5a90331a633aa246f12158106871773235c",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_22.jpg",
+      "size_bytes": 25465,
+      "sha256": "b9632568791002d22d53bfb442797e344c583371413b59d7a2ae05f61b02de21",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_22.jpg.import",
+      "size_bytes": 879,
+      "sha256": "e319942a775557f03140dfdfe4d1b4c46ee1087ecdf1bbbcb5bd3294959e7244",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_23.jpg",
+      "size_bytes": 9795,
+      "sha256": "1b267aa6d7c81af3e750c8570bee0021bf2bbb83e31f95dfafab9a72c8d2950c",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_23.jpg.import",
+      "size_bytes": 879,
+      "sha256": "b84f788ed8f0b47bd3f2e4bd19fef733c2a060ba0043c85fb21574eac21a9be5",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_24.jpg",
+      "size_bytes": 39445,
+      "sha256": "2927b9d45c81e96fa63bf416d2be2cab575a7230bcdd74bc7f57f39955f955d7",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_24.jpg.import",
+      "size_bytes": 879,
+      "sha256": "42c8c1b80c4a87e09f5c74bc6eab746388cbb4224ca02a2396fde73ba9f47be4",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_25.jpg",
+      "size_bytes": 37493,
+      "sha256": "6f9ae55963e2175852e2c5eddfaeeb9478f3c60eaa315e11ac648af040677109",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_25.jpg.import",
+      "size_bytes": 879,
+      "sha256": "4178a88c3358562452dfb37e40c8373e3a4bd10b60858e4904c8eff85fc741be",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_26.jpg",
+      "size_bytes": 40766,
+      "sha256": "28cbc4d82565dbbb11359b0ed69f5084a2ab7b2558e57ea076dbdf678add8647",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_26.jpg.import",
+      "size_bytes": 879,
+      "sha256": "476fd5f010fe631ef56618129ecbf96575c1dbec90962804550205696c76f08c",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_27.jpg",
+      "size_bytes": 23489,
+      "sha256": "3ace4b794bdbf93a1faf4740b1e2869be349435122f7692d0adc84581092825e",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_27.jpg.import",
+      "size_bytes": 879,
+      "sha256": "af6bf872d3685594ed2c1c810d37b9c04f9131d06a2240cf181e80ff29cd999e",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_28.jpg",
+      "size_bytes": 18552,
+      "sha256": "5d67e270bf4b4c184c93b053f9b121d2ff1e651362acd02666aa466db5075f67",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_28.jpg.import",
+      "size_bytes": 879,
+      "sha256": "9c0e1ebee359a0271a366f1e5cca66f707ef50e57ee2a81162ea8926e4e71dd7",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_29.jpg",
+      "size_bytes": 16476,
+      "sha256": "39db659720fd55f64caf813d0a38952dcf46ef746ad3fe4575c538299f2e6a86",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_29.jpg.import",
+      "size_bytes": 879,
+      "sha256": "71be1dba665605f52d632860480fe1e415b6c161e0dc849d719990c167d35c70",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_3.jpg",
+      "size_bytes": 38839,
+      "sha256": "06d6307e0c64d2fb7ffb0923ea0e3f7b5f10db3489b0d7777b7bc4acb62bfc00",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_3.jpg.import",
+      "size_bytes": 876,
+      "sha256": "8954f0628b0cdfee6d241c7b79f33a06a4cc835df7fa6d1334ef86990bd98202",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_4.jpg",
+      "size_bytes": 28132,
+      "sha256": "30cf65531d54b9d26529e31fcfff58e090f4f1f93e06fdd23f2b98df8b1bd7d4",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_4.jpg.import",
+      "size_bytes": 876,
+      "sha256": "58fbe93e20af143f1f2f8b76ee10fe6e700c7c2e99d53dc14b47673643aa5954",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_5.jpg",
+      "size_bytes": 29875,
+      "sha256": "5ff8e62b3e7aa48c9b5d16d348cc314a6095b23fed362510e3f2158e50227035",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_5.jpg.import",
+      "size_bytes": 876,
+      "sha256": "971ef99d4165d62a0e64d9621ac48f880bc654a53a151f051b8474e8b03a1b2f",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_6.jpg",
+      "size_bytes": 39052,
+      "sha256": "98541ac16117ce1ab7ce442c4772e51a532c32177666e6020af7c499edddf073",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_6.jpg.import",
+      "size_bytes": 875,
+      "sha256": "7107fec6ab1c502be76be118158ae781773414968d34ebb84fe1f247fb3e1db0",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_7.jpg",
+      "size_bytes": 36453,
+      "sha256": "8b99b4223a4d121eae2b71effaa11608f1dcc9e941a0b2c09449d1ce5b3f972b",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_7.jpg.import",
+      "size_bytes": 875,
+      "sha256": "da491e23fcada948bd935b8d6d149cbce8a64b6759b80771d3649f7b9155c259",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_8.jpg",
+      "size_bytes": 30596,
+      "sha256": "f4bcbc0fcee2d305ea76c57f4b3a960904d85993ece5c71b02ac6bdb26c98c18",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_8.jpg.import",
+      "size_bytes": 875,
+      "sha256": "dfdf7ccc82d7ece2785b5e9995de3b85bdb8311c116e6dc899f7155478602d99",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_9.jpg",
+      "size_bytes": 34552,
+      "sha256": "5c7657452b73b74ebb72757be07a20a9b0c85b5126b398b1281bc4ac517cb87f",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_arlong_park_Image_9.jpg.import",
+      "size_bytes": 876,
+      "sha256": "20737061abfd3f88e170b04d397bc5241b69762f2d3c5287e53630cbad0bbb2f",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_konoha.glb",
+      "size_bytes": 5620424,
+      "sha256": "4283df1679ea8f2fc25cd23e27ea0f3fb7ee233694b67e75655852880945cf2a",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_konoha.glb.import",
+      "size_bytes": 883,
+      "sha256": "554259a316f01094390c6ef5b922138d222ec3fde3e5db1d7b447085d19ce23e",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_konoha_Image_0.jpg",
+      "size_bytes": 284000,
+      "sha256": "0e07d227ae54388cb07f8e7757528e4c72e644c03049d131de19110470983433",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_konoha_Image_0.jpg.import",
+      "size_bytes": 860,
+      "sha256": "5a9f31d5d67cd249a37a408a0865145dcb6bbca5f80b793b1c868944137b33b1",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_nexus_citadel.glb",
+      "size_bytes": 570856,
+      "sha256": "48eec54660f02395b973a6e7420c4ff0a58560d5f390802a5785938a6afb6c1d",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_nexus_citadel.glb.import",
+      "size_bytes": 905,
+      "sha256": "f99ec39bd55a0b70c0825a3b386f0640d256266600d2c80b5d25f8d1ed1a61f0",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_west_city.glb",
+      "size_bytes": 149768,
+      "sha256": "509293a26e96fddc4121be78bb6e2bc35026a7fd911282837304272bcc6c8a31",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "models/map_west_city.glb.import",
+      "size_bytes": 893,
+      "sha256": "2a45bdd2a3a5cc4103f7b2f6d35cd1c7ed7821ef199360b0ce2777dd5f722ec5",
+      "archive_part": "ANU_Godot4.3_Source_Part02_of_10_Models_And_Heroes.zip"
+    },
+    {
+      "path": "project.godot",
+      "size_bytes": 527,
+      "sha256": "8aa8ab857a1b8f4efb5b1dfa3a4703815488caad81d22d7705ec4ba0c641bddd",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scenes/main.tscn",
+      "size_bytes": 159,
+      "sha256": "64fe18a0958e1fef9ff9ec8f3c85e59e993ca24463f9a3f23c77669fc1762313",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/combat/combat_camera.gd",
+      "size_bytes": 4288,
+      "sha256": "175585201f41c8623789a5a7603214bd5e8da9ee137296b1a294625eb7e04497",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/combat/combat_sequencer.gd",
+      "size_bytes": 11497,
+      "sha256": "f761785fbc87ef28644dc7f97aa313ccd651e384a6dc4d271647e9c8c802e137",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/combat/combat_vfx.gd",
+      "size_bytes": 13958,
+      "sha256": "1049d64094f2f7c0ca0d88ee7c940123605bc06873f4c8e313a8d933400da9a9",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/core/audio_mgr.gd",
+      "size_bytes": 5873,
+      "sha256": "faad822c338fee677266aa2c2b27b005b3da68ac68c71dcc721a74af5b03b993",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/core/game_db.gd",
+      "size_bytes": 69979,
+      "sha256": "d0e6c5e49646a85cd8ccd5f50015a2eb6430246f932c2fdfceb876efeb335562",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/core/game_state.gd",
+      "size_bytes": 12779,
+      "sha256": "75623d0b986f31623f0c72f2e41f2f6dcdd59a73dfb032be748bcc1445ad9a08",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/core/world_builder.gd",
+      "size_bytes": 9158,
+      "sha256": "a4cb00046dcc862eeb99595cab55f8854d368c0600067698449a5150de7ebe07",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/fx_overlay.gd",
+      "size_bytes": 5525,
+      "sha256": "ba0198c621ffe13b7b3d0402debf996a6b6d43afcbfd1d140374a881e6d166f7",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/game_data.gd",
+      "size_bytes": 25966,
+      "sha256": "ea76b41d4a3fd3fa8feb101ca8b77a9fda53c436dd120eb3e5a900af5acd11a6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/main.gd",
+      "size_bytes": 89745,
+      "sha256": "0e936a44f98a627229c5c064b4978ff20d33f66cd41f21bab3b195fad5e8e33f",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/minimap.gd",
+      "size_bytes": 3193,
+      "sha256": "9b8c04dfb3c061bebcc567bbeb8d8177c85c7261e6670b7053e07461eebb4298",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/tests/inspect_v3_glbs.gd",
+      "size_bytes": 2244,
+      "sha256": "35a0b00fa410ec92957b0487a42dbb92922d95b0af10ba6e49d2237e28003594",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/tests/inspect_v3_slabs.gd",
+      "size_bytes": 1909,
+      "sha256": "febc8c2d79d8e1e492753844752a99d23305b93f526e16f0fef9f9a502cf9520",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/tests/inspect_v4_v6_glbs.gd",
+      "size_bytes": 1788,
+      "sha256": "86bdaf12a9705cb69b9854ba071f9bfb75864933f8f5d0fea93f8270765f39ee",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/tests/verify_v12_evolution.gd",
+      "size_bytes": 5317,
+      "sha256": "a57745e2e763dfdc54cd67a6f3e4ff2400a1dc9d60bd4d79abf6b8a1ece00d35",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/tests/verify_v2_loop.gd",
+      "size_bytes": 5806,
+      "sha256": "307315855ec13dd8c06be96fe17cfc25ea22d6801cff87b519655400bc110acd",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/tests/verify_v3_worlds.gd",
+      "size_bytes": 7842,
+      "sha256": "ccf439044f0d49f734e03ecb2c0f17afcfa18ee305827b9c5c856941dc0a3636",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/tests/verify_v7_full_qa.gd",
+      "size_bytes": 6667,
+      "sha256": "796cf89b8d47d37d0771bb81399a18f5371296a5e4c20b13c1c8518750fda7f6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/tests/verify_v7_worlds.gd",
+      "size_bytes": 7930,
+      "sha256": "2b73d2788740f767ab4c831339ea232fe82b449405e7da7dd1f0769eef68dc15",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/world/world_builder_dbz.gd",
+      "size_bytes": 6366,
+      "sha256": "e286f9c3fdb29c13e6017c0e9ceecc59a0275afb7b43eaea244d2064b49ed0bf",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/world/world_builder_naruto.gd",
+      "size_bytes": 8157,
+      "sha256": "cd0810ac036da42d9958e95be43e6390b512ae8dcc1677b3bfffcebaca7245b3",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/world/world_builder_op.gd",
+      "size_bytes": 14407,
+      "sha256": "af44099db7e827535db0a4cc1a43db88e63aaf86faa47f1778f9ca5f21de7474",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "scripts/world/world_streamer.gd",
+      "size_bytes": 8022,
+      "sha256": "b25e62d423397cad04786df18cc5e514b8f97e04ff4d935dbc59965a1f233a9f",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "shaders/anime_outline.gdshader",
+      "size_bytes": 286,
+      "sha256": "17fe38944b08a1202fdcad946a5cca0e3b111eabf7f9e761fb7186c9c25dcd30",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_a18.png",
+      "size_bytes": 3382,
+      "sha256": "7a8e94158ba99e5ba00eea8d7284c94f3845ce2ad12bb202ecbb2ae4fd693e73",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_a18.png.import",
+      "size_bytes": 767,
+      "sha256": "9e34854777939f71f5c105253707d35b38c1592a58ff4565c427a06d2e9609cb",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_arlong.png",
+      "size_bytes": 3498,
+      "sha256": "0041bfc05714184e3be74cdac7575f1af08b42caaa09fc48057afa9b9b0c72bc",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_arlong.png.import",
+      "size_bytes": 776,
+      "sha256": "e8c5573cf89f1e8129766dc017e46daba21cb88c403282f6cc672f46263a5194",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_buggy.png",
+      "size_bytes": 3858,
+      "sha256": "972e6457645e96063aa8819907424630659297c65e8b8913846214dbe4c1efc6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_buggy.png.import",
+      "size_bytes": 773,
+      "sha256": "ebfb71703f01d984f6ac7bb91a40193249e8d93cada598778a8dcc87c327ce01",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_cell.png",
+      "size_bytes": 3326,
+      "sha256": "be1bf3cbc1a76373d45003b90a37d655f161ff9902b592ddf1d82373438d4376",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_cell.png.import",
+      "size_bytes": 769,
+      "sha256": "4c2c5c0c7645172038bfe8add6f5dc50a045e312ad9993e331838e18228a1a92",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_frieza.png",
+      "size_bytes": 3433,
+      "sha256": "93f05ad96b782fe1471c071894508bbbedd7f4b361dbdf0603159ebbc9271242",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_frieza.png.import",
+      "size_bytes": 776,
+      "sha256": "59b24fb34d7ff2136aa57b3cabb9f08b4cbc089834571f21d0f19dd20fe8092a",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_itachi.png",
+      "size_bytes": 3358,
+      "sha256": "0fc903ee1b701f383410c8c320e6764d1f1dfad7efc42a388a82615bad8565ec",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_itachi.png.import",
+      "size_bytes": 776,
+      "sha256": "4a3179b6e3656c292a6e8815e42a0360d0b96c67b8f504c47bba38214853d05b",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_nami.png",
+      "size_bytes": 3318,
+      "sha256": "506a21bd68e06bc84e6572f9683980227622ca6b04352c5168f7fdb78724c317",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_nami.png.import",
+      "size_bytes": 770,
+      "sha256": "27d5612a9b92b626713323e953a86c924b22f0ae814352c38b0a61a5a02c7ea6",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_sasuke.png",
+      "size_bytes": 3366,
+      "sha256": "aa18255b42224b0d057fe939a6d192b6f185f2662ac21e3ee7d891d190b85712",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_sasuke.png.import",
+      "size_bytes": 776,
+      "sha256": "45c32f28ef3ff34a8089846cc06cc974d5eebf97e74eb6e8d35cbd6dec2f0a04",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_vegeta.png",
+      "size_bytes": 3374,
+      "sha256": "f45214fc9d653c85d99ce4b3684460e2ac1b015bb7d094be98d4dc73c1189d26",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_vegeta.png.import",
+      "size_bytes": 776,
+      "sha256": "5bc13ec38aa2a7bc3647015b03a3962e330e9dabf21573d2950f1518f4f72b6f",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_zabuza.png",
+      "size_bytes": 3663,
+      "sha256": "0656608a84b185349e3d3fabfe22e8fdd77ab1317f7af97de61a3c5c1ec766a5",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "textures/face_zabuza.png.import",
+      "size_bytes": 775,
+      "sha256": "91c65ca54d966c88e2402b9295ece15397e11f71c962bbc9cf51d167221153ba",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "tools/ANU_World_Completion.gd",
+      "size_bytes": 2630,
+      "sha256": "92af34c07314118d728035241c588d88400c86f5e561d678c11a66e9a53c648a",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "tools/build_v3_worlds.gd",
+      "size_bytes": 22000,
+      "sha256": "c6863f5518aebbad020246172188b48024f44703d6d8ec46a8abb28d99f383fd",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "worlds/anu_v3/Alabasta_Desert_City.tscn",
+      "size_bytes": 959119,
+      "sha256": "71f794b326f43934a70fb63f0297126f7689d543663f28c73e69a6d5b061499d",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "worlds/anu_v3/Arlong_Park.tscn",
+      "size_bytes": 580778,
+      "sha256": "9b102e191feea49620679ef9ebcc8eb9a73208dfc76c730a208e6f11a137d43e",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "worlds/anu_v3/Baratie_Floating_Restaurant.tscn",
+      "size_bytes": 80846,
+      "sha256": "91260de9692a56dbfea666761b50932e66bb32e872bd26225c798f525f7bbec9",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "worlds/anu_v3/Foosha_Village.tscn",
+      "size_bytes": 886028,
+      "sha256": "0f18b676711f8c1ce61762c6155f9f6bcbce51a11b654315ce63488940454b8b",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "worlds/anu_v3/Land_of_Waves.tscn",
+      "size_bytes": 1435415,
+      "sha256": "aa0766f5079c95d993a7cb5c7362292ec90686789126a028376267d3b7e64771",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "worlds/anu_v3/Namek_Landscape.tscn",
+      "size_bytes": 1374022,
+      "sha256": "e19c9ebce9068d375653479b325d3265ee7ecf39a640158d44460e5397175342",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "worlds/anu_v3/Nexus_Hub.tscn",
+      "size_bytes": 582852,
+      "sha256": "2ee813057a82fe4e82f2e02e2b3146d812849a757917d7f16fc266661e7dfb13",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    },
+    {
+      "path": "worlds/anu_v3/West_City.tscn",
+      "size_bytes": 796686,
+      "sha256": "e22f47cbb86e0d96bd3de5df2df0d01b944836264af4b8d50985aad4058a23ee",
+      "archive_part": "ANU_Godot4.3_Source_Part01_of_10_Core_Scripts_Scenes.zip"
+    }
+  ]
+}

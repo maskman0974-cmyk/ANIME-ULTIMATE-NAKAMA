@@ -1,0 +1,31 @@
+[gd_resource type="StandardMaterial3D" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Albedo_4K.png" id="1_62uu5"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Albedo_2K.png" id="2_fo25u"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_DetailMask_2K.png" id="3_dyu70"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Height_2K.png" id="4_nxne1"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Normal_2K.png" id="5_ix20o"]
+[ext_resource type="Texture2D" path="res://assets/worlds/textures/Nexus_Hub/T_Nexus_Hub_Roughness_2K.png" id="6_x4vql"]
+
+[resource]
+resource_name = "Nexus_Hub_v5_PBR"
+diffuse_mode = 3
+specular_mode = 1
+albedo_texture = ExtResource("1_62uu5")
+roughness = 0.92
+roughness_texture = ExtResource("6_x4vql")
+normal_enabled = true
+normal_scale = 0.92
+normal_texture = ExtResource("5_ix20o")
+heightmap_enabled = true
+heightmap_scale = 2.4
+heightmap_deep_parallax = true
+heightmap_min_layers = 4
+heightmap_max_layers = 12
+heightmap_texture = ExtResource("4_nxne1")
+detail_enabled = true
+detail_mask = ExtResource("3_dyu70")
+detail_albedo = ExtResource("2_fo25u")
+uv1_scale = Vector3(0.09, 0.09, 0.09)
+uv1_triplanar = true
+uv1_world_triplanar = true
