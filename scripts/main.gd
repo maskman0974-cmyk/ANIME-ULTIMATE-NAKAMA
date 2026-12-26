@@ -1396,6 +1396,14 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 				var spawn_mk := winst.find_child("PlayerSpawn", true, false) as Marker3D
 				if spawn_mk != null and (spawn_pos == Vector3(0, 1.2, 10) or spawn_pos == Vector3.ZERO):
 					spawn_pos = spawn_mk.position
+				# Self-healing Android export guard: if any exported .scn world is missing non-border
+				# ground/mesh colliders (e.g. stripped sub-scene colliders), rebuild trimesh colliders at runtime.
+				var mesh_cols := 0
+				for cn in winst.find_children("*", "StaticBody3D", true, false):
+					if not cn.name.begins_with("Border_") and (cn.get_parent() == null or cn.get_parent().name != "WorldBorders"):
+						mesh_cols += 1
+				if mesh_cols == 0:
+					_add_trimesh(winst)
 				world_root.add_child(winst)
 	elif map_path != "":
 		if sun != null: sun.visible = true

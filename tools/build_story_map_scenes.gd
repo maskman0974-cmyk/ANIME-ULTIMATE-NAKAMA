@@ -44,17 +44,29 @@ func _set_owner_rec(node: Node, owner_node: Node) -> void:
 		ch.owner = owner_node
 		_set_owner_rec(ch, owner_node)
 
-func _add_trimesh_rec(node: Node, owner_node: Node) -> int:
+func _add_trimesh_to_root(node: Node, col_parent: Node3D, owner_node: Node, acc_xf: Transform3D) -> int:
 	var added := 0
-	if node is MeshInstance3D and node.mesh != null:
-		node.create_trimesh_collision()
-		for ch in node.get_children():
-			ch.owner = owner_node
-			_set_owner_rec(ch, owner_node)
-		added += 1
+	var cur_xf := acc_xf
+	if node is Node3D:
+		cur_xf = acc_xf * (node as Node3D).transform
+	if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+		var mi := node as MeshInstance3D
+		var shape := mi.mesh.create_trimesh_shape()
+		if shape != null:
+			var sb := StaticBody3D.new()
+			sb.name = mi.name + "_Col_%d" % added
+			sb.transform = cur_xf
+			col_parent.add_child(sb)
+			sb.owner = owner_node
+			var cs := CollisionShape3D.new()
+			cs.name = "Shape"
+			cs.shape = shape
+			sb.add_child(cs)
+			cs.owner = owner_node
+			added += 1
 	for ch in node.get_children():
 		if not (ch is StaticBody3D):
-			added += _add_trimesh_rec(ch, owner_node)
+			added += _add_trimesh_to_root(ch, col_parent, owner_node, cur_xf)
 	return added
 
 func _run() -> void:
@@ -80,8 +92,13 @@ func _build_one(cfg: Dictionary) -> void:
 	glb_inst.name = cfg["name"] + "_Geometry"
 	world_base.add_child(glb_inst)
 	glb_inst.owner = scene
-	_set_owner_rec(glb_inst, scene)
-	var col_cnt := _add_trimesh_rec(glb_inst, scene)
+
+	# Top-level WorldColliders sibling (NEVER inside instanced GLB!) so Android .scn export preserves 100% of colliders
+	var world_cols := Node3D.new()
+	world_cols.name = "WorldColliders"
+	scene.add_child(world_cols)
+	world_cols.owner = scene
+	var col_cnt := _add_trimesh_to_root(glb_inst, world_cols, scene, Transform3D.IDENTITY)
 
 	# 4 Invisible World Borders
 	var borders := Node3D.new()
@@ -156,7 +173,7 @@ func _build_one(cfg: Dictionary) -> void:
 	nav_reg.navigation_mesh = nm
 	scene.add_child(nav_reg); nav_reg.owner = scene
 	var src_geom := NavigationMeshSourceGeometryData3D.new()
-	NavigationServer3D.parse_source_geometry_data(nm, src_geom, world_base)
+	NavigationServer3D.parse_source_geometry_data(nm, src_geom, world_cols)
 	NavigationServer3D.bake_from_source_geometry_data(nm, src_geom)
 	print("  [SCENE] %s: trimesh_cols=%d, nav_polys=%d, spawn=%s" % [cfg["name"], col_cnt, nm.get_polygon_count(), str(cfg["spawn"])])
 

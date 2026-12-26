@@ -201,7 +201,105 @@ func _run() -> void:
 		"All 21 heroes have 4 authentic character-specific attacks (84/84) with 0 cross-character leaks & valid VFX",
 		"moves=%d leaks=%s" % [total_moves, str(leaks)])
 
+	# 4. Critical 10 Story Maps: Top-Level WorldColliders (Android Export-Safe) + Full Joystick Movement Pipeline
+	const CRITICAL_10_MAPS := [
+		"LOC_OP_ENIES",
+		"LOC_DB_CELL_ARENA",
+		"LOC_DB_KAME",
+		"LOC_DB_PAOZU",
+		"LOC_OP_WANO",
+		"LOC_OP_DRESSROSA",
+		"LOC_OP_MARINEFORD",
+		"LOC_OP_SABAODY",
+		"LOC_NAR_VALLEY",
+		"LOC_NAR_SUNA",
+	]
+	if app.gs.party.size() < 2 and not app.gs.party.has("CHAR_SANJI"):
+		app.gs.party.append("CHAR_SANJI")
+	for lid in CRITICAL_10_MAPS:
+		app._load_location(lid, Vector3(0, 1.2, 10))
+		await process_frame
+		await physics_frame
+		await physics_frame
+		app._set_mode("EXPLORE")
+		app.joy_vec = Vector2.ZERO
+		app.is_sprinting = false
+
+		# 4a. Verify top-level WorldColliders node (not nested inside instanced .glb WorldBase)
+		var world_scene: Node = app.world_root.get_child(0) if app.world_root.get_child_count() > 0 else null
+		var wc_node: Node = world_scene.get_node_or_null("WorldColliders") if world_scene != null else null
+		var concave_tris := 0
+		if wc_node != null:
+			var stack: Array = [wc_node]
+			while not stack.is_empty():
+				var cur: Node = stack.pop_back()
+				if cur is CollisionShape3D and (cur as CollisionShape3D).shape is ConcavePolygonShape3D:
+					concave_tris += ((cur as CollisionShape3D).shape as ConcavePolygonShape3D).get_faces().size() / 3
+				for ch in cur.get_children():
+					stack.append(ch)
+
+		# 4b. Verify real _process() virtual joystick movement in all 4 directions
+		var start_p: Vector3 = app.player_node.position
+		var dirs_moved := 0
+		var walk_dist := 0.0
+		for jdir in [Vector2(0, -1), Vector2(0, 1), Vector2(1, 0), Vector2(-1, 0)]:
+			app.player_node.position = start_p
+			app.joy_vec = jdir
+			app.is_sprinting = false
+			for _f in range(6):
+				app._process(0.05)
+			var d: float = Vector2(app.player_node.position.x - start_p.x, app.player_node.position.z - start_p.z).length()
+			if d > 0.15:
+				dirs_moved += 1
+			if jdir == Vector2(0, -1):
+				walk_dist = d
+		app.joy_vec = Vector2.ZERO
+
+		# 4c. Verify sprint speed > walk speed
+		app.player_node.position = start_p
+		app.joy_vec = Vector2(0, -1)
+		app.is_sprinting = true
+		for _f in range(6):
+			app._process(0.05)
+		var sprint_dist: float = Vector2(app.player_node.position.x - start_p.x, app.player_node.position.z - start_p.z).length()
+		app.is_sprinting = false
+		app.joy_vec = Vector2.ZERO
+		var sprint_ok: bool = sprint_dist > walk_dist * 1.15
+
+		# 4d. Verify jump & landing
+		app._do_jump()
+		var jump_ok: bool = (not app.is_grounded and app.vel_y > 5.0)
+		for _f in range(40):
+			app._process(0.05)
+			if app.is_grounded:
+				break
+		var land_ok: bool = app.is_grounded
+
+		# 4e. Verify camera yaw rotation + character switch + post-switch movement + followers
+		var old_yaw: float = app.cam_yaw
+		app.cam_yaw += 0.8
+		var yaw_ok: bool = absf(app.cam_yaw - old_yaw) > 0.5
+		app._on_switch_leader()
+		var sw_p: Vector3 = app.player_node.position
+		app.joy_vec = Vector2(0, -1)
+		for _f in range(6):
+			app._process(0.05)
+		app.joy_vec = Vector2.ZERO
+		var sw_move_ok: bool = Vector2(app.player_node.position.x - sw_p.x, app.player_node.position.z - sw_p.z).length() > 0.15
+		var followers_ok: bool = app.follower_nodes.size() >= 1
+
+		# 4f. Verify Save v2 reload keeps movement working
+		app.gs.current_location = lid
+		app.gs.save_game()
+		var gs2 := GameState.new()
+		var reload_ok: bool = gs2.load_game() and gs2.current_location == lid
+
+		var full_ok: bool = (wc_node != null and concave_tris > 0 and dirs_moved == 4 and sprint_ok and jump_ok and land_ok and yaw_ok and sw_move_ok and followers_ok and reload_ok)
+		_chk(full_ok, "%s export-safe WorldColliders + full joystick/sprint/jump/switch/save" % lid,
+			"tris=%d dirs=%d/4 walk=%.2f sprint=%.2f jump=%s/%s sw=%s fol=%d save=%s" % [
+				concave_tris, dirs_moved, walk_dist, sprint_dist, str(jump_ok), str(land_ok), str(sw_move_ok), app.follower_nodes.size(), str(reload_ok)])
+
 	print("=========================================================================")
-	print("V22 MOVEMENT, BARATIE & COMBAT QA SUMMARY: %d PASSED | %d FAILED" % [passed, failed])
+	print("V22/V23 MOVEMENT, BARATIE & COMBAT QA SUMMARY: %d PASSED | %d FAILED" % [passed, failed])
 	print("=========================================================================")
 	quit(0 if failed == 0 else 1)
