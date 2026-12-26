@@ -16,15 +16,27 @@ Milestones are grouped into coherent, testable increments to avoid task fragment
 
 ---
 
+## M1.5 — Gameplay Repair, Character Visual Fidelity (v11) & Cinematic Battle Evolution
+- **Priority**: P0
+- **Status**: **Completed** (PR on `feat/gameplay-repair-cinematic-battle`, `versionCode 17` / `11.0.0-v15-gameplay-cinematic`)
+- **Scope**:
+  - Fixed all critical Android tablet bugs (`docs/GAMEPLAY_BUGFIX_REPORT.md`): New Game initial spawn freeze, post-pickup permanent movement lock (freed-node typed assignment + banner touch capture), Konoha stair traversal, Baratie sea spawn & ship boarding pier/gangplank/NavMesh (181 polys), Foosha spawn, and 23-map dry-spawn audit.
+  - Rebuilt all 16 newly rigged characters via `tools/build_anime_characters_v11.py` (`docs/CHARACTER_VISUAL_QUALITY_REPORT.md`) using `models/hero_zoro.glb` as benchmark: sculpted anime proportions, painted canonical face/outfit PNGs, Nami's Clima-Tact, Piccolo's antennae, `2.9k–3.4k` tris (~72% lighter than v10), 31–38 bones, 9 morph targets, 17 clips, immutable `anu_v9` preserved.
+  - Built reusable tiered cinematic battle system (`CombatCinematic`, upgraded `CombatCamera`, `CombatSequencer`, `CombatVFX`, manga cut-in `FXOverlay`) and persistent **Battle Speed** setting (`0.75x` Slow default, `1.0x`, `1.25x`, `1.5x`) in Settings (`docs/CINEMATIC_BATTLE_DESIGN.md`).
+  - Added `gameplay` (13 checks) and `cinematic` (13 checks) suites to `./tools/run_tests.sh all` (197 total checks).
+- **Acceptance Criteria**: All 6 QA suites pass (`197 PASSED | 0 FAILED`), all 16 characters inspected on Blender comparison sheets, verified debug APK (`vc17`) delivered privately via Google Drive.
+
+---
+
 ## M2 — Android Tablet UX, Mobile Performance & APK Optimization *(Next Priority)*
 - **Priority**: P0 (Next)
 - **Status**: Planned
 - **Scope**:
-  - Playtest `versionCode 16` (`10.0.0-v14-rigged-dokkan`) on Android tablet; audit touch joystick, camera drag, action/sprint buttons, Dokkan cut-in banner scaling, and modal layouts on tablet aspect ratios.
+  - Playtest `versionCode 17` (`11.0.0-v15-gameplay-cinematic`) on Android tablet; verify New Game spawn, pickups, Konoha stairs, Baratie boarding, v11 character likeness/lighting (especially Frieza), Battle Speed options, manga cut-ins, and touch/HUD ergonomics.
   - Clean up triplanar height-map warnings across `assets/worlds/materials/*_v5_PBR.tres` (without altering visual quality or failing v5 PBR checks).
   - Verify whether `assets/worlds/anu_v2/*` and `assets/worlds/anu_v3/*` are unreferenced at runtime and exclude unused legacy world assets in `export_presets.cfg` to further reduce APK size.
   - Fix headless test scene cleanup leaks in `verify_v7_full_qa.gd` if non-intrusive.
-- **Dependencies**: M1 PR merged + tablet playtest feedback.
+- **Dependencies**: M1.5 PR merged + tablet playtest feedback.
 - **Acceptance Criteria**:
   - Clean debug APK build with reduced size and verified `apksigner` signature.
   - No missing resources when exporting with updated `exclude_filter`.

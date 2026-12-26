@@ -10,12 +10,19 @@ All development, testing, asset integration, and Android APK builds run in the A
 - **[docs/MASTER_CONTEXT.md](docs/MASTER_CONTEXT.md)** — Architecture, implemented vs. planned features, and known limitations
 - **[docs/BACKLOG.md](docs/BACKLOG.md)** — Prioritized development milestones
 - **[docs/QUALITY_AND_WORKFLOW.md](docs/QUALITY_AND_WORKFLOW.md)** — Test tiers, Git workflow, and Android APK delivery
+- **[docs/GAMEPLAY_BUGFIX_REPORT.md](docs/GAMEPLAY_BUGFIX_REPORT.md)** — Gameplay bug root causes & 23-map navigation audit
+- **[docs/CHARACTER_VISUAL_QUALITY_REPORT.md](docs/CHARACTER_VISUAL_QUALITY_REPORT.md)** — v11 character visual fidelity vs. Zoro benchmark
+- **[docs/CINEMATIC_BATTLE_DESIGN.md](docs/CINEMATIC_BATTLE_DESIGN.md)** — Tiered Dokkan-style cinematic combat & Battle Speed design
 
 ## Quick Commands (Cloud Environment)
 ```bash
 ./tools/run_tests.sh check-env   # Verify Godot 4.3, export templates, and .godot/ cache
-./tools/run_tests.sh core        # Fast core verification (16 checks, ~2-3s)
-./tools/run_tests.sh worlds      # v7.0 world & asset QA (43 checks, ~6s)
-./tools/run_tests.sh all         # Full milestone regression (59 checks, ~9s)
+./tools/run_tests.sh core        # Fast core verification (16 checks)
+./tools/run_tests.sh chars       # 16 rigged characters production gate (97 checks)
+./tools/run_tests.sh combat      # Character/Dokkan combat integration & perf (15 checks)
+./tools/run_tests.sh worlds      # v7.0 world & asset QA (43 checks)
+./tools/run_tests.sh gameplay    # Spawn, item pickup, Konoha stairs & Baratie QA (13 checks)
+./tools/run_tests.sh cinematic   # Tiered cinematics, Battle Speed & 7-actor perf (13 checks)
+./tools/run_tests.sh all         # Full 6-suite milestone regression (197 checks)
 ./tools/build_android_apk.sh     # Build & verify debug APK (only when explicitly needed)
 ```
