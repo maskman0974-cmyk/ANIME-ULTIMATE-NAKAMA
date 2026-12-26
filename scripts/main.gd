@@ -87,14 +87,27 @@ var sprint_btn: Button
 var minimap: Control
 var fx_overlay: Control
 
-# Cutscene UI
+# Cutscene & Portrait Dialogue UI
 var cs_bg_rect: TextureRect
+var cs_portrait_rect: TextureRect
+var cs_mood_lbl: Label
 var cs_speaker_lbl: Label
 var cs_text_lbl: Label
+var cs_choice_box: VBoxContainer
 var cs_next_btn: Button
 var cs_lines: Array = []
 var cs_idx := 0
 var cs_on_done: Callable
+
+# Story Expansion 3D Runtime State
+var world_story_objs: Array = []
+var world_stealth_patrols: Array = []
+var world_escort_node: Node3D = null
+var world_escort_cfg: Dictionary = {}
+var world_escort_wp_idx := 0
+var nearby_story_obj = null
+var active_story_combat_obj: Dictionary = {}
+var stealth_alert_cd := 0.0
 
 # Combat UI
 var combat_party_box: VBoxContainer
@@ -383,30 +396,45 @@ func _build_ui() -> void:
 	jhint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	explore_hud.add_child(jhint)
 
-	# ---------- 3. VISUAL NOVEL CUTSCENE PANEL ----------
+	# ---------- 3. VISUAL NOVEL CUTSCENE & PORTRAIT DIALOGUE PANEL ----------
 	cutscene_panel = Control.new(); cutscene_panel.set_anchors_preset(Control.PRESET_FULL_RECT); cutscene_panel.visible = false
 	ui.add_child(cutscene_panel)
 	cs_bg_rect = TextureRect.new(); cs_bg_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cs_bg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; cs_bg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	cutscene_panel.add_child(cs_bg_rect)
-	var cs_dim := ColorRect.new(); cs_dim.set_anchors_preset(Control.PRESET_FULL_RECT); cs_dim.color = Color(0.02, 0.04, 0.10, 0.32)
+	var cs_dim := ColorRect.new(); cs_dim.set_anchors_preset(Control.PRESET_FULL_RECT); cs_dim.color = Color(0.02, 0.04, 0.10, 0.36)
 	cutscene_panel.add_child(cs_dim)
 
-	var cs_box := _make_panel(Color(0.04, 0.06, 0.14, 0.94), Color(1.0, 0.82, 0.22, 0.95))
+	var cs_box := _make_panel(Color(0.04, 0.06, 0.14, 0.95), Color(1.0, 0.82, 0.22, 0.95))
 	cs_box.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	cs_box.offset_left = 36; cs_box.offset_right = -36; cs_box.offset_top = -215; cs_box.offset_bottom = -20
+	cs_box.offset_left = 30; cs_box.offset_right = -30; cs_box.offset_top = -238; cs_box.offset_bottom = -18
 	cutscene_panel.add_child(cs_box)
-	var csvb := VBoxContainer.new(); csvb.add_theme_constant_override("separation", 10); cs_box.add_child(csvb)
-	var cshdr := HBoxContainer.new(); csvb.add_child(cshdr)
-	cs_speaker_lbl = Label.new(); cs_speaker_lbl.add_theme_font_size_override("font_size", 22)
+	var cs_row := HBoxContainer.new(); cs_row.add_theme_constant_override("separation", 14); cs_box.add_child(cs_row)
+	var p_frame := _make_panel(Color(0.08, 0.10, 0.18, 0.96), Color(1.0, 0.84, 0.28, 0.95))
+	p_frame.custom_minimum_size = Vector2(188, 188)
+	cs_row.add_child(p_frame)
+	cs_portrait_rect = TextureRect.new()
+	cs_portrait_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	cs_portrait_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	cs_portrait_rect.custom_minimum_size = Vector2(174, 174)
+	p_frame.add_child(cs_portrait_rect)
+
+	var csvb := VBoxContainer.new(); csvb.add_theme_constant_override("separation", 8)
+	csvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL; cs_row.add_child(csvb)
+	var cshdr := HBoxContainer.new(); cshdr.add_theme_constant_override("separation", 10); csvb.add_child(cshdr)
+	cs_speaker_lbl = Label.new(); cs_speaker_lbl.add_theme_font_size_override("font_size", 21)
 	cs_speaker_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL; cshdr.add_child(cs_speaker_lbl)
+	cs_mood_lbl = Label.new(); cs_mood_lbl.add_theme_font_size_override("font_size", 13)
+	cs_mood_lbl.modulate = Color(0.74, 0.88, 1.0); cshdr.add_child(cs_mood_lbl)
 	cshdr.add_child(_make_btn("SKIP ⏭", Color(0.32, 0.36, 0.46), _finish_cutscene, 14))
-	cs_text_lbl = Label.new(); cs_text_lbl.add_theme_font_size_override("font_size", 18)
+	cs_text_lbl = Label.new(); cs_text_lbl.add_theme_font_size_override("font_size", 17)
 	cs_text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; cs_text_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	csvb.add_child(cs_text_lbl)
+	cs_choice_box = VBoxContainer.new(); cs_choice_box.add_theme_constant_override("separation", 6); cs_choice_box.visible = false
+	csvb.add_child(cs_choice_box)
 	var cs_foot := HBoxContainer.new(); cs_foot.alignment = BoxContainer.ALIGNMENT_END; csvb.add_child(cs_foot)
 	cs_next_btn = _make_btn("NEXT ▶", Color(0.92, 0.48, 0.10), _advance_cutscene, 17)
-	cs_next_btn.custom_minimum_size = Vector2(200, 44); cs_foot.add_child(cs_next_btn)
+	cs_next_btn.custom_minimum_size = Vector2(200, 42); cs_foot.add_child(cs_next_btn)
 
 	# ---------- 4. COMBAT HUD WITH REAL HEALTHBARS & TRANSFORMATIONS ----------
 	combat_hud = Control.new(); combat_hud.set_anchors_preset(Control.PRESET_FULL_RECT); combat_hud.visible = false
@@ -537,19 +565,41 @@ func _update_explore_hud() -> void:
 	var lst := gs.get_char_stats(lid)
 	leader_hud_lbl.text = "Leader: %s (Lv.%d | Party %d/5)" % [ldef["name"], lst["level"], gs.party.size()]
 
-	var nxt := gs.get_next_active_quest()
-	var prog := "%d/%d Quests | %d/21 Heroes" % [gs.completed_quests.size(), gs.quests_list.size(), gs.get_recruited_count()]
-	if not nxt.is_empty():
-		var lname: String = gs.locations_by_id[nxt["location"]]["name"]
-		quest_tracker_lbl.text = "ACTIVE: %s\nTalk to %s (%s)\n%s" % [nxt["title"], nxt["giver"], lname, prog]
-		minimap.active_mission_id = nxt["id"]
+	var st_sum := gs.story.get_completion_summary() if gs.story != null else {}
+	var st_active := gs.story.get_active_mission() if gs.story != null else {}
+	var st_rec := gs.story.get_next_recommended_mission() if gs.story != null else {}
+	var prog := "Story %d/%d | Quests %d/%d | ⏱ %s" % [
+		int(st_sum.get("total_done", 0)), int(st_sum.get("total_missions", 0)),
+		gs.completed_quests.size(), gs.quests_list.size(),
+		gs.story.get_formatted_playtime() if gs.story != null else "00:00"
+	]
+	if not st_active.is_empty():
+		var rem := gs.story.get_remaining_objectives(st_active["id"])
+		var obj_txt := str(rem[0]["label"]) if not rem.is_empty() else "Mission completing..."
+		var lname: String = gs.locations_by_id[st_active["location"]]["name"]
+		quest_tracker_lbl.text = "STORY: %s (%s)\nObjective: %s\n%s" % [st_active["title"], lname, obj_txt, prog]
+		minimap.active_mission_id = st_active["id"]
+	elif not st_rec.is_empty():
+		var lname: String = gs.locations_by_id[st_rec["location"]]["name"]
+		quest_tracker_lbl.text = "NEXT STORY: %s\nTalk to %s (%s)\n%s" % [st_rec["title"], st_rec["giver"], lname, prog]
+		minimap.active_mission_id = st_rec["id"]
 	else:
-		quest_tracker_lbl.text = "ALL STORY ARCS COMPLETE!\nExplore freely, hunt Dragon Balls & level to 50!\n" + prog
-		minimap.active_mission_id = ""
+		var nxt := gs.get_next_active_quest()
+		if not nxt.is_empty():
+			var lname: String = gs.locations_by_id[nxt["location"]]["name"]
+			quest_tracker_lbl.text = "ACTIVE: %s\nTalk to %s (%s)\n%s" % [nxt["title"], nxt["giver"], lname, prog]
+			minimap.active_mission_id = nxt["id"]
+		else:
+			quest_tracker_lbl.text = "ALL STORY ARCS COMPLETE!\nExplore freely, hunt Dragon Balls & level to 50!\n" + prog
+			minimap.active_mission_id = ""
 
-# ================= CUTSCENES =================
+# ================= CUTSCENES & PORTRAIT DIALOGUE =================
 func _play_cutscene(bg_path: String, lines: Array, on_done: Callable) -> void:
 	cs_lines = lines; cs_idx = 0; cs_on_done = on_done
+	if cs_choice_box != null:
+		for ch in cs_choice_box.get_children(): ch.queue_free()
+		cs_choice_box.visible = false
+	if cs_next_btn != null: cs_next_btn.visible = true
 	var tex = load(bg_path)
 	if tex is Texture2D: cs_bg_rect.texture = tex
 	_set_mode("CUTSCENE")
@@ -558,10 +608,50 @@ func _play_cutscene(bg_path: String, lines: Array, on_done: Callable) -> void:
 func _render_cutscene_line() -> void:
 	if cs_idx >= cs_lines.size(): _finish_cutscene(); return
 	var ln: Dictionary = cs_lines[cs_idx]
-	cs_speaker_lbl.text = ln["speaker"]
+	var spk := str(ln.get("speaker", "Narrator"))
+	var txt := str(ln.get("text", ""))
+	var exp_p := str(ln.get("portrait", ""))
+	var exp_e := str(ln.get("expr", ""))
+	var resolved_expr := PortraitLibrary.infer_expression(txt, exp_e)
+	cs_speaker_lbl.text = spk
 	cs_speaker_lbl.modulate = ln.get("color", Color(1.0, 0.88, 0.28))
-	cs_text_lbl.text = ln["text"]
+	if cs_mood_lbl != null:
+		cs_mood_lbl.text = "[%s]" % resolved_expr.to_upper()
+	if cs_portrait_rect != null:
+		cs_portrait_rect.texture = PortraitLibrary.get_portrait_texture(spk, txt, exp_p, resolved_expr)
+	cs_text_lbl.text = txt
 	cs_next_btn.text = "START BATTLE ⚔" if (cs_idx == cs_lines.size() - 1 and active_quest != null) else "NEXT ▶"
+
+func _play_dialogue_choice(bg_path: String, choice_cfg: Dictionary, on_done: Callable) -> void:
+	var tex = load(bg_path)
+	if tex is Texture2D: cs_bg_rect.texture = tex
+	cs_on_done = on_done
+	_set_mode("CUTSCENE")
+	cs_speaker_lbl.text = "STORY CHOICE"
+	cs_speaker_lbl.modulate = Color(1.0, 0.88, 0.28)
+	if cs_mood_lbl != null: cs_mood_lbl.text = "[DECISION]"
+	var lid: String = gs.party[0] if not gs.party.is_empty() else "CHAR_LUFFY"
+	var lname := str(gs.chars_by_id.get(lid, {}).get("name", "Monkey D. Luffy"))
+	if cs_portrait_rect != null:
+		cs_portrait_rect.texture = PortraitLibrary.get_portrait_texture(lname, "", "", "determined")
+	cs_text_lbl.text = str(choice_cfg.get("prompt", "Choose your response:"))
+	if cs_next_btn != null: cs_next_btn.visible = false
+	for ch in cs_choice_box.get_children(): ch.queue_free()
+	cs_choice_box.visible = true
+	for opt in choice_cfg.get("options", []):
+		var opt_ref: Dictionary = opt
+		var btn_cb := func():
+			if gs.story != null:
+				gs.story.set_flag(str(opt_ref.get("flag", "")), true)
+				gs.save_game()
+			cs_choice_box.visible = false
+			if cs_next_btn != null: cs_next_btn.visible = true
+			var rep = opt_ref.get("reply", null)
+			if rep is Dictionary:
+				_play_cutscene(bg_path, [rep], on_done)
+			else:
+				_finish_cutscene()
+		cs_choice_box.add_child(_make_btn("▸ " + str(opt_ref.get("label", "Continue")), Color(0.18, 0.42, 0.78), btn_cb, 14))
 
 func _advance_cutscene() -> void:
 	cs_idx += 1
@@ -754,13 +844,54 @@ func _open_quest_log() -> void:
 	for c in quest_log_panel.get_children(): c.queue_free()
 	var vb := VBoxContainer.new(); vb.add_theme_constant_override("separation", 8); quest_log_panel.add_child(vb)
 	var hdr := HBoxContainer.new(); vb.add_child(hdr)
-	var t := Label.new(); t.text = "QUEST & ARC TRACKER (%d/%d Completed | 🐉 %d/7 Dragon Balls)" % [gs.completed_quests.size(), gs.quests_list.size(), gs.collected_dbs.size()]
-	t.add_theme_font_size_override("font_size", 17); t.modulate = Color(1.0, 0.86, 0.24); t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var st_sum := gs.story.get_completion_summary() if gs.story != null else {}
+	var t := Label.new(); t.text = "STORY ARCS (%d/%d) & QUESTS (%d/%d) | ⏱ %s | 🐉 %d/7" % [
+		int(st_sum.get("total_done", 0)), int(st_sum.get("total_missions", 0)),
+		gs.completed_quests.size(), gs.quests_list.size(),
+		gs.story.get_formatted_playtime() if gs.story != null else "00:00",
+		gs.collected_dbs.size()
+	]
+	t.add_theme_font_size_override("font_size", 15); t.modulate = Color(1.0, 0.86, 0.24); t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(t)
 	hdr.add_child(_make_btn("CLOSE", Color(0.76, 0.22, 0.22), func(): quest_log_panel.visible = false, 14))
 
 	var sc := ScrollContainer.new(); sc.size_flags_vertical = Control.SIZE_EXPAND_FILL; vb.add_child(sc)
 	var lst := VBoxContainer.new(); lst.size_flags_horizontal = Control.SIZE_EXPAND_FILL; lst.add_theme_constant_override("separation", 6); sc.add_child(lst)
+
+	if gs.story != null:
+		var sh := Label.new()
+		sh.text = "=== THE SHATTERED NEXUS SAGA (STORY EXPANSION — 24 MISSIONS) ==="
+		sh.add_theme_font_size_override("font_size", 14); sh.modulate = Color(0.45, 0.92, 1.0)
+		lst.add_child(sh)
+		for m in gs.story.missions:
+			var mid: String = m["id"]
+			var s_done := gs.story.is_mission_completed(mid)
+			var s_act := (gs.story.active_mission_id == mid)
+			var s_avail := gs.story.is_mission_available(mid)
+			var sloc_name: String = gs.locations_by_id[m["location"]]["name"]
+			var srow := _make_panel(
+				Color(0.08, 0.16, 0.12, 0.92) if s_done else (Color(0.14, 0.12, 0.24, 0.96) if s_act else Color(0.09, 0.11, 0.18, 0.92)),
+				Color(0.24, 0.86, 0.42) if s_done else (Color(0.32, 0.92, 1.0) if s_act else (Color(1.0, 0.78, 0.20) if s_avail else Color(0.38, 0.38, 0.46)))
+			)
+			lst.add_child(srow)
+			var shb := HBoxContainer.new(); srow.add_child(shb)
+			var stag := "[DONE]" if s_done else ("[ACTIVE]" if s_act else ("[OPEN]" if s_avail else "[LOCKED]"))
+			var stype := "SIDE/" + str(m["type"]) if bool(m.get("optional", false)) else str(m["type"])
+			var slbl := Label.new()
+			slbl.text = "%s [%s | ~%dm] %s\n%s — %s (+%d XP)" % [stag, stype, int(m.get("est_minutes", 5)), m["title"], m["desc"], sloc_name, int(m.get("xp", 200))]
+			slbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL; slbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; slbl.add_theme_font_size_override("font_size", 12)
+			shb.add_child(slbl)
+			var slid: String = m["location"]
+			var go_cb := func():
+				quest_log_panel.visible = false
+				audio.play_sfx("portal")
+				_load_location(slid, Vector3(0, 1.2, 10))
+			shb.add_child(_make_btn("GO TO MAP", Color(0.18, 0.54, 0.88), go_cb, 12))
+
+		var ch := Label.new()
+		ch.text = "=== CLASSIC WORLD QUESTS (15 QUESTS) ==="
+		ch.add_theme_font_size_override("font_size", 14); ch.modulate = Color(1.0, 0.86, 0.28)
+		lst.add_child(ch)
 
 	for q in gs.quests_list:
 		var done := gs.completed_quests.has(q["id"])
@@ -1123,14 +1254,15 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 		c.queue_free()
 	player_node = null
 	world_npcs.clear(); world_portals.clear(); world_dbs.clear(); world_treasures.clear(); world_landmarks.clear(); world_solid_zones.clear(); world_anim_items.clear()
+	world_story_objs.clear(); world_stealth_patrols.clear(); world_escort_node = null; world_escort_cfg = {}; world_escort_wp_idx = 0
 	follower_nodes.clear(); leader_trail.clear()
-	nearby_npc = null; nearby_portal = null
+	nearby_npc = null; nearby_portal = null; nearby_story_obj = null
 
 	world_lbl.text = loc["name"].to_upper()
 	world_water_y = float(loc.get("water_y", -1.2))
 	world_bound_x = float(loc.get("bx", 42.0))
 	world_bound_z = float(loc.get("bz", 42.0))
-	minimap.world_scale = 1.65 if loc_id == "LOC_NAR_KONOHA" else 2.4
+	minimap.world_scale = 1.65 if loc_id in ["LOC_NAR_KONOHA", "LOC_OP_ENIES", "LOC_NAR_SUNA", "LOC_DB_CELL_ARENA"] else 2.4
 
 	var smat := world_env.environment.sky.sky_material as ProceduralSkyMaterial
 	smat.sky_top_color = loc.get("sky_top", Color(0.18, 0.54, 0.96))
@@ -1219,6 +1351,7 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 		WorldBuilder.add_label(pnode, Vector3(0, 5.1, 0), "PORTAL: " + p["label"], Color.WHITE, 46)
 		world_portals.append({"data": p, "node": pnode})
 
+	_spawn_story_world_entities(loc_id)
 	var safe_spawn := _resolve_safe_spawn(spawn_pos)
 	current_spawn_pos = safe_spawn
 	_spawn_party_in_world(safe_spawn)
@@ -1375,6 +1508,10 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	clock += delta
+	if gs != null and gs.story != null:
+		gs.story.tick_active_playtime(delta, mode in ["EXPLORE", "CUTSCENE", "COMBAT"])
+	if stealth_alert_cd > 0.0:
+		stealth_alert_cd = maxf(0.0, stealth_alert_cd - delta)
 	if banner_timer > 0.0:
 		banner_timer -= delta
 		if banner_timer <= 0.0: banner_panel.visible = false
@@ -1526,15 +1663,27 @@ func _process(delta: float) -> void:
 			if is_instance_valid(db_item["node"]) and player_node.position.distance_to(db_item["node"].position) < 2.8:
 				_collect_dragon_ball(i)
 
+		# Story Expansion: Stealth Patrols, Escort Ally & Proximity Objectives
+		_tick_story_world(delta)
+
 		# Proximity Interactions
-		nearby_npc = null; nearby_portal = null
-		for n in world_npcs:
-			if player_node.position.distance_to(n["node"].position) < 4.5: nearby_npc = n["data"]; break
-		if nearby_npc == null:
+		nearby_story_obj = null; nearby_npc = null; nearby_portal = null
+		for sobj in world_story_objs:
+			var snode = sobj.get("node")
+			if is_instance_valid(snode) and player_node.position.distance_to(snode.position) < 4.6:
+				nearby_story_obj = sobj
+				break
+		if nearby_story_obj == null:
+			for n in world_npcs:
+				if player_node.position.distance_to(n["node"].position) < 4.5: nearby_npc = n["data"]; break
+		if nearby_story_obj == null and nearby_npc == null:
 			for p in world_portals:
 				if player_node.position.distance_to(p["node"].position) < 4.5: nearby_portal = p["data"]; break
 
-		if nearby_npc != null:
+		if nearby_story_obj != null:
+			action_btn.text = str(nearby_story_obj.get("prompt", "INTERACT"))
+			action_btn.visible = true
+		elif nearby_npc != null:
 			action_btn.text = ("PLAY: " if nearby_npc["type"] != "QUEST" else "TALK: ") + nearby_npc["name"]
 			action_btn.visible = true
 		elif nearby_portal != null:
@@ -1585,6 +1734,9 @@ func _process(delta: float) -> void:
 					_animate_rig(e["node"], clock + 0.9, ov == "run", ov)
 
 func _on_action_pressed() -> void:
+	if nearby_story_obj != null:
+		_interact_story_obj(nearby_story_obj)
+		return
 	if nearby_npc != null:
 		if nearby_npc["type"] != "QUEST":
 			_start_minigame(nearby_npc["type"]); return
@@ -1982,6 +2134,25 @@ func _finish_combat(won: bool) -> void:
 	var outro_lines: Array = []
 	var outro_bg := "res://art/cutscene_nexus.jpg"
 
+	if won and not active_story_combat_obj.is_empty():
+		var sc_obj := active_story_combat_obj.duplicate(true)
+		active_story_combat_obj.clear()
+		active_quest = null
+		var mid: String = str(sc_obj.get("mission_id", ""))
+		var oid: String = str(sc_obj.get("obj_id", ""))
+		if mid != "" and oid != "" and gs.story != null:
+			var res := gs.story.complete_objective(mid, oid)
+			gs.save_game()
+			if bool(res.get("mission_ready_to_finish", false)):
+				_complete_story_mission_flow()
+				return
+		_set_mode("EXPLORE")
+		var ppos2 := player_node.position if player_node else Vector3(0, 1.2, 10)
+		_load_location(gs.current_location, ppos2)
+		_show_banner("Objective cleared! Continue your story mission!", 4.5)
+		return
+	active_story_combat_obj.clear()
+
 	if won and active_quest != null:
 		outro_lines = active_quest.get("outro_lines", [])
 		outro_bg = active_quest.get("bg", "res://art/cutscene_nexus.jpg")
@@ -2011,3 +2182,223 @@ func _finish_combat(won: bool) -> void:
 	else:
 		active_quest = null
 		resume_explore.call()
+
+# ================= STORY EXPANSION 3D WORLD & MISSION ENGINE =================
+func _spawn_story_world_entities(loc_id: String) -> void:
+	if gs == null or gs.story == null:
+		return
+	var act := gs.story.get_active_mission()
+	# 1. Spawn available Story Mission Givers in this location (when no mission is active, or for optional side missions)
+	for m in gs.story.missions:
+		if str(m["location"]) != loc_id:
+			continue
+		var mid: String = m["id"]
+		if not gs.story.is_mission_available(mid):
+			continue
+		if not act.is_empty() and str(act["id"]) == mid:
+			continue
+		var gnode := _load_glb(_resolve_model_path(str(m.get("giver_model", "hero_kakashi"))), true)
+		gnode.position = m["giver_pos"] + Vector3(0, 1.4, 0)
+		world_root.add_child(gnode)
+		_snap_to_ground(gnode, 1.2, 3.0)
+		var col := Color(0.28, 0.92, 1.0) if not bool(m.get("optional", false)) else Color(1.0, 0.78, 0.22)
+		var mk := WorldBuilder.add_sphere(gnode, Vector3(0, 2.75, 0), 0.28, col, true)
+		WorldBuilder.add_label(gnode, Vector3(0, 3.35, 0), "[STORY] " + str(m["title"]), col.lightened(0.2), 42)
+		world_anim_items.append({"node": mk, "base_y": 2.75})
+		world_story_objs.append({"kind": "STORY_GIVER", "mission_id": mid, "node": gnode, "prompt": "STORY: " + str(m["title"])})
+
+	# 2. If active mission belongs to this location, spawn its remaining 3D objectives, stealth patrols, escort & optional bonus
+	if act.is_empty() or str(act["location"]) != loc_id:
+		return
+	var amid: String = act["id"]
+	for obj in gs.story.get_remaining_objectives(amid):
+		var okind: String = str(obj["kind"])
+		var onode: Node3D
+		if okind == "TALK":
+			onode = _load_glb(_resolve_model_path(str(obj.get("model", "hero_naruto"))), true)
+			onode.position = obj["pos"] + Vector3(0, 1.4, 0)
+		else:
+			onode = Node3D.new()
+			onode.position = obj["pos"] + Vector3(0, 0.6, 0)
+		world_root.add_child(onode)
+		_snap_to_ground(onode, 1.2, 3.0)
+		var ocol: Color = obj.get("color", Color(0.96, 0.34, 0.28) if okind in ["COMBAT", "BOSS"] else Color(0.32, 0.94, 1.0))
+		var orb := WorldBuilder.add_sphere(onode, Vector3(0, 1.4 if okind != "TALK" else 2.6, 0), 0.36, ocol, true)
+		WorldBuilder.add_cyl(onode, Vector3(0, 2.4, 0), 0.14, 4.2, ocol, true)
+		WorldBuilder.add_label(onode, Vector3(0, 3.4, 0), "★ " + str(obj["label"]), ocol.lightened(0.25), 40)
+		world_anim_items.append({"node": orb, "base_y": 1.4 if okind != "TALK" else 2.6})
+		world_story_objs.append({"kind": "OBJECTIVE", "mission_id": amid, "obj": obj, "node": onode, "prompt": okind + ": " + str(obj["label"])})
+
+	# Optional bonus objective in this mission
+	if act.has("optional_obj"):
+		var oo: Dictionary = act["optional_obj"]
+		if not gs.story.optional_done.has(str(oo["id"])):
+			var oon := Node3D.new(); oon.position = oo["pos"] + Vector3(0, 0.5, 0)
+			world_root.add_child(oon); _snap_to_ground(oon, 1.2, 3.0)
+			var box := WorldBuilder.add_box(oon, Vector3(0, 0.6, 0), Vector3(0.9, 0.9, 0.9), Color(1.0, 0.86, 0.22), true)
+			WorldBuilder.add_label(oon, Vector3(0, 2.0, 0), "✦ " + str(oo["label"]), Color(1.0, 0.92, 0.42), 36)
+			world_anim_items.append({"node": box, "base_y": 0.6})
+			world_story_objs.append({"kind": "OPTIONAL", "mission_id": amid, "obj": oo, "node": oon, "prompt": "BONUS: " + str(oo["label"])})
+
+	# Stealth patrolling guards with visible red vision cones
+	for pat in act.get("stealth_patrols", []):
+		var gnd := _load_glb(_resolve_model_path(str(pat.get("model", "hero_kakashi"))), true)
+		gnd.position = pat["p1"] + Vector3(0, 1.2, 0)
+		world_root.add_child(gnd); _snap_to_ground(gnd, 1.2, 3.0)
+		WorldBuilder.add_cyl(gnd, Vector3(0, 0.12, 3.2), 2.4, 0.14, Color(0.96, 0.14, 0.18, 0.55), true)
+		WorldBuilder.add_label(gnd, Vector3(0, 3.0, 0), "👁 PATROL GUARD", Color(1.0, 0.36, 0.36), 36)
+		world_stealth_patrols.append({"cfg": pat, "node": gnd, "dir": 1.0, "t": 0.0})
+
+	# Escort ally
+	if act.has("escort"):
+		world_escort_cfg = act["escort"]
+		world_escort_wp_idx = 0
+		world_escort_node = _load_glb(_resolve_model_path(str(world_escort_cfg.get("model", "hero_luffy"))), true)
+		world_escort_node.position = world_escort_cfg["start"] + Vector3(0, 1.2, 0)
+		world_root.add_child(world_escort_node); _snap_to_ground(world_escort_node, 1.2, 3.0)
+		WorldBuilder.add_label(world_escort_node, Vector3(0, 3.1, 0), "🛡 ESCORT: " + str(world_escort_cfg["name"]), Color(0.32, 0.98, 0.68), 40)
+
+func _tick_story_world(delta: float) -> void:
+	if player_node == null or not is_instance_valid(player_node):
+		return
+	# Stealth patrols
+	for p in world_stealth_patrols:
+		var raw_gnd = p.get("node")
+		if not is_instance_valid(raw_gnd) or not (raw_gnd is Node3D): continue
+		var gnd: Node3D = raw_gnd
+		var cfg: Dictionary = p["cfg"]
+		var p1: Vector3 = cfg["p1"]; var p2: Vector3 = cfg["p2"]
+		var seg_len := maxf(1.0, p1.distance_to(p2))
+		p["t"] = clampf(float(p["t"]) + float(p["dir"]) * (float(cfg.get("speed", 3.2)) / seg_len) * delta, 0.0, 1.0)
+		if float(p["t"]) >= 1.0: p["dir"] = -1.0
+		elif float(p["t"]) <= 0.0: p["dir"] = 1.0
+		var prev: Vector3 = gnd.position
+		var nxt: Vector3 = p1.lerp(p2, float(p["t"]))
+		gnd.position.x = nxt.x; gnd.position.z = nxt.z
+		_snap_to_ground(gnd, 1.0, 2.4)
+		var mv := Vector3(gnd.position.x - prev.x, 0, gnd.position.z - prev.z)
+		if mv.length() > 0.005:
+			gnd.rotation.y = atan2(mv.x, mv.z)
+		_animate_rig(gnd, clock, true, "walk")
+		# Vision cone check
+		if stealth_alert_cd <= 0.0 and mode == "EXPLORE":
+			var to_p: Vector3 = player_node.position - gnd.position
+			to_p.y = 0.0
+			var dist: float = to_p.length()
+			if dist < float(cfg.get("vision", 8.0)):
+				var fwd := Vector3(sin(gnd.rotation.y), 0, cos(gnd.rotation.y))
+				if dist < 2.2 or fwd.dot(to_p.normalized()) > 0.55:
+					stealth_alert_cd = 6.0
+					_show_banner("SPOTTED BY PATROL GUARD! Defeat the ambush!", 3.2)
+					_start_combat({"id": "STEALTH_AMBUSH", "title": "Stealth Ambush!", "enemies": cfg.get("enemies", ["EN_CP9_SENTRY"]), "xp": 120, "recruits": [], "bg": "res://art/cutscene_nexus.jpg"})
+					return
+
+	# Escort ally follows waypoints while player stays near (< 11.5m)
+	if world_escort_node != null and is_instance_valid(world_escort_node) and not world_escort_cfg.is_empty():
+		var wps: Array = world_escort_cfg.get("waypoints", [])
+		if world_escort_wp_idx < wps.size():
+			var wp: Vector3 = wps[world_escort_wp_idx]
+			var pdist := player_node.position.distance_to(world_escort_node.position)
+			var diff := Vector3(wp.x - world_escort_node.position.x, 0, wp.z - world_escort_node.position.z)
+			if pdist < 11.5 and diff.length() > 1.2:
+				var step := diff.normalized() * minf(diff.length(), 6.2 * delta)
+				world_escort_node.position.x += step.x
+				world_escort_node.position.z += step.z
+				_snap_to_ground(world_escort_node, 1.0, 2.4)
+				world_escort_node.rotation.y = lerp_angle(world_escort_node.rotation.y, atan2(diff.x, diff.z), delta * 8.0)
+				_animate_rig(world_escort_node, clock, true, "walk")
+			else:
+				_animate_rig(world_escort_node, clock, false, "idle")
+				if diff.length() <= 1.2:
+					world_escort_wp_idx += 1
+
+func _interact_story_obj(sobj: Dictionary) -> void:
+	if gs == null or gs.story == null:
+		return
+	var kind: String = str(sobj.get("kind", ""))
+	if kind == "STORY_GIVER":
+		var mid: String = str(sobj["mission_id"])
+		var m: Dictionary = gs.story.missions_by_id.get(mid, {})
+		if m.is_empty(): return
+		gs.story.start_mission(mid)
+		gs.save_game()
+		var bg: String = str(m.get("bg", "res://art/cutscene_nexus.jpg"))
+		_play_cutscene(bg, m.get("intro_lines", []), func():
+			_set_mode("EXPLORE")
+			var ppos := player_node.position if player_node else Vector3(0, 1.2, 10)
+			_load_location(gs.current_location, ppos)
+			_show_banner("MISSION STARTED: " + str(m["title"]), 4.2)
+		)
+	elif kind == "OPTIONAL":
+		var oo: Dictionary = sobj["obj"]
+		if gs.story.complete_optional_objective(str(oo["id"])):
+			var bx := int(oo.get("xp_bonus", 100))
+			for cid in gs.party: gs.grant_xp(cid, bx)
+			gs.save_game()
+			audio.play_sfx("levelup")
+			_show_banner("BONUS DISCOVERY: %s (+%d XP!)" % [str(oo["label"]), bx], 4.2)
+			var ppos := player_node.position if player_node else Vector3(0, 1.2, 10)
+			_load_location(gs.current_location, ppos)
+	elif kind == "OBJECTIVE":
+		var mid: String = str(sobj["mission_id"])
+		var obj: Dictionary = sobj["obj"]
+		var okind: String = str(obj["kind"])
+		var oid: String = str(obj["id"])
+		var m: Dictionary = gs.story.missions_by_id.get(mid, {})
+		var bg: String = str(m.get("bg", "res://art/cutscene_nexus.jpg"))
+		if okind in ["COMBAT", "BOSS"]:
+			active_story_combat_obj = {"mission_id": mid, "obj_id": oid}
+			_start_combat({"id": mid + "_" + oid, "title": str(obj["label"]), "enemies": obj.get("enemies", ["EN_RIFT_MERC"]), "xp": 140, "recruits": [], "bg": bg})
+			return
+		var res := gs.story.complete_objective(mid, oid)
+		if not bool(res.get("ok", false)):
+			_show_banner(str(res.get("reason", "Cannot complete objective yet!")), 3.4)
+			return
+		gs.save_game()
+		audio.play_sfx("portal" if okind == "PUZZLE" else "levelup")
+		var finish_step := func():
+			if bool(res.get("mission_ready_to_finish", false)):
+				_complete_story_mission_flow()
+			else:
+				_set_mode("EXPLORE")
+				var ppos := player_node.position if player_node else Vector3(0, 1.2, 10)
+				_load_location(gs.current_location, ppos)
+				_show_banner("Objective complete! (%d remaining)" % int(res.get("remaining", 0)), 3.5)
+		if okind == "TALK" and obj.has("dialogue"):
+			_play_cutscene(bg, obj["dialogue"], finish_step)
+		else:
+			finish_step.call()
+
+func _complete_story_mission_flow() -> void:
+	var m := gs.story.finish_active_mission()
+	if m.is_empty():
+		return
+	var msgs: Array = ["STORY COMPLETE: " + str(m["title"])]
+	var xp_reward := int(m.get("xp", 250))
+	for cid in gs.party:
+		var lv_res := gs.grant_xp(cid, xp_reward)
+		if bool(lv_res.get("leveled_up", false)):
+			audio.play_sfx("levelup")
+			msgs.append("%s Lv.%d!" % [gs.chars_by_id[cid]["name"], lv_res["new_lv"]])
+	for rcid in m.get("recruits", []):
+		if gs.recruit_character(str(rcid)):
+			msgs.append("EARNED RECRUIT: %s!" % gs.chars_by_id[rcid]["name"])
+	gs.save_game()
+	var summary := " | ".join(msgs)
+	var bg: String = str(m.get("bg", "res://art/cutscene_nexus.jpg"))
+	var resume := func():
+		_set_mode("EXPLORE")
+		var ppos := player_node.position if player_node else Vector3(0, 1.2, 10)
+		_load_location(gs.current_location, ppos)
+		_show_banner(summary, 5.5)
+	var play_outro := func():
+		var ol: Array = m.get("outro_lines", [])
+		if not ol.is_empty():
+			_play_cutscene(bg, ol, resume)
+		else:
+			resume.call()
+	if m.has("choice"):
+		_play_dialogue_choice(bg, m["choice"], play_outro)
+	else:
+		play_outro.call()
+

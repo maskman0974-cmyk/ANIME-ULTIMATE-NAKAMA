@@ -19,6 +19,7 @@ var attacks_by_id: Dictionary = {}
 var enemies_by_id: Dictionary = {}
 var locations_by_id: Dictionary = {}
 var quests_list: Array = []
+var story: StoryManager = null
 
 # Runtime persistent player progress
 var current_location: String = "LOC_NEXUS"
@@ -74,6 +75,9 @@ func cycle_battle_speed() -> float:
 func _init() -> void:
 	attacks_by_id = GameDB.get_attacks()
 	enemies_by_id = GameDB.get_enemies()
+	story = StoryManager.new()
+	for eid in story.expansion_enemies.keys():
+		enemies_by_id[eid] = story.expansion_enemies[eid]
 	locations_by_id = GameDB.get_locations()
 	quests_list = GameDB.get_quests()
 	for c in GameDB.get_characters():
@@ -94,6 +98,8 @@ func reset_new_game() -> void:
 	bonus_hp = 0
 	bonus_atk = 0
 	shenron_wished = false
+	if story != null:
+		story.reset()
 	char_runtime.clear()
 	for cid in chars_by_id.keys():
 		var def: Dictionary = chars_by_id[cid]
@@ -266,7 +272,8 @@ func to_save_dict() -> Dictionary:
 		"bonus_hp": bonus_hp,
 		"bonus_atk": bonus_atk,
 		"shenron_wished": shenron_wished,
-		"settings": settings
+		"settings": settings,
+		"story_expansion": story.to_dict() if story != null else {}
 	}
 
 func save_game(path := SAVE_PATH) -> bool:
@@ -348,6 +355,10 @@ func _try_load_v2(path: String) -> bool:
 	if st is Dictionary:
 		for k in st.keys(): settings[k] = st[k]
 	settings["battle_speed"] = sanitize_battle_speed(float(settings.get("battle_speed", DEFAULT_BATTLE_SPEED)))
+	if story != null:
+		var se = parsed.get("story_expansion", {})
+		if se is Dictionary:
+			story.from_dict(se)
 	return true
 
 func _try_migrate_v10() -> bool:
