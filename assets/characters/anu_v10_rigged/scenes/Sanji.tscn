@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/Sanji.glb" id="1_model"]
 
 [node name="Sanji" type="Node3D"]
-metadata/anu_character_pack = "v10.0_rigged"
+metadata/anu_character_pack = "v11.0_anime_rigged"
 metadata/rigged = true
 metadata/animation_mode = "skeleton_animation_player"
 metadata/signature_animation = "sig_kick_combo"
