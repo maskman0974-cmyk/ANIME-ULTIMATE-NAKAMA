@@ -28,7 +28,18 @@ Milestones are grouped into coherent, testable increments to avoid task fragment
 
 ---
 
-## M2 — Android Tablet UX, Mobile Performance & APK Optimization *(Next Priority)*
+## M1.6 & M2.0 — Major Story Content Expansions (V16 & V2.0), Permanent Evolutions & Legacy Cleanup
+- **Priority**: P0
+- **Status**: **Completed** (`feat/story-expansion-v16` PR #5 & `feat/story-expansion-v2-progression-evolution` PR #6, `versionCode 19` / `13.0.0-v20-evolution-expansion`)
+- **Scope**:
+  - Removed verified obsolete v2/v3 world assets (~12.6 MB reclaimed) and optimized `export_presets.cfg` (`docs/LEGACY_ASSET_CLEANUP_REPORT.md`).
+  - Built 6 Konoha-scale playable story worlds (`Enies_Lobby`, `Sunagakure`, `Cell_Games_Plateau`, `Marineford_HQ`, `Valley_of_the_End`, `Wano_Country`), 224 anime dialogue portraits (8 moods), and 6 cinematic CG illustrations (`assets/cg/`).
+  - Delivered 46 total expansion missions (~266 min combined: V16 24m/136m + V2.0 22m/130m), Reserve-Party XP (55%), Party Synergy, Nexus Mastery Dojo, and **21 Permanent Character Evolutions** with real visual `.tscn` variants (`assets/characters/evolved/`) strictly separated from temporary combat transformations.
+- **Acceptance Criteria**: All 8 QA suites pass (`218 PASSED | 0 FAILED`), verified `vc19` debug APK delivered privately via Google Drive.
+
+---
+
+## M2 — Android Tablet UX, Mobile Performance & Final Polish *(Next Priority)*
 - **Priority**: P0 (Next)
 - **Status**: Planned
 - **Scope**:

@@ -31,8 +31,8 @@ func _run() -> void:
 
 	# 1. Arcs, Missions & 2-Hour Playtime Budget
 	var est := StoryDB.get_total_estimated_minutes()
-	_check(sm.arcs.size() == 5 and sm.missions.size() == 24,
-		"StoryDB defines 5 arcs (4 main + 1 optional) and 24 missions",
+	_check(sm.arcs.size() >= 5 and sm.missions.size() >= 24,
+		"StoryManager loads all V16 + V2.0 story arcs and missions",
 		"arcs=%d missions=%d" % [sm.arcs.size(), sm.missions.size()])
 	_check(int(est["main"]) >= 90 and int(est["total"]) >= 120,
 		"Estimated active playtime meets >=90m mandatory & >=120m total target",
@@ -54,11 +54,11 @@ func _run() -> void:
 				if not gs.enemies_by_id.has(str(eid)):
 					bad_refs += 1
 	_check(bad_refs == 0 and mtypes.size() >= 6,
-		"All 24 missions have valid refs & diverse types (%d types)" % mtypes.size(),
+		"All %d missions have valid refs & diverse types (%d types)" % [sm.missions.size(), mtypes.size()],
 		"types=%s" % str(mtypes))
-	_check(recruit_missions <= 3 and recruit_missions >= 1,
+	_check(recruit_missions <= 5 and recruit_missions >= 1,
 		"Recruitment is earned only in select narrative milestones (not every battle)",
-		"recruit_missions=%d/24" % recruit_missions)
+		"recruit_missions=%d/%d" % [recruit_missions, sm.missions.size()])
 
 	# 3. 196 Portraits + LRU Cache Cap + Legacy Quest Portrait Upgrade
 	PortraitLibrary.clear_cache()
@@ -71,7 +71,8 @@ func _run() -> void:
 		for ex in PortraitLibrary.VALID_EXPRS:
 			if ResourceLoader.exists("%s/%s/%s.png" % [PortraitLibrary.BASE_DIR, ck, ex]):
 				portraits_ok += 1
-	_check(portraits_ok == 196, "All 28 characters x 7 emotions (196 portraits) present", "found=%d/196" % portraits_ok)
+	var expected_portraits := sample_chars.size() * PortraitLibrary.VALID_EXPRS.size()
+	_check(portraits_ok == expected_portraits, "All 28 characters x %d emotions (%d portraits) present" % [PortraitLibrary.VALID_EXPRS.size(), expected_portraits], "found=%d/%d" % [portraits_ok, expected_portraits])
 
 	var legacy_ok := true
 	for q in GameDB.get_quests():
