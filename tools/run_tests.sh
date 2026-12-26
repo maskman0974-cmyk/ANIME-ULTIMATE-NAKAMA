@@ -98,6 +98,9 @@ case "$cmd" in
   cinematic)
     run_suite "scripts/tests/verify_cinematic_battle_and_speed.gd"
     ;;
+  story)
+    run_suite "scripts/tests/verify_story_expansion.gd"
+    ;;
   all)
     run_suite "scripts/tests/verify_v12_evolution.gd"
     run_suite "scripts/tests/verify_character_production.gd"
@@ -105,6 +108,7 @@ case "$cmd" in
     run_suite "scripts/tests/verify_v7_full_qa.gd"
     run_suite "scripts/tests/verify_gameplay_fixes.gd"
     run_suite "scripts/tests/verify_cinematic_battle_and_speed.gd"
+    run_suite "scripts/tests/verify_story_expansion.gd"
     ;;
   script)
     if [ $# -lt 2 ]; then

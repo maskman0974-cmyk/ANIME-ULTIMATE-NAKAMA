@@ -6,54 +6,24 @@ Update this file at the end of every milestone or session. Next sessions should 
 
 ## Current State
 - **Last Updated**: 2026-12-26
-- **Primary Branch**: `dev/anu-main` (protected checkpoints: `checkpoint/pre-character-production-v14` @ `845b5df`, `checkpoint/pre-gameplay-repair-vc16` @ `af1666d`)
-- **Active Feature Branch**: `feat/gameplay-repair-cinematic-battle` (PR targeting `dev/anu-main`, not auto-merged)
+- **Primary Branch**: `dev/anu-main` (protected checkpoints: `checkpoint/pre-character-production-v14` @ `845b5df`, `checkpoint/pre-gameplay-repair-vc16` @ `af1666d`, `checkpoint/pre-story-expansion-vc17` @ `b8d35f5`)
+- **Active Feature Branch**: `feat/story-expansion-v16` (PR targeting `dev/anu-main`, not auto-merged)
 - **Engine**: Godot `4.3.stable.official.77dcf97d8` (`GL Compatibility`), Blender `4.0.2` installed in cloud VM
-- **App Version (`export_presets.cfg`)**: `versionName = 11.0.0-v15-gameplay-cinematic`, `versionCode = 17`, `com.anu.game`
+- **App Version (`export_presets.cfg`)**: `versionName = 12.0.0-v16-story-expansion`, `versionCode = 18`, `com.anu.game`
 
-## Completed Work (Multi-Agent Handover Summary)
-
-### Completed by Previous Gemini Agent (Preserved & Independently Re-Verified)
-1. **Phase 1 — Critical Gameplay Bug Fixes & 23-Map Audit**:
-   - Fixed New Game initial spawn freeze (`_start_new_game`, `_close_all_modals`, `_reset_input_state`, `_resolve_safe_spawn`, `_snap_explore_camera` in `scripts/main.gd`).
-   - Fixed permanent movement lock after collecting items (untyped `is_instance_valid` guard in `world_anim_items` loop, `MOUSE_FILTER_IGNORE` on banner HUD, modal touch-release unlock).
-   - Fixed Konoha stair traversal (`_probe_ground` & `_can_step_to` rewrite with `0.95m` step tolerance and elevated horizontal wall ray).
-   - Fixed Baratie sea spawn & ship boarding (`tools/fix_v7_world_navigation.gd` → added `BaratieBoardingAccess` pier/gangplank/deck bridge, dry `PlayerSpawn`, rebaked NavMesh to 181 polygons, raised `water_y=0.05`, relocated pier portals) plus Foosha spawn & interactable coordinates across `GameDB`.
-   - Authored `scripts/tests/verify_gameplay_fixes.gd` (13 checks).
-2. **Phase 2 — Character Visual Fidelity Upgrade (v11)**:
-   - Built `tools/build_anime_characters_v11.py` (`--paint-only` + Blender sculpt/rig/animate) using `models/hero_zoro.glb` as benchmark; rebuilt all 16 characters in `assets/characters/anu_v10_rigged/` (`2,860–3,396` tris, `31–38` bones, `9` blend shapes, `17` clips, painted canonical face/outfit PNGs, Nami's Clima-Tact, Piccolo's antennae) while keeping `assets/characters/anu_v9/` untouched.
-3. **Phase 3 (Partial) — Cinematic Battle Foundations**:
-   - Added Battle Speed API (`0.75x` Slow default, `1.0x`, `1.25x`, `1.5x`) in `scripts/core/game_state.gd`.
-   - Created `scripts/combat/combat_cinematic.gd` (9-tier profile system) and upgraded `scripts/combat/combat_camera.gd` & `scripts/fx_overlay.gd` (manga cut-in banners, clip avoidance, aspect FOV, speed scale).
-
-### Completed by Handover Agent
-1. **Phase 3 (Completion) — Full Combat Synchronization & Settings UI**:
-   - Wired Battle Speed scaling (`_tw(host)` / `set_speed_scale`) into `scripts/combat/combat_vfx.gd`, `scripts/combat/combat_sequencer.gd` (freed-node guards, tiered intro cameras, basic-attack cut skipping, anticipation/impact holds, enemy reaction shot, transformation manga cut-in), and `scripts/main.gd` (4-button Battle Speed selector in Settings, synchronized combat start/turns/transform/end).
-   - Tightened `CombatCinematic.classify_tier()` `ULTIMATE` threshold (`power >= 2.70` or `sp >= 50`) for better pacing and 8 active attack tiers.
-   - Fixed `CombatCamera` off-tree guards, exit FOV restoration (`60.0°`), speed clamp upper bound (`4.0` for deterministic fast headless tests), transformation test 4x speed alignment, and re-based the v11 surface budget check (`<= 14`, below Zoro's `18`).
-2. **Phases 4–6 — QA, Documentation, PR & Android Debug APK (`vc17`)**:
-   - Added `scripts/tests/verify_cinematic_battle_and_speed.gd` (13 checks) and registered `gameplay` & `cinematic` suites in `tools/run_tests.sh` (6 suites total).
-   - Inspected all 4 Blender final visual sheets (`final_sheet_1_op1.png` .. `final_sheet_4_dbz2.png`).
-   - Authored `docs/GAMEPLAY_BUGFIX_REPORT.md`, `docs/CHARACTER_VISUAL_QUALITY_REPORT.md`, `docs/CINEMATIC_BATTLE_DESIGN.md`; updated `docs/MASTER_CONTEXT.md`, `docs/BACKLOG.md`, `README.md`, `export_presets.cfg` (`vc17`), and this handoff.
-   - Executed full 6-suite regression gate (`./tools/run_tests.sh all`), pushed branch, opened PR against `dev/anu-main`, and built/verified/uploaded debug APK `vc17` (+ stored `.zip`) privately to Google Drive `ANU_Builds`.
-
-## Changed Files (Key Paths)
-- Gameplay & Worlds: `scripts/main.gd`, `scripts/core/game_db.gd`, `anu_worlds_v7/scenes/Baratie_Floating_Restaurant.tscn`, `anu_worlds_v7/scenes/Foosha_Village.tscn`, `tools/fix_v7_world_navigation.gd`
-- Characters (v11): `tools/build_anime_characters_v11.py`, `assets/characters/anu_v10_rigged/*.glb`, `assets/characters/anu_v10_rigged/*_{face,outfit,law_hat}.png(.import)`, `assets/characters/anu_v10_rigged/scenes/*.tscn`, `assets/characters/anu_v10_rigged/production_metrics.json`
-- Cinematic Battle & Speed: `scripts/core/game_state.gd`, `scripts/combat/combat_cinematic.gd`, `scripts/combat/combat_camera.gd`, `scripts/combat/combat_sequencer.gd`, `scripts/combat/combat_vfx.gd`, `scripts/fx_overlay.gd`
-- QA & Config: `scripts/tests/verify_gameplay_fixes.gd`, `scripts/tests/verify_cinematic_battle_and_speed.gd`, `scripts/tests/verify_character_combat_integration.gd`, `tools/run_tests.sh`, `export_presets.cfg`
-- Docs: `docs/GAMEPLAY_BUGFIX_REPORT.md`, `docs/CHARACTER_VISUAL_QUALITY_REPORT.md`, `docs/CINEMATIC_BATTLE_DESIGN.md`, `docs/MASTER_CONTEXT.md`, `docs/BACKLOG.md`, `docs/SESSION_HANDOFF.md`, `README.md`
-
-## Tests Executed & Results (Final Gate)
-- `./tools/run_tests.sh core`: **16 PASSED | 0 FAILED**
-- `./tools/run_tests.sh chars`: **97 PASSED | 0 FAILED**
-- `./tools/run_tests.sh combat`: **15 PASSED | 0 FAILED**
-- `./tools/run_tests.sh worlds`: **43 PASSED | 0 FAILED**
-- `./tools/run_tests.sh gameplay`: **13 PASSED | 0 FAILED**
-- `./tools/run_tests.sh cinematic`: **13 PASSED | 0 FAILED**
-- **Total Canonical Regression (`./tools/run_tests.sh all`)**: **197 PASSED | 0 FAILED**
+## Completed Work (v16 Major Story Content Expansion)
+1. **Three New Konoha-Scale Playable Maps (`assets/worlds/anu_story_maps/`)**:
+   - Built `Enies_Lobby` (`688` NavMesh polys, 2,364 tris), `Sunagakure` (`987` NavMesh polys, 3,508 tris), and `Cell_Games_Plateau` (`749` NavMesh polys, 2,310 tris) via `tools/build_story_maps_v16.py` + `tools/build_story_map_scenes.gd` (`172m × 172m`, tiled `512×512` PNGs, 4 borders, `58m` shadow distance, static trimesh collision). Wired into `LOC_OP_ENIES`, `LOC_NAR_SUNA`, and `LOC_DB_CELL_ARENA` while keeping `LOC_NAR_KONOHA` and all 8 v7 worlds untouched (`locs.size() == 23`).
+2. **196 Anime Dialogue Portraits & Dialogue System Upgrade**:
+   - Generated 28 characters × 7 expressions (`neutral`, `happy`, `angry`, `surprised`, `serious`, `worried`, `determined`) via `tools/generate_anime_portraits.py` (`assets/portraits/`).
+   - Built `scripts/story/portrait_library.gd` (lazy-loaded 16-texture LRU cache) and upgraded `scripts/main.gd` cutscene panel with portrait frame, mood badge, and interactive branching dialogue choices (`_play_dialogue_choice`). All 15 legacy quests also receive automatic portrait & emotion resolution.
+3. **24 Playable Story Missions (~136 min Estimated Active Gameplay)**:
+   - Built `scripts/story/story_db.gd` & `scripts/story/story_manager.gd`: 4 connected main story arcs (18 missions, ~104 min) + 6 optional side/secret-boss missions (~32 min), 14 new expansion enemies/rivals/multi-phase bosses, earned-only recruitment (`CHAR_GAARA`, `CHAR_VEGETA`), stealth patrols with vision cones, escort ally runs, ordered puzzles, active engagement playtime tracking (`⏱ MM:SS`), and Save v2 backward-compatible persistence.
+4. **Full 7-Suite Regression QA, Docs, PR & Android Debug APK (`vc18`)**:
+   - Added `scripts/tests/verify_story_expansion.gd` (`./tools/run_tests.sh story`) and passed full 7-suite regression (`./tools/run_tests.sh all`).
+   - Authored `docs/STORY_EXPANSION_CONTENT_REPORT.md` and updated `docs/MASTER_CONTEXT.md`, `README.md`, `export_presets.cfg` (`vc18`), and this handoff.
 
 ## Next Steps
-1. Review PR on `feat/gameplay-repair-cinematic-battle` targeting `dev/anu-main`.
-2. Install `versionCode 17` (`11.0.0-v15-gameplay-cinematic`) debug APK on your Android tablet and complete the real-device checklist (New Game spawn, item pickups, Konoha stairs, Baratie boarding, v11 character likeness/lighting, Battle Speed `0.75x–1.5x`, manga cut-ins/K.O., FPS).
-3. Proceed to **Milestone M2** (`docs/BACKLOG.md`) once tablet playtest feedback is collected.
+1. Review PR on `feat/story-expansion-v16` targeting `dev/anu-main`.
+2. Install `versionCode 18` (`12.0.0-v16-story-expansion`) debug APK on your Android tablet and play through the Prologue + Arcs I–III + portraits + new maps.
+3. Proceed to **Milestone M2** (`docs/BACKLOG.md`) for APK size optimization (excluding legacy `anu_v2`/`anu_v3` world packs) and tablet UX polish after playtest feedback.
