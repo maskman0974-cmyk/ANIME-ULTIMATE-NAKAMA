@@ -23,12 +23,15 @@ var active_play_sec: float = 0.0            # Active engagement seconds (EXPLORE
 var mission_play_sec: Dictionary = {}       # mission_id -> float seconds spent actively playing
 
 func _init() -> void:
-	arcs = StoryDB.get_arcs()
-	missions = StoryDB.get_missions()
+	arcs = StoryDB.get_arcs() + StoryDBV2.get_v2_arcs()
+	missions = StoryDB.get_missions() + StoryDBV2.get_v2_missions()
 	missions_by_id.clear()
 	for m in missions:
 		missions_by_id[m["id"]] = m
 	expansion_enemies = StoryDB.get_expansion_enemies()
+	var v2e := StoryDBV2.get_v2_enemies()
+	for eid in v2e.keys():
+		expansion_enemies[eid] = v2e[eid]
 
 func reset() -> void:
 	active_mission_id = ""

@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_mp865"]
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/scenes/Gaara.tscn" id="2_fkrtd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_et8xs"]
+transparency = 1
+albedo_color = Color(0.94, 0.78, 0.26, 0.78)
+metallic = 0.2
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.94, 0.78, 0.26, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_rpk8h"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8xsv"]
+transparency = 1
+albedo_color = Color(0.94, 0.78, 0.26, 0.78)
+metallic = 0.2
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.94, 0.78, 0.26, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_mtesl"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60yl7"]
+albedo_color = Color(0.611, 0.507, 0.169, 1)
+metallic = 0.1
+roughness = 0.65
+emission_enabled = true
+emission = Color(0.611, 0.507, 0.169, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_vfgfd"]
+size = Vector3(0.95, 1.08, 0.14)
+
+[node name="CHAR_GAARA_Evolved" type="Node3D"]
+script = ExtResource("1_mp865")
+apply_golden_frieza = false
+metadata/evolved_form = "Fifth Kazekage (Golden Sand Crown)"
+metadata/char_id = "CHAR_GAARA"
+metadata/rigged = true
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_fkrtd")]
+metadata/anu_character_pack = "v11.0_anime_rigged"
+metadata/rigged = true
+metadata/animation_mode = "skeleton_animation_player"
+metadata/signature_animation = "sig_sand_control"
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoOrb_L" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.35, -0.18)
+material_override = SubResource("StandardMaterial3D_et8xs")
+mesh = SubResource("SphereMesh_rpk8h")
+
+[node name="EvoOrb_R" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.35, -0.18)
+material_override = SubResource("StandardMaterial3D_w8xsv")
+mesh = SubResource("SphereMesh_mtesl")
+
+[node name="EvoSovereignCape" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, -0.207912, 0, 0.207912, 0.978148, 0, -0.22, -0.32)
+material_override = SubResource("StandardMaterial3D_60yl7")
+mesh = SubResource("BoxMesh_vfgfd")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)

@@ -798,8 +798,9 @@ func _open_party_manager() -> void:
 	var vb := VBoxContainer.new(); vb.add_theme_constant_override("separation", 8); party_panel.add_child(vb)
 
 	var hdr := HBoxContainer.new(); vb.add_child(hdr)
-	var t := Label.new(); t.text = "PARTY MANAGEMENT (%d/5 Active — %d/21 Recruited | Bonus +%d HP / +%d ATK)" % [gs.party.size(), gs.get_recruited_count(), gs.bonus_hp, gs.bonus_atk]
-	t.add_theme_font_size_override("font_size", 16); t.modulate = Color(0.32, 0.94, 1.0); t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var syn := gs.get_party_synergy()
+	var t := Label.new(); t.text = "PARTY (%d/5 Active | %d/21 Recruited | %s | Reserve XP 55%%)" % [gs.party.size(), gs.get_recruited_count(), str(syn["label"])]
+	t.add_theme_font_size_override("font_size", 14); t.modulate = Color(0.32, 0.94, 1.0); t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(t)
 	hdr.add_child(_make_btn("CLOSE", Color(0.76, 0.22, 0.22), func():
 		party_panel.visible = false
@@ -815,12 +816,14 @@ func _open_party_manager() -> void:
 		var owned := gs.is_recruited(cid)
 		var st := gs.get_char_stats(cid)
 		var idx := gs.party.find(cid)
-		var row := _make_panel(Color(0.10, 0.14, 0.22, 0.95) if owned else Color(0.07, 0.08, 0.12, 0.80), h["color"] if idx >= 0 else Color(0.35, 0.4, 0.5, 0.5))
+		var evo := EvolutionDB.get_evolution_for(cid)
+		var evo_txt := ("★ EVOLVED: " + str(evo.get("evolved_form", ""))) if bool(st.get("evolved", false)) else ("Evolves Lv.%d -> %s" % [int(evo.get("req_lv", 15)), str(evo.get("evolved_form", ""))])
+		var row := _make_panel(Color(0.10, 0.14, 0.22, 0.95) if owned else Color(0.07, 0.08, 0.12, 0.80), Color(1.0, 0.84, 0.24) if bool(st.get("evolved", false)) else (h["color"] if idx >= 0 else Color(0.35, 0.4, 0.5, 0.5)))
 		lst.add_child(row)
 		var hb := HBoxContainer.new(); hb.add_theme_constant_override("separation", 8); row.add_child(hb)
 		var role_txt := " [LEADER]" if idx == 0 else (" [SLOT %d]" % (idx + 1) if idx > 0 else (" [RESERVE]" if owned else " [LOCKED]"))
 		var info := Label.new()
-		info.text = "%s (%s) Lv.%d%s\nHP %d | ATK %d | DEF %d | SPD %d — %s" % [h["name"], h["franchise"], st["level"], role_txt, st["max_hp"], st["atk"], st["def"], st["spd"], ("Ready" if owned else "Unlock: " + h["recruit_hint"])]
+		info.text = "%s (%s) Lv.%d%s — %s\nHP %d | ATK %d | DEF %d | SPD %d — %s" % [h["name"], h["franchise"], st["level"], role_txt, evo_txt, st["max_hp"], st["atk"], st["def"], st["spd"], ("Ready" if owned else "Unlock: " + h["recruit_hint"])]
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL; info.add_theme_font_size_override("font_size", 12)
 		info.modulate = Color.WHITE if owned else Color(0.62, 0.65, 0.72)
 		hb.add_child(info)
@@ -1262,7 +1265,7 @@ func _load_location(loc_id: String, spawn_pos: Vector3) -> void:
 	world_water_y = float(loc.get("water_y", -1.2))
 	world_bound_x = float(loc.get("bx", 42.0))
 	world_bound_z = float(loc.get("bz", 42.0))
-	minimap.world_scale = 1.65 if loc_id in ["LOC_NAR_KONOHA", "LOC_OP_ENIES", "LOC_NAR_SUNA", "LOC_DB_CELL_ARENA"] else 2.4
+	minimap.world_scale = 1.65 if loc_id in ["LOC_NAR_KONOHA", "LOC_OP_ENIES", "LOC_NAR_SUNA", "LOC_DB_CELL_ARENA", "LOC_OP_MARINEFORD", "LOC_NAR_VALLEY", "LOC_OP_WANO"] else 2.4
 
 	var smat := world_env.environment.sky.sky_material as ProceduralSkyMaterial
 	smat.sky_top_color = loc.get("sky_top", Color(0.18, 0.54, 0.96))
@@ -1371,8 +1374,9 @@ func _spawn_party_in_world(pos: Vector3) -> void:
 	follower_nodes.clear(); leader_trail.clear()
 
 	if gs.party.is_empty(): gs.party = ["CHAR_LUFFY"]
-	var ldef: Dictionary = gs.chars_by_id[gs.party[0]]
-	player_node = _load_glb(_resolve_model_path(ldef["model"]), true, Color.WHITE if bool(ldef["has_custom_model"]) else ldef["color"])
+	var lid: String = gs.party[0]
+	var ldef: Dictionary = gs.chars_by_id[lid]
+	player_node = _load_glb(gs.get_character_model_path(lid), true, Color.WHITE if bool(ldef["has_custom_model"]) else ldef["color"])
 	player_node.position = pos; world_root.add_child(player_node)
 	_snap_to_ground(player_node, 1.0, 2.5)
 	vel_y = 0.0; vel_xz = Vector2.ZERO; is_grounded = true
@@ -1383,8 +1387,9 @@ func _spawn_party_in_world(pos: Vector3) -> void:
 
 	# Up to 4 followers in clean V-formation behind the leader!
 	for idx in range(1, gs.party.size()):
-		var fdef: Dictionary = gs.chars_by_id[gs.party[idx]]
-		var fnode := _load_glb(_resolve_model_path(fdef["model"]), true, Color.WHITE if bool(fdef["has_custom_model"]) else fdef["color"])
+		var fid: String = gs.party[idx]
+		var fdef: Dictionary = gs.chars_by_id[fid]
+		var fnode := _load_glb(gs.get_character_model_path(fid), true, Color.WHITE if bool(fdef["has_custom_model"]) else fdef["color"])
 		var side := -1.0 if (idx % 2 == 1) else 1.0
 		var row_d := ceilf(float(idx) * 0.5)
 		fnode.position = base_pos + Vector3(side * 1.45 * row_d, 0, 2.0 * row_d)
@@ -1769,18 +1774,21 @@ func _start_combat(quest: Dictionary) -> void:
 	if combat_cam != null: combat_cam.enter_combat(Vector3.ZERO, spd)
 	_set_mode("COMBAT")
 
-	# Spawn up to 5 Party Heroes!
+	# Spawn up to 5 Party Heroes (with permanent evolved models + party synergy)!
+	var syn_mult: float = float(gs.get_party_synergy().get("mult", 1.0))
 	for i in range(gs.party.size()):
 		var cid: String = gs.party[i]
 		var h: Dictionary = gs.chars_by_id[cid]
 		var st := gs.get_char_stats(cid)
-		var hn := _load_glb(_resolve_model_path(h["model"]), true, Color.WHITE if bool(h["has_custom_model"]) else h["color"])
+		var hn := _load_glb(gs.get_character_model_path(cid), true, Color.WHITE if bool(h["has_custom_model"]) else h["color"])
 		var z_off := (float(i) - float(gs.party.size() - 1) * 0.5) * 2.45
 		hn.position = Vector3(-5.5, 0.0, z_off); hn.rotation.y = PI * 0.5
 		combat_root.add_child(hn)
+		var eff_hp := int(round(float(st["max_hp"]) * syn_mult))
+		var eff_atk := int(round(float(st["atk"]) * syn_mult))
 		party_combat.append({
 			"side": "HERO", "cid": cid, "data": h, "node": hn, "level": st["level"],
-			"hp": st["max_hp"], "max_hp": st["max_hp"], "atk": st["atk"], "def": st["def"], "spd": st["spd"],
+			"hp": eff_hp, "max_hp": eff_hp, "atk": eff_atk, "def": st["def"], "spd": st["spd"],
 			"sp": 50, "guarding": false, "home": hn.position, "home_pos": hn.position, "home_rot_y": PI * 0.5, "tf": null, "aura_node": null
 		})
 
@@ -2375,11 +2383,12 @@ func _complete_story_mission_flow() -> void:
 		return
 	var msgs: Array = ["STORY COMPLETE: " + str(m["title"])]
 	var xp_reward := int(m.get("xp", 250))
-	for cid in gs.party:
-		var lv_res := gs.grant_xp(cid, xp_reward)
-		if bool(lv_res.get("leveled_up", false)):
-			audio.play_sfx("levelup")
-			msgs.append("%s Lv.%d!" % [gs.chars_by_id[cid]["name"], lv_res["new_lv"]])
+	var xp_res := gs.grant_party_xp(xp_reward, false)
+	for lv_it in xp_res.get("leveled_active", []):
+		audio.play_sfx("levelup")
+		msgs.append("%s Lv.%d!" % [gs.chars_by_id[lv_it["cid"]]["name"], lv_it["new_lv"]])
+	if not (xp_res.get("leveled_reserve", []) as Array).is_empty():
+		msgs.append("Reserve +%d XP!" % int(xp_res.get("reserve_xp", 0)))
 	for rcid in m.get("recruits", []):
 		if gs.recruit_character(str(rcid)):
 			msgs.append("EARNED RECRUIT: %s!" % gs.chars_by_id[rcid]["name"])
@@ -2390,15 +2399,41 @@ func _complete_story_mission_flow() -> void:
 		_set_mode("EXPLORE")
 		var ppos := player_node.position if player_node else Vector3(0, 1.2, 10)
 		_load_location(gs.current_location, ppos)
-		_show_banner(summary, 5.5)
+		if summary != "": _show_banner(summary, 5.5)
+	var after_outro := func():
+		_present_pending_evolutions(resume)
 	var play_outro := func():
 		var ol: Array = m.get("outro_lines", [])
 		if not ol.is_empty():
-			_play_cutscene(bg, ol, resume)
+			_play_cutscene(bg, ol, after_outro)
 		else:
-			resume.call()
+			after_outro.call()
 	if m.has("choice"):
 		_play_dialogue_choice(bg, m["choice"], play_outro)
 	else:
 		play_outro.call()
+
+func _present_pending_evolutions(on_done: Callable) -> void:
+	var evos := gs.pop_pending_evolutions()
+	if evos.is_empty():
+		if on_done.is_valid(): on_done.call()
+		return
+	var lines: Array = []
+	for cid in evos:
+		var h: Dictionary = gs.chars_by_id.get(cid, {})
+		var evo := EvolutionDB.get_evolution_for(cid)
+		if evo.is_empty(): continue
+		lines.append({
+			"speaker": "PERMANENT EVOLUTION — " + str(h.get("name", cid)),
+			"expr": "determined",
+			"portrait": str(h.get("name", cid)),
+			"color": evo.get("accent", Color(1.0, 0.86, 0.24)),
+			"text": "[%s] → [%s]!\n%s\nPermanent Boost: +%d HP | +%d ATK | +%d DEF | +%d SPD\nPassive: %s" % [
+				str(evo["base_form"]), str(evo["evolved_form"]), str(evo["visual_desc"]),
+				int(evo["bonus_hp"]), int(evo["bonus_atk"]), int(evo["bonus_def"]), int(evo["bonus_spd"]),
+				str(evo["passive"])
+			]
+		})
+	audio.play_sfx("transform", -2.0)
+	_play_cutscene("res://assets/cg/cg_evolution_awakening.png", lines, on_done)
 

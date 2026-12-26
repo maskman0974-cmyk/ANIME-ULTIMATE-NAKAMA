@@ -1,0 +1,99 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_uv8v5"]
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/scenes/Gohan.tscn" id="2_7j10s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5by3"]
+transparency = 1
+albedo_color = Color(0.96, 0.22, 0.36, 0.92)
+metallic = 0.2
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.96, 0.22, 0.36, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_thnti"]
+inner_radius = 0.54
+outer_radius = 0.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywe7s"]
+albedo_color = Color(0.92, 0.96, 1, 1)
+metallic = 0.25
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.92, 0.96, 1, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k0po5"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yt35r"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w8ytd"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ilvyc"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ux0qg"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[node name="CHAR_GOHAN_Evolved" type="Node3D"]
+script = ExtResource("1_uv8v5")
+apply_golden_frieza = false
+metadata/evolved_form = "Beast Gohan (Crimson Lightning)"
+metadata/char_id = "CHAR_GOHAN"
+metadata/rigged = true
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_7j10s")]
+metadata/anu_character_pack = "v11.0_anime_rigged"
+metadata/rigged = true
+metadata/animation_mode = "skeleton_animation_player"
+metadata/signature_animation = "sig_energy_beam"
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoKiHalo" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.22, -0.38)
+material_override = SubResource("StandardMaterial3D_d5by3")
+mesh = SubResource("TorusMesh_thnti")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)
+
+[node name="EvoSpikedHair_0" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(0.847255, -0.531186, 0, 0.505188, 0.805788, 0.309017, -0.164146, -0.261816, 0.951057, -0.115959, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_ywe7s")
+mesh = SubResource("CylinderMesh_k0po5")
+
+[node name="EvoSpikedHair_1" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(0.961055, -0.276356, 0, 0.26283, 0.914018, 0.309017, -0.0853986, -0.296982, 0.951057, -0.0617216, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_ywe7s")
+mesh = SubResource("CylinderMesh_yt35r")
+
+[node name="EvoSpikedHair_2" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, 0, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_ywe7s")
+mesh = SubResource("CylinderMesh_w8ytd")
+
+[node name="EvoSpikedHair_3" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(0.961055, 0.276356, 0, -0.26283, 0.914018, 0.309017, 0.0853986, -0.296982, 0.951057, 0.0617216, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_ywe7s")
+mesh = SubResource("CylinderMesh_ilvyc")
+
+[node name="EvoSpikedHair_4" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(0.847255, 0.531186, 0, -0.505188, 0.805788, 0.309017, 0.164146, -0.261816, 0.951057, 0.115959, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_ywe7s")
+mesh = SubResource("CylinderMesh_ux0qg")

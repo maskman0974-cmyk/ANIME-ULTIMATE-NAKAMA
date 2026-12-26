@@ -1,0 +1,101 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_8dn34"]
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/scenes/Madara.tscn" id="2_swkcq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vt1b"]
+albedo_color = Color(0.96, 0.96, 0.98, 1)
+metallic = 0.05
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.96, 0.96, 0.98, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_367si"]
+size = Vector3(0.92, 1.15, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_824b7"]
+albedo_color = Color(0.08, 0.08, 0.12, 1)
+metallic = 0.6
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.08, 0.08, 0.12, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_l8phu"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_pb8ib"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_j2nr3"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_piayc"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_cfmxl"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_0lb62"]
+radius = 0.12
+height = 0.24
+
+[node name="CHAR_MADARA_Evolved" type="Node3D"]
+script = ExtResource("1_8dn34")
+apply_golden_frieza = false
+metadata/evolved_form = "Six-Paths Sage Madara"
+metadata/char_id = "CHAR_MADARA"
+metadata/rigged = true
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_swkcq")]
+metadata/anu_character_pack = "v11.0_anime_rigged"
+metadata/rigged = true
+metadata/animation_mode = "skeleton_animation_player"
+metadata/signature_animation = "sig_warlord_cleave"
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoHokageMantle" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, -0.207912, 0, 0.207912, 0.978148, 0, -0.22, -0.32)
+material_override = SubResource("StandardMaterial3D_3vt1b")
+mesh = SubResource("BoxMesh_367si")
+
+[node name="EvoTruthOrb_0" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.553123, 0.602475, -0.44)
+material_override = SubResource("StandardMaterial3D_824b7")
+mesh = SubResource("SphereMesh_l8phu")
+
+[node name="EvoTruthOrb_1" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36695, 0.737788, -0.44)
+material_override = SubResource("StandardMaterial3D_824b7")
+mesh = SubResource("SphereMesh_pb8ib")
+
+[node name="EvoTruthOrb_2" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.128424, 0.810642, -0.44)
+material_override = SubResource("StandardMaterial3D_824b7")
+mesh = SubResource("SphereMesh_j2nr3")
+
+[node name="EvoTruthOrb_3" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128424, 0.810642, -0.44)
+material_override = SubResource("StandardMaterial3D_824b7")
+mesh = SubResource("SphereMesh_piayc")
+
+[node name="EvoTruthOrb_4" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36695, 0.737788, -0.44)
+material_override = SubResource("StandardMaterial3D_824b7")
+mesh = SubResource("SphereMesh_cfmxl")
+
+[node name="EvoTruthOrb_5" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.553123, 0.602475, -0.44)
+material_override = SubResource("StandardMaterial3D_824b7")
+mesh = SubResource("SphereMesh_0lb62")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)

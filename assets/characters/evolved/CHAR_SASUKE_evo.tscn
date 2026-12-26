@@ -1,0 +1,131 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_pmd6q"]
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/scenes/Sasuke.tscn" id="2_xemc5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dipqn"]
+transparency = 1
+albedo_color = Color(0.62, 0.28, 0.96, 0.65)
+metallic = 0.1
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.62, 0.28, 0.96, 1)
+emission_energy_multiplier = 1.9
+
+[sub_resource type="TorusMesh" id="TorusMesh_fioe4"]
+inner_radius = 0.34
+outer_radius = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x72o4"]
+transparency = 1
+albedo_color = Color(0.62, 0.28, 0.96, 0.65)
+metallic = 0.1
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.62, 0.28, 0.96, 1)
+emission_energy_multiplier = 1.9
+
+[sub_resource type="TorusMesh" id="TorusMesh_xsky8"]
+inner_radius = 0.34
+outer_radius = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u8j28"]
+transparency = 1
+albedo_color = Color(0.62, 0.28, 0.96, 0.65)
+metallic = 0.1
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.62, 0.28, 0.96, 1)
+emission_energy_multiplier = 1.9
+
+[sub_resource type="TorusMesh" id="TorusMesh_j47rm"]
+inner_radius = 0.34
+outer_radius = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8uia"]
+transparency = 1
+albedo_color = Color(0.62, 0.28, 0.96, 0.65)
+metallic = 0.1
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.62, 0.28, 0.96, 1)
+emission_energy_multiplier = 1.9
+
+[sub_resource type="TorusMesh" id="TorusMesh_llsgd"]
+inner_radius = 0.34
+outer_radius = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17na4"]
+transparency = 1
+albedo_color = Color(0.62, 0.28, 0.96, 0.65)
+metallic = 0.1
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.62, 0.28, 0.96, 1)
+emission_energy_multiplier = 1.9
+
+[sub_resource type="TorusMesh" id="TorusMesh_ixvdi"]
+inner_radius = 0.34
+outer_radius = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i13he"]
+transparency = 1
+albedo_color = Color(0.62, 0.28, 0.96, 0.65)
+metallic = 0.1
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.62, 0.28, 0.96, 1)
+emission_energy_multiplier = 1.9
+
+[sub_resource type="TorusMesh" id="TorusMesh_4f8be"]
+inner_radius = 0.34
+outer_radius = 0.42
+
+[node name="CHAR_SASUKE_Evolved" type="Node3D"]
+script = ExtResource("1_pmd6q")
+apply_golden_frieza = false
+metadata/evolved_form = "Shadow Hokage (Rinnegan Cloak)"
+metadata/char_id = "CHAR_SASUKE"
+metadata/rigged = true
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_xemc5")]
+metadata/anu_character_pack = "v11.0_anime_rigged"
+metadata/rigged = true
+metadata/animation_mode = "skeleton_animation_player"
+metadata/signature_animation = "sig_chidori_blade"
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoSusanooRib_0_0" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.819152, -0.196175, -0.538986, 0, 0.939693, -0.34202, 0.573576, 0.280166, 0.769751, -0.24, -0.1, -0.12)
+material_override = SubResource("StandardMaterial3D_dipqn")
+mesh = SubResource("TorusMesh_fioe4")
+
+[node name="EvoSusanooRib_0_1" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.819152, -0.196175, -0.538986, 0, 0.939693, -0.34202, 0.573576, 0.280166, 0.769751, -0.24, 0.12, -0.12)
+material_override = SubResource("StandardMaterial3D_x72o4")
+mesh = SubResource("TorusMesh_xsky8")
+
+[node name="EvoSusanooRib_0_2" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.819152, -0.196175, -0.538986, 0, 0.939693, -0.34202, 0.573576, 0.280166, 0.769751, -0.24, 0.34, -0.12)
+material_override = SubResource("StandardMaterial3D_u8j28")
+mesh = SubResource("TorusMesh_j47rm")
+
+[node name="EvoSusanooRib_2_0" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.819152, 0.196175, 0.538986, 0, 0.939693, -0.34202, -0.573576, 0.280166, 0.769751, 0.24, -0.1, -0.12)
+material_override = SubResource("StandardMaterial3D_g8uia")
+mesh = SubResource("TorusMesh_llsgd")
+
+[node name="EvoSusanooRib_2_1" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.819152, 0.196175, 0.538986, 0, 0.939693, -0.34202, -0.573576, 0.280166, 0.769751, 0.24, 0.12, -0.12)
+material_override = SubResource("StandardMaterial3D_17na4")
+mesh = SubResource("TorusMesh_ixvdi")
+
+[node name="EvoSusanooRib_2_2" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.819152, 0.196175, 0.538986, 0, 0.939693, -0.34202, -0.573576, 0.280166, 0.769751, 0.24, 0.34, -0.12)
+material_override = SubResource("StandardMaterial3D_i13he")
+mesh = SubResource("TorusMesh_4f8be")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)

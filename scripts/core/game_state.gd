@@ -117,9 +117,103 @@ func reset_new_game() -> void:
 			"xp": 0,
 			"hp": get_stat_for_level(cid, "hp", 1),
 			"sp": 45,
+			"evolved": false,
 			"unlocked_attacks": unlocked,
 			"equipped_attacks": equipped
 		}
+	pending_evolutions.clear()
+
+var pending_evolutions: Array = []
+const RESERVE_XP_RATIO := 0.55
+
+func is_evolved(cid: String) -> bool:
+	return char_runtime.has(cid) and bool(char_runtime[cid].get("evolved", false))
+
+func get_character_model_path(cid: String) -> String:
+	var def: Dictionary = chars_by_id.get(cid, {})
+	if is_evolved(cid):
+		var evo := EvolutionDB.get_evolution_for(cid)
+		var ep: String = str(evo.get("evolved_scene", ""))
+		if ep != "" and ResourceLoader.exists(ep):
+			return ep
+	var mk: String = str(def.get("model", "hero_luffy"))
+	return mk if mk.begins_with("res://") else ("res://models/%s.glb" % mk)
+
+func get_character_form_name(cid: String) -> String:
+	var evo := EvolutionDB.get_evolution_for(cid)
+	if is_evolved(cid) and not evo.is_empty():
+		return str(evo.get("evolved_form", "Evolved"))
+	return str(evo.get("base_form", "Base Form")) if not evo.is_empty() else "Base Form"
+
+func get_party_synergy() -> Dictionary:
+	var franchises := {}
+	var evo_cnt := 0
+	for cid in party:
+		if chars_by_id.has(cid):
+			franchises[str(chars_by_id[cid].get("franchise", ""))] = true
+		if is_evolved(cid):
+			evo_cnt += 1
+	var bonus_pct := 0.0
+	var label := "Solo Squad"
+	if franchises.size() >= 3:
+		bonus_pct = 0.10
+		label = "Multiverse Trinity (+10%)"
+	elif franchises.size() == 2:
+		bonus_pct = 0.06
+		label = "Crossover Bond (+6%)"
+	if evo_cnt > 0:
+		bonus_pct += float(evo_cnt) * 0.04
+		label += " + %d Evolved (+%d%%)" % [evo_cnt, evo_cnt * 4]
+	return {"franchises": franchises.size(), "evolved_count": evo_cnt, "mult": 1.0 + bonus_pct, "label": label}
+
+func check_and_unlock_evolutions(in_combat := false) -> Array:
+	# HARD RULE: Permanent evolutions NEVER activate during active combat!
+	if in_combat:
+		return []
+	var newly_evolved: Array = []
+	for cid in char_runtime.keys():
+		var rt: Dictionary = char_runtime[cid]
+		if not bool(rt.get("recruited", false)) or bool(rt.get("evolved", false)):
+			continue
+		var evo := EvolutionDB.get_evolution_for(cid)
+		if evo.is_empty():
+			continue
+		if int(rt.get("level", 1)) >= int(evo.get("req_lv", 99)):
+			rt["evolved"] = true
+			var st := get_char_stats(cid)
+			rt["hp"] = int(st["max_hp"])
+			newly_evolved.append(cid)
+			if not pending_evolutions.has(cid):
+				pending_evolutions.append(cid)
+	return newly_evolved
+
+func pop_pending_evolutions() -> Array:
+	var out := pending_evolutions.duplicate()
+	pending_evolutions.clear()
+	return out
+
+func grant_party_xp(amount: int, in_combat := false) -> Dictionary:
+	var leveled_active: Array = []
+	var leveled_reserve: Array = []
+	var reserve_xp := maxi(1, int(round(float(amount) * RESERVE_XP_RATIO)))
+	for cid in char_runtime.keys():
+		if not is_recruited(cid):
+			continue
+		if party.has(cid):
+			var r := grant_xp(cid, amount)
+			if bool(r.get("leveled_up", false)):
+				leveled_active.append({"cid": cid, "new_lv": r["new_lv"]})
+		else:
+			var r2 := grant_xp(cid, reserve_xp)
+			if bool(r2.get("leveled_up", false)):
+				leveled_reserve.append({"cid": cid, "new_lv": r2["new_lv"]})
+	var evos := check_and_unlock_evolutions(in_combat)
+	return {
+		"leveled_active": leveled_active,
+		"leveled_reserve": leveled_reserve,
+		"reserve_xp": reserve_xp,
+		"newly_evolved": evos
+	}
 
 # --- EXACT PROGRESSION FORMULA ---
 # Stat(level) = BaseStat + floor((level - 1) * GrowthRate) + milestone_bonus(level)
@@ -146,17 +240,20 @@ func get_stat_for_level(cid: String, stat_name: String, level: int) -> int:
 	return total
 
 func get_char_stats(cid: String) -> Dictionary:
-	var rt: Dictionary = char_runtime.get(cid, {"level": 1, "xp": 0, "recruited": false})
+	var rt: Dictionary = char_runtime.get(cid, {"level": 1, "xp": 0, "recruited": false, "evolved": false})
 	var lv: int = int(rt["level"])
+	var evo_flag := bool(rt.get("evolved", false))
+	var evo := EvolutionDB.get_evolution_for(cid) if evo_flag else {}
 	return {
 		"level": lv,
 		"xp": int(rt["xp"]),
 		"xp_next": xp_for_next_level(lv),
-		"max_hp": get_stat_for_level(cid, "hp", lv),
-		"atk": get_stat_for_level(cid, "atk", lv),
-		"def": get_stat_for_level(cid, "def", lv),
-		"spd": get_stat_for_level(cid, "spd", lv),
-		"recruited": bool(rt["recruited"])
+		"max_hp": get_stat_for_level(cid, "hp", lv) + int(evo.get("bonus_hp", 0)),
+		"atk": get_stat_for_level(cid, "atk", lv) + int(evo.get("bonus_atk", 0)),
+		"def": get_stat_for_level(cid, "def", lv) + int(evo.get("bonus_def", 0)),
+		"spd": get_stat_for_level(cid, "spd", lv) + int(evo.get("bonus_spd", 0)),
+		"recruited": bool(rt["recruited"]),
+		"evolved": evo_flag
 	}
 
 func xp_for_next_level(level: int) -> int:
@@ -182,7 +279,7 @@ func grant_xp(cid: String, amount: int) -> Dictionary:
 					rt["equipped_attacks"].append(aid)
 	var new_lv: int = int(rt["level"])
 	if new_lv > old_lv:
-		rt["hp"] = get_stat_for_level(cid, "hp", new_lv)
+		rt["hp"] = get_char_stats(cid)["max_hp"]
 	return {"leveled_up": new_lv > old_lv, "old_lv": old_lv, "new_lv": new_lv, "unlocks": new_unlocks}
 
 func recruit_character(cid: String) -> bool:
@@ -330,7 +427,8 @@ func _try_load_v2(path: String) -> bool:
 				char_runtime[cid]["recruited"] = bool(src.get("recruited", cid == "CHAR_LUFFY"))
 				char_runtime[cid]["level"] = clampi(int(src.get("level", 1)), 1, MAX_LEVEL)
 				char_runtime[cid]["xp"] = max(0, int(src.get("xp", 0)))
-				char_runtime[cid]["hp"] = int(src.get("hp", get_stat_for_level(cid, "hp", char_runtime[cid]["level"])))
+				char_runtime[cid]["evolved"] = bool(src.get("evolved", false))
+				char_runtime[cid]["hp"] = int(src.get("hp", get_char_stats(cid)["max_hp"]))
 				var ua = src.get("unlocked_attacks", char_runtime[cid]["unlocked_attacks"])
 				var ea = src.get("equipped_attacks", char_runtime[cid]["equipped_attacks"])
 				if ua is Array and not ua.is_empty(): char_runtime[cid]["unlocked_attacks"] = ua

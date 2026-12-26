@@ -1,0 +1,66 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_dmrgj"]
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/scenes/Sanji.tscn" id="2_ky2dd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sexhn"]
+albedo_color = Color(0.1, 0.12, 0.18, 1)
+metallic = 0.2
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.1, 0.12, 0.18, 1)
+emission_energy_multiplier = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_8y0db"]
+size = Vector3(0.78, 0.98, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0skj0"]
+transparency = 1
+albedo_color = Color(0.26, 0.72, 1, 0.92)
+metallic = 0.2
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.26, 0.72, 1, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_rtyd1"]
+inner_radius = 0.16
+outer_radius = 0.24
+
+[node name="CHAR_SANJI_Evolved" type="Node3D"]
+script = ExtResource("1_dmrgj")
+apply_golden_frieza = false
+metadata/evolved_form = "Ifrit Jambe (Awakened Exoskeleton)"
+metadata/char_id = "CHAR_SANJI"
+metadata/rigged = true
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_ky2dd")]
+metadata/anu_character_pack = "v11.0_anime_rigged"
+metadata/rigged = true
+metadata/animation_mode = "skeleton_animation_player"
+metadata/signature_animation = "sig_kick_combo"
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoStealthCape" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.970296, -0.241922, 0, 0.241922, 0.970296, 0, -0.2, -0.3)
+material_override = SubResource("StandardMaterial3D_sexhn")
+mesh = SubResource("BoxMesh_8y0db")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)
+
+[node name="EvoVisualRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.2, 0)
+
+[node name="EvoIfritRingL" type="MeshInstance3D" parent="EvoVisualRoot"]
+material_override = SubResource("StandardMaterial3D_0skj0")
+mesh = SubResource("TorusMesh_rtyd1")
+
+[node name="@Node3D@5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.2, 0)
+
+[node name="EvoIfritRingR" type="MeshInstance3D" parent="@Node3D@5"]
+material_override = SubResource("StandardMaterial3D_0skj0")
+mesh = SubResource("TorusMesh_rtyd1")
