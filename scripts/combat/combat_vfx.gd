@@ -588,3 +588,190 @@ static func spawn_telegraph_ring(host: Node, parent: Node3D, pos: Vector3, col :
 	tw.tween_property(ring, "scale", Vector3(1.5, 1.0, 1.5), 0.35)
 	tw.tween_property(ring, "scale", Vector3(0.85, 1.0, 0.85), 0.25)
 	_auto_free(host, ring, 0.65)
+
+# --- GROUND-PROJECTED ENEMY AOE DANGER ZONE TELEGRAPH ---
+static func spawn_aoe_danger_zone(host: Node, parent: Node3D, pos: Vector3, radius := 4.0, dur := 0.78, col := Color(1.0, 0.18, 0.12)) -> Node3D:
+	var root := Node3D.new()
+	root.position = pos + Vector3(0, 0.10, 0)
+	parent.add_child(root)
+	var outer := TorusMesh.new()
+	outer.inner_radius = maxf(0.2, radius - 0.18)
+	outer.outer_radius = radius
+	_spawn_mesh(root, outer, Vector3.ZERO, _emissive_mat(col, 4.2, 0.92))
+	var disc := CylinderMesh.new()
+	disc.top_radius = radius * 0.96
+	disc.bottom_radius = radius * 0.96
+	disc.height = 0.05
+	var fill := _spawn_mesh(root, disc, Vector3.ZERO, _emissive_mat(col, 2.2, 0.30))
+	fill.scale = Vector3(0.15, 1.0, 0.15)
+	var tw := _tw(host)
+	tw.tween_property(fill, "scale", Vector3(1.0, 1.0, 1.0), dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_auto_free(host, root, dur + 0.12)
+	return root
+
+# --- ZORO THREE SWORD STYLE (SANTORYU) VISIBLE 3-KATANA ATTACHMENTS ---
+static func attach_santoryu_blades(target: Node3D, haki_enma := false) -> Node3D:
+	if not is_instance_valid(target): return null
+	var old := target.get_node_or_null("SantoryuBlades")
+	if old: old.queue_free()
+	var blades := Node3D.new()
+	blades.name = "SantoryuBlades"
+	target.add_child(blades)
+	var steel_col: Color = Color(0.24, 0.95, 0.45) if haki_enma else Color(0.88, 0.94, 1.0)
+	var hilt_wado := _emissive_mat(Color(0.95, 0.95, 0.98), 0.9, 1.0)
+	var hilt_enma := _emissive_mat(Color(0.45, 0.14, 0.62), 1.4, 1.0)
+	var hilt_kitetsu := _emissive_mat(Color(0.75, 0.12, 0.16), 1.2, 1.0)
+	var blade_mat := _emissive_mat(steel_col, 2.6 if haki_enma else 1.4, 0.96)
+	var bm := BoxMesh.new(); bm.size = Vector3(0.045, 0.09, 1.38)
+	var hm := CylinderMesh.new(); hm.top_radius = 0.04; hm.bottom_radius = 0.04; hm.height = 0.32
+	# Right-hand Katana (Enma)
+	var rh := Node3D.new(); rh.position = Vector3(0.48, 1.02, 0.38); rh.rotation = Vector3(-0.22, -0.25, 0.12); blades.add_child(rh)
+	_spawn_mesh(rh, hm, Vector3(0, 0, -0.16), hilt_enma, Vector3(PI * 0.5, 0, 0))
+	_spawn_mesh(rh, bm, Vector3(0, 0, 0.65), blade_mat)
+	# Left-hand Katana (Sandai Kitetsu)
+	var lh := Node3D.new(); lh.position = Vector3(-0.48, 1.02, 0.38); lh.rotation = Vector3(-0.18, 0.25, -0.12); blades.add_child(lh)
+	_spawn_mesh(lh, hm, Vector3(0, 0, -0.16), hilt_kitetsu, Vector3(PI * 0.5, 0, 0))
+	_spawn_mesh(lh, bm, Vector3(0, 0, 0.65), blade_mat)
+	# Mouth Katana (Wado Ichimonji — horizontal across jaw!)
+	var mh := Node3D.new(); mh.position = Vector3(0.0, 1.54, 0.24); mh.rotation = Vector3(0.0, PI * 0.5, 0.04); blades.add_child(mh)
+	_spawn_mesh(mh, hm, Vector3(0, 0, -0.18), hilt_wado, Vector3(PI * 0.5, 0, 0))
+	_spawn_mesh(mh, bm, Vector3(0, 0, 0.62), _emissive_mat(Color(0.92, 0.98, 1.0), 2.0, 0.98))
+	return blades
+
+# --- LUFFY GUM-GUM WHIP (WIDE SWEEPING ELASTIC LEG ARC) ---
+static func spawn_rubber_whip(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, haki := false) -> void:
+	var root := Node3D.new()
+	root.position = from_pos + Vector3(0, 0.95, 0)
+	parent.add_child(root)
+	var dir := to_pos - from_pos; dir.y = 0.0
+	var dist := clampf(dir.length(), 3.2, 8.2)
+	var base_yaw := atan2(dir.x, dir.z) if dir.length() > 0.1 else 0.0
+	root.rotation.y = base_yaw - 1.05
+	var arm_col: Color = Color(0.16, 0.07, 0.16) if haki else Color(0.95, 0.72, 0.56)
+	var cyl := CylinderMesh.new(); cyl.top_radius = 0.13; cyl.bottom_radius = 0.16; cyl.height = dist
+	var leg := _spawn_mesh(root, cyl, Vector3(0, 0, dist * 0.5), _emissive_mat(arm_col, 1.8 if haki else 0.9, 1.0), Vector3(PI * 0.5, 0, 0))
+	var foot := SphereMesh.new(); foot.radius = 0.34; foot.height = 0.68
+	_spawn_mesh(root, foot, Vector3(0, 0, dist), _emissive_mat(Color(0.96, 0.24, 0.18) if haki else Color(0.95, 0.72, 0.56), 2.8 if haki else 1.1, 1.0))
+	var arc := TorusMesh.new(); arc.inner_radius = dist * 0.78; arc.outer_radius = dist * 0.96
+	_spawn_mesh(root, arc, Vector3(0, 0.02, 0), _emissive_mat(Color(1.0, 0.42, 0.16) if haki else Color(1.0, 0.88, 0.62), 3.4, 0.68))
+	leg.scale = Vector3(1.0, 0.2, 1.0)
+	var tw := _tw(host)
+	tw.tween_property(leg, "scale", Vector3(1.0, 1.05, 1.0), 0.09)
+	tw.parallel().tween_property(root, "rotation:y", base_yaw + 1.15, 0.24).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_property(leg, "scale", Vector3(0.5, 0.08, 0.5), 0.12)
+	_auto_free(host, root, 0.42)
+
+# --- LUFFY GUM-GUM GATLING (RAPID 6-ARM ELASTIC BARRAGE) ---
+static func spawn_rubber_gatling(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, fiery := false, haki := false) -> void:
+	for i in range(6):
+		var spread := Vector3(randf_range(-0.95, 0.95), randf_range(-0.35, 0.65), randf_range(-0.65, 0.65))
+		var tw := _tw(host)
+		tw.tween_interval(float(i) * 0.042)
+		tw.tween_callback(func():
+			if is_instance_valid(parent):
+				spawn_rubber_punch(host, parent, from_pos + Vector3(randf_range(-0.35, 0.35), randf_range(-0.1, 0.25), 0), to_pos + spread, fiery, haki)
+		)
+
+# --- LUFFY GUM-GUM BAZOOKA (DUAL STRETCHING ARMS + TWIN PALM BLAST) ---
+static func spawn_rubber_bazooka(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, haki := false) -> void:
+	var dir := (to_pos - from_pos)
+	dir.y = 0.0
+	var right := Vector3(-dir.z, 0, dir.x).normalized() if dir.length() > 0.1 else Vector3.RIGHT
+	spawn_rubber_punch(host, parent, from_pos - right * 0.42, to_pos - right * 0.32, haki, haki)
+	spawn_rubber_punch(host, parent, from_pos + right * 0.42, to_pos + right * 0.32, haki, haki)
+	spawn_impact_burst(host, parent, to_pos, Color(1.0, 0.38, 0.14) if haki else Color(1.0, 0.86, 0.45), 1.45)
+
+# --- DIRECTIONAL 3D ANIME SWORD SLASHES (HORIZONTAL / DIAGONAL / X-CROSS / 360 WHIRLWIND / FLYING WAVE) ---
+static func spawn_directional_slash(host: Node, parent: Node3D, origin: Vector3, target_pos: Vector3, col: Color, dir_mode := "horizontal", scale_mult := 1.0, triple_blade := false) -> void:
+	var root := Node3D.new()
+	var dir := target_pos - origin; dir.y = 0.0
+	var yaw := atan2(dir.x, dir.z) if dir.length() > 0.05 else 0.0
+	root.position = origin.lerp(target_pos, 0.55) + Vector3(0, 1.15, 0)
+	root.rotation.y = yaw
+	parent.add_child(root)
+
+	var blade_count := 3 if triple_blade else 1
+	var rolls: Array[float] = []
+	match dir_mode:
+		"diag_up": rolls = [0.68]
+		"diag_down": rolls = [-0.68]
+		"x_cross": rolls = [0.68, -0.68]
+		"whirlwind_360": rolls = [0.0, 0.32, -0.32]
+		"flying_wave": rolls = [0.18, -0.18]
+		_: rolls = [0.06]
+
+	for r_ang in rolls:
+		for b in range(blade_count):
+			var tm := TorusMesh.new()
+			tm.inner_radius = (1.35 + float(b) * 0.24) * scale_mult
+			tm.outer_radius = (1.72 + float(b) * 0.26) * scale_mult
+			var sl := _spawn_mesh(root, tm, Vector3(0, float(b - 1) * 0.16 if triple_blade else 0.0, 0),
+				_emissive_mat(col.lightened(0.18 * float(b)), 4.4, 0.92),
+				Vector3(0.0, 0.0, r_ang))
+			sl.scale = Vector3(0.25, 0.16, 0.25)
+			var tw := _tw(host)
+			if dir_mode == "whirlwind_360":
+				tw.tween_property(sl, "scale", Vector3(2.1, 0.22, 2.1) * scale_mult, 0.26).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+				tw.parallel().tween_property(sl, "rotation:y", TAU * 1.4, 0.32)
+			elif dir_mode == "flying_wave":
+				sl.scale = Vector3(0.8, 0.25, 0.8) * scale_mult
+				tw.tween_property(sl, "position:z", 5.8 * scale_mult, 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+				tw.parallel().tween_property(sl, "scale", Vector3(1.6, 0.22, 1.9) * scale_mult, 0.26)
+			else:
+				tw.tween_property(sl, "scale", Vector3(1.65, 0.18, 1.85) * scale_mult, 0.18).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+				tw.parallel().tween_property(sl, "rotation:y", 1.35, 0.22)
+	_auto_free(host, root, 0.42)
+
+# --- UNIFIED 26-HERO CHARACTER-FAITHFUL ACTION BASIC VFX DISPATCHER ---
+static func spawn_action_basic_vfx(host: Node, parent: Node3D, from_pos: Vector3, to_pos: Vector3, vfx_kind: String, col: Color, transformed := false) -> void:
+	match vfx_kind:
+		"rubber_punch":
+			spawn_rubber_punch(host, parent, from_pos, to_pos, transformed, transformed)
+		"rubber_whip":
+			spawn_rubber_whip(host, parent, from_pos, to_pos, transformed)
+		"rubber_gatling":
+			spawn_rubber_gatling(host, parent, from_pos, to_pos, transformed, transformed)
+		"rubber_bazooka":
+			spawn_rubber_bazooka(host, parent, from_pos, to_pos, transformed)
+		"santoryu_h":
+			spawn_directional_slash(host, parent, from_pos, to_pos, col, "horizontal", 1.15 if transformed else 1.0, true)
+		"santoryu_diag":
+			spawn_directional_slash(host, parent, from_pos, to_pos, col, "diag_up", 1.2 if transformed else 1.05, true)
+		"santoryu_wave":
+			spawn_directional_slash(host, parent, from_pos, to_pos, col, "flying_wave", 1.25 if transformed else 1.05, true)
+		"santoryu_spin":
+			spawn_directional_slash(host, parent, from_pos, to_pos, col, "whirlwind_360", 1.35 if transformed else 1.15, true)
+		"sword_h":
+			spawn_directional_slash(host, parent, from_pos, to_pos, col, "horizontal", 1.15 if transformed else 0.98, false)
+		"sword_diag":
+			spawn_directional_slash(host, parent, from_pos, to_pos, col, "diag_up", 1.18 if transformed else 1.0, false)
+		"sword_x":
+			spawn_directional_slash(host, parent, from_pos, to_pos, col, "x_cross", 1.28 if transformed else 1.1, false)
+		"sword_wave":
+			spawn_directional_slash(host, parent, from_pos, to_pos, col, "flying_wave", 1.3 if transformed else 1.1, false)
+		"flame_kick":
+			spawn_directional_slash(host, parent, from_pos, to_pos, Color(1.0, 0.48, 0.10) if transformed else Color(1.0, 0.72, 0.22), "diag_up", 1.1, false)
+			spawn_impact_burst(host, parent, to_pos, Color(1.0, 0.36, 0.08), 1.05 if transformed else 0.85)
+		"lightning_arc":
+			spawn_lightning_strike(host, parent, to_pos, col, transformed)
+		"quake_slam":
+			spawn_ko_shockwave(host, parent, to_pos, Color(0.86, 0.94, 1.0))
+		"room_cut":
+			spawn_directional_slash(host, parent, from_pos, to_pos, Color(0.28, 0.86, 1.0), "x_cross", 1.25, false)
+		"shadow_clone":
+			spawn_afterimage(host, parent, from_pos.lerp(to_pos, 0.45) + Vector3(0.9, 0, 0), 0.0, col, 0.32)
+			spawn_afterimage(host, parent, from_pos.lerp(to_pos, 0.45) + Vector3(-0.9, 0, 0), 0.0, col, 0.32)
+			spawn_impact_burst(host, parent, to_pos, col, 1.05)
+		"rasengan_hit":
+			spawn_rasengan(host, parent, from_pos, to_pos, transformed)
+		"ki_blast":
+			spawn_projectile_barrage(host, parent, from_pos, to_pos, col, 3 if transformed else 2, false)
+		"ki_beam":
+			spawn_energy_beam(host, parent, from_pos, to_pos, col.lightened(0.35), col, 0.44 if transformed else 0.32)
+		"stretch_arm":
+			spawn_rubber_punch(host, parent, from_pos, to_pos, false, false)
+		"claw_rend":
+			spawn_directional_slash(host, parent, from_pos, to_pos, Color(0.18, 0.76, 1.0), "x_cross", 1.2, true)
+		_:
+			spawn_impact_burst(host, parent, to_pos, col, 1.15 if transformed else 0.92)
+

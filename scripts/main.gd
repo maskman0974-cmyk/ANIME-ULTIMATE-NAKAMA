@@ -2179,6 +2179,8 @@ func _start_combat(quest: Dictionary) -> void:
 		var h: Dictionary = gs.chars_by_id[cid]
 		var st := gs.get_char_stats(cid)
 		var hn := _load_glb(gs.get_character_model_path(cid), true, Color.WHITE if bool(h["has_custom_model"]) else h["color"])
+		if cid == "CHAR_ZORO":
+			CombatVFX.attach_santoryu_blades(hn, false)
 		var z_off := (float(i) - float(gs.party.size() - 1) * 0.5) * 2.45
 		hn.position = Vector3(-5.5, 0.0, z_off); hn.rotation.y = PI * 0.5
 		combat_root.add_child(hn)
@@ -2190,6 +2192,12 @@ func _start_combat(quest: Dictionary) -> void:
 			"sp": 50, "guarding": false, "home": hn.position, "home_pos": hn.position, "home_rot_y": PI * 0.5, "tf": null, "aura_node": null
 		})
 
+	var avg_lv := 1.0
+	if not party_combat.is_empty():
+		var sum_lv := 0.0
+		for p_u in party_combat: sum_lv += float(p_u["level"])
+		avg_lv = sum_lv / float(party_combat.size())
+
 	for i in range(quest["enemies"].size()):
 		var eid: String = quest["enemies"][i]
 		if not gs.discovered_enemies.has(eid): gs.discovered_enemies.append(eid)
@@ -2198,9 +2206,14 @@ func _start_combat(quest: Dictionary) -> void:
 		var z_off := (float(i) - float(quest["enemies"].size() - 1) * 0.5) * 3.4
 		en.position = Vector3(5.5, 0.0, z_off); en.rotation.y = -PI * 0.5
 		combat_root.add_child(en)
+		var is_boss: bool = bool(ed.get("boss", false)) or ed.has("phase2")
+		var hp_mult: float = (2.15 + avg_lv * 0.22) if is_boss else (1.55 + avg_lv * 0.16)
+		var atk_mult: float = (1.22 + avg_lv * 0.05) if is_boss else (1.12 + avg_lv * 0.04)
+		var sc_hp := int(round(float(ed["hp"]) * hp_mult))
+		var sc_atk := int(round(float(ed["atk"]) * atk_mult))
 		enemies_combat.append({
 			"side": "ENEMY", "eid": eid, "data": ed, "node": en,
-			"hp": int(ed["hp"]), "max_hp": int(ed["hp"]), "atk": int(ed["atk"]), "def": int(ed["def"]), "spd": int(ed["spd"]),
+			"hp": sc_hp, "max_hp": sc_hp, "atk": sc_atk, "def": int(ed["def"]), "spd": int(ed["spd"]),
 			"home": en.position, "home_pos": en.position, "home_rot_y": -PI * 0.5, "phase": 1, "archetype": ed.get("archetype", "MELEE"), "guarding": false
 		})
 	gs.save_game()

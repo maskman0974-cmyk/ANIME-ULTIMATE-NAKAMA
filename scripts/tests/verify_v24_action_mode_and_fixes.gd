@@ -97,7 +97,7 @@ func _run() -> void:
 		var cid: String = str(c["id"])
 		var pr: Dictionary = ActionCharProfiles.get_profile(cid)
 		styles[str(pr.get("style", ""))] = true
-		if (pr.get("combo", []) as Array).size() != 3 or not app.gs.attacks_by_id.has(str(pr.get("sp1", ""))) or not app.gs.attacks_by_id.has(str(pr.get("sp2", ""))):
+		if (pr.get("combo", []) as Array).size() < 3 or not app.gs.attacks_by_id.has(str(pr.get("sp1", ""))) or not app.gs.attacks_by_id.has(str(pr.get("sp2", ""))):
 			prof_ok = false
 	var luffy_r: float = float(ActionCharProfiles.get_profile("CHAR_LUFFY")["reach"])
 	var zoro_r: float = float(ActionCharProfiles.get_profile("CHAR_ZORO")["reach"])

@@ -424,16 +424,17 @@ static func play_attack_sequence(
 			var tn: Node3D = raw_tn
 			var is_ko: bool = int(tgt.get("hp", 1)) <= 0
 			if is_ko and freshly_ko.has(tgt):
+				tn.visible = true
 				CombatVFX.spawn_ko_shockwave(host, arena_root, tn.position, col)
 				var victim_name: String = str(tgt.get("data", {}).get("name", "Enemy"))
 				_play_ko_finisher(host, arena_root, combat_cam, fx_overlay, tn, a_origin, ko_style, killer_name, victim_name, col, spd)
-				ko_extra_hold["extra"] = 0.78
+				ko_extra_hold["extra"] = maxf(float(ko_extra_hold["extra"]), 1.25)
 			else:
 				CombatVFX.spawn_impact_burst(host, arena_root, tn.position, col, 1.45 if is_ultimate else (0.85 if is_basic else 1.08))
 				_play_target_hit_reaction(host, tn, a_origin, is_ko, spd)
 	)
 
-	# Reaction / K.O. dramatic showcase window (scaled cleanly by Battle Speed)
+	# Reaction / K.O. dramatic showcase window (scaled cleanly by Battle Speed; never cuts off K.O. finisher)
 	tw.tween_interval(impact_hold_sec / spd)
 	tw.tween_callback(func():
 		if bool(seq_state["complete_done"]): return
