@@ -42,6 +42,8 @@ var orbit_angle: float = 0.0
 var orbit_speed: float = 2.2
 
 var _base_pos: Vector3 = Vector3(3.2, 4.35, 10.6)
+var _arena_center: Vector3 = Vector3.ZERO
+var _dynamic_framed: bool = false
 
 func setup(camera: Camera3D) -> void:
 	cam = camera
@@ -54,11 +56,13 @@ func enter_combat(arena_center: Vector3, spd := 0.75) -> void:
 	orbit_active = false
 	hitstop_timer = 0.0
 	speed_scale = clampf(spd, 0.5, 4.0)
+	_arena_center = arena_center
+	_dynamic_framed = false
 	current_shot = "overview"
-	default_pos = arena_center + Vector3(3.2, 4.35, 10.6)
-	default_look = arena_center + Vector3(-0.25, 1.35, -0.45)
-	default_fov = 50.0
-	default_roll = -3.0
+	default_pos = arena_center + Vector3(3.2, 4.65, 12.2)
+	default_look = arena_center + Vector3(-0.2, 1.45, -0.35)
+	default_fov = 52.0
+	default_roll = -2.2
 	target_pos = default_pos
 	target_look = default_look
 	cur_look = default_look
@@ -75,9 +79,100 @@ func enter_combat(arena_center: Vector3, spd := 0.75) -> void:
 		cam.fov = _aspect_adjusted_fov(default_fov)
 		_apply_look_and_roll(default_pos, default_look, cur_roll)
 
+# Dynamically compute overview camera angle, distance, height & FOV so the active
+# character, all alive party members, and all alive enemies (including tall bosses)
+# stay clearly visible without clipping or disappearing off-screen.
+func frame_battlefield(party_entries: Array, enemy_entries: Array, active_actor: Dictionary = {}, snap := false) -> Dictionary:
+	var min_p := Vector3(1e9, 0.0, 1e9)
+	var max_p := Vector3(-1e9, 2.2, -1e9)
+	var alive_heroes := 0
+	var alive_enemies := 0
+	var max_actor_h := 2.2
+	var hero_center := Vector3.ZERO
+	var enemy_center := Vector3.ZERO
+
+	for p in party_entries:
+		if int(p.get("hp", 0)) <= 0: continue
+		var n = p.get("node", null)
+		var pos: Vector3 = n.position if (is_instance_valid(n) and n is Node3D) else p.get("home_pos", Vector3(-5.5, 0.0, 0.0))
+		var sc: float = n.scale.y if (is_instance_valid(n) and n is Node3D) else 1.0
+		var h: float = maxf(2.0, 2.15 * sc)
+		max_actor_h = maxf(max_actor_h, h)
+		min_p = Vector3(minf(min_p.x, pos.x - 1.0), 0.0, minf(min_p.z, pos.z - 1.1))
+		max_p = Vector3(maxf(max_p.x, pos.x + 1.0), maxf(max_p.y, h), maxf(max_p.z, pos.z + 1.1))
+		hero_center += pos
+		alive_heroes += 1
+
+	for e in enemy_entries:
+		if int(e.get("hp", 0)) <= 0: continue
+		var n = e.get("node", null)
+		var pos: Vector3 = n.position if (is_instance_valid(n) and n is Node3D) else e.get("home_pos", Vector3(5.5, 0.0, 0.0))
+		var sc: float = n.scale.y if (is_instance_valid(n) and n is Node3D) else 1.0
+		var is_boss: bool = bool(e.get("data", {}).get("boss", false)) or e.get("data", {}).has("phase2")
+		var h: float = maxf(2.2, (2.85 if is_boss else 2.2) * sc)
+		max_actor_h = maxf(max_actor_h, h)
+		var pad: float = 1.65 if is_boss else 1.15
+		min_p = Vector3(minf(min_p.x, pos.x - pad), 0.0, minf(min_p.z, pos.z - pad))
+		max_p = Vector3(maxf(max_p.x, pos.x + pad), maxf(max_p.y, h), maxf(max_p.z, pos.z + pad))
+		enemy_center += pos
+		alive_enemies += 1
+
+	if alive_heroes == 0 and alive_enemies == 0:
+		return {"pos": default_pos, "look": default_look, "fov": default_fov}
+
+	var span_x: float = maxf(9.0, max_p.x - min_p.x)
+	var span_z: float = maxf(4.5, max_p.z - min_p.z)
+	var span_y: float = maxf(2.2, max_p.y)
+	var center := Vector3((min_p.x + max_p.x) * 0.5, clampf(span_y * 0.48, 1.25, 2.6), (min_p.z + max_p.z) * 0.5)
+
+	# Subtle bias toward active hero without ever pushing enemies off-screen
+	if not active_actor.is_empty():
+		var an = active_actor.get("node", null)
+		if is_instance_valid(an) and an is Node3D:
+			center.x = lerpf(center.x, an.position.x, 0.12)
+			center.z = lerpf(center.z, an.position.z, 0.16)
+
+	var vfov_deg: float = clampf(48.0 + maxf(0.0, float(alive_heroes + alive_enemies - 3)) * 1.4, 48.0, 58.0)
+	var eff_vfov: float = deg_to_rad(_aspect_adjusted_fov(vfov_deg))
+	var aspect: float = 1.60
+	if cam != null and cam.get_viewport() != null:
+		var sz := cam.get_viewport().get_visible_rect().size
+		if sz.y > 1.0:
+			aspect = clampf(sz.x / sz.y, 1.15, 2.35)
+	var hfov: float = 2.0 * atan(tan(eff_vfov * 0.5) * aspect)
+
+	var req_dist_x: float = ((span_x * 0.5) / maxf(0.28, tan(hfov * 0.5))) * 1.22
+	var req_dist_y: float = ((span_y * 0.65) / maxf(0.25, tan(eff_vfov * 0.5))) * 1.25
+	var req_dist_z: float = span_z * 0.72 + 8.4
+	var dist: float = clampf(maxf(maxf(req_dist_x, req_dist_y), req_dist_z), 11.8, 22.5)
+	var height: float = clampf(3.6 + span_y * 0.68 + (dist - 11.8) * 0.22, 4.2, 8.8)
+	var side_bias: float = clampf(1.8 + float(alive_enemies - 1) * 0.45, 1.6, 3.6)
+
+	default_look = center
+	default_pos = Vector3(center.x + side_bias, height, max_p.z + dist * 0.82)
+	default_fov = vfov_deg
+	default_roll = -1.8
+	_dynamic_framed = true
+
+	if current_shot == "overview" or snap:
+		target_pos = default_pos
+		target_look = default_look
+		target_fov = default_fov
+		target_roll = default_roll
+		lerp_speed = 5.2
+		if snap and cam != null:
+			_base_pos = default_pos
+			cur_look = default_look
+			cur_roll = default_roll
+			cam.fov = _aspect_adjusted_fov(default_fov)
+			_apply_look_and_roll(_avoid_geometry_clip(cur_look, default_pos), cur_look, cur_roll)
+
+	return {"pos": default_pos, "look": default_look, "fov": default_fov, "dist": dist, "heroes": alive_heroes, "enemies": alive_enemies}
+
 func exit_combat() -> void:
 	active = false
 	orbit_active = false
+	_dynamic_framed = false
 	hitstop_timer = 0.0
 	shake_trauma = 0.0
 	cur_roll = 0.0

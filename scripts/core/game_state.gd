@@ -36,7 +36,7 @@ var discovered_landmarks: Array = []
 var bonus_hp: int = 0
 var bonus_atk: int = 0
 var shenron_wished: bool = false
-var settings: Dictionary = {"cam_sens": 1.0, "outlines": true, "battle_speed": DEFAULT_BATTLE_SPEED, "audio_on": true}
+var settings: Dictionary = {"cam_sens": 1.0, "outlines": true, "battle_speed": DEFAULT_BATTLE_SPEED, "audio_on": true, "ctrl_enabled": true, "ctrl_deadzone": 0.18, "ctrl_sens": 1.0}
 
 static func sanitize_battle_speed(val: float) -> float:
 	var best: float = DEFAULT_BATTLE_SPEED

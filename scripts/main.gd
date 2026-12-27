@@ -138,6 +138,10 @@ var turn_order: Array = []
 var turn_cursor := 0
 var selected_enemy_idx := 0
 var combat_busy := false
+var combat_session_id := 0
+var combat_busy_elapsed := 0.0
+var combat_move_idx := 0
+var gamepad: GamepadController = null
 var dex_filter := "ALL"
 var dex_selected_id := "CHAR_LUFFY"
 
@@ -147,6 +151,17 @@ func _ready() -> void:
 	audio = AudioMgr.new()
 	add_child(audio)
 	audio.enabled = bool(gs.settings.get("audio_on", true))
+	gamepad = GamepadController.new()
+	add_child(gamepad)
+	gamepad.configure(
+		bool(gs.settings.get("ctrl_enabled", true)),
+		float(gs.settings.get("ctrl_deadzone", 0.18)),
+		float(gs.settings.get("ctrl_sens", 1.0))
+	)
+	gamepad.connection_changed.connect(func(is_conn: bool, dname: String):
+		if banner_panel != null:
+			_show_banner(("🎮 Controller Connected: %s" % (dname if dname != "" else "DualSense")) if is_conn else "📱 Controller Disconnected — Touch Controls Active", 3.5)
+	)
 
 	outline_mat = ShaderMaterial.new()
 	outline_mat.shader = OUTLINE_SHADER
@@ -968,6 +983,39 @@ func _open_settings() -> void:
 		var b := _make_btn("%s\n%s" % [short_lbl, sub_name], Color(0.84, 0.56, 0.14) if active_opt else Color(0.26, 0.24, 0.40), spd_cb, 12)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		spd_row.add_child(b)
+	# PS5 DualSense / Gamepad Settings (Bluetooth & USB-C)
+	var ctrl_on: bool = bool(gs.settings.get("ctrl_enabled", true))
+	var ctrl_dz: float = float(gs.settings.get("ctrl_deadzone", 0.18))
+	var ctrl_sens: float = float(gs.settings.get("ctrl_sens", 1.0))
+	var ctrl_status := ("Connected (%s)" % gamepad.device_name) if (gamepad != null and gamepad.connected) else "Not Connected (Touch Active)"
+	var ctrl_lbl := Label.new()
+	ctrl_lbl.text = "🎮 PS5 DualSense / Gamepad: %s" % ctrl_status
+	ctrl_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ctrl_lbl.add_theme_font_size_override("font_size", 13)
+	ctrl_lbl.modulate = Color(0.54, 0.90, 1.0)
+	vb.add_child(ctrl_lbl)
+	var ctrl_row := HBoxContainer.new(); ctrl_row.add_theme_constant_override("separation", 6); vb.add_child(ctrl_row)
+	var b_en := _make_btn("CTRL: " + ("ON" if ctrl_on else "OFF"), Color(0.18, 0.56, 0.42) if ctrl_on else Color(0.36, 0.28, 0.34), func():
+		gs.settings["ctrl_enabled"] = not bool(gs.settings.get("ctrl_enabled", true))
+		if gamepad != null: gamepad.configure(bool(gs.settings["ctrl_enabled"]), float(gs.settings.get("ctrl_deadzone", 0.18)), float(gs.settings.get("ctrl_sens", 1.0)))
+		gs.save_game(); _open_settings()
+	, 12)
+	b_en.size_flags_horizontal = Control.SIZE_EXPAND_FILL; ctrl_row.add_child(b_en)
+	var b_dz := _make_btn("Deadzone: %.2f" % ctrl_dz, Color(0.24, 0.34, 0.56), func():
+		var nxt := 0.12 if ctrl_dz >= 0.27 else (0.18 if ctrl_dz < 0.15 else (0.24 if ctrl_dz < 0.21 else 0.30))
+		gs.settings["ctrl_deadzone"] = nxt
+		if gamepad != null: gamepad.configure(bool(gs.settings.get("ctrl_enabled", true)), nxt, float(gs.settings.get("ctrl_sens", 1.0)))
+		gs.save_game(); _open_settings()
+	, 12)
+	b_dz.size_flags_horizontal = Control.SIZE_EXPAND_FILL; ctrl_row.add_child(b_dz)
+	var b_sn := _make_btn("Stick Sens: %.1fx" % ctrl_sens, Color(0.24, 0.34, 0.56), func():
+		var nxt := 0.7 if ctrl_sens >= 1.75 else (1.0 if ctrl_sens < 0.85 else (1.4 if ctrl_sens < 1.2 else 1.8))
+		gs.settings["ctrl_sens"] = nxt
+		if gamepad != null: gamepad.configure(bool(gs.settings.get("ctrl_enabled", true)), float(gs.settings.get("ctrl_deadzone", 0.18)), nxt)
+		gs.save_game(); _open_settings()
+	, 12)
+	b_sn.size_flags_horizontal = Control.SIZE_EXPAND_FILL; ctrl_row.add_child(b_sn)
+
 	if mode != "TITLE":
 		vb.add_child(_make_btn("SAVE & RETURN TO TITLE", Color(0.74, 0.42, 0.12), func():
 			if player_node != null: gs.player_pos = player_node.position
@@ -1592,7 +1640,108 @@ func _collect_dragon_ball(idx: int) -> bool:
 	return true
 
 # ================= INPUT & MAIN LOOP =================
+func _handle_gamepad_button(act: String) -> void:
+	if act == "": return
+	var modal_open := party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible or minigame_panel.visible
+	# Global Options / Pause toggle
+	if act == "options":
+		if settings_panel.visible:
+			settings_panel.visible = false
+		elif mode in ["EXPLORE", "COMBAT", "TITLE"]:
+			_open_settings()
+		return
+	# Close any open overlay with Circle (B)
+	if modal_open:
+		if act == "circle":
+			party_panel.visible = false; quest_log_panel.visible = false; dex_panel.visible = false
+			map_panel.visible = false; settings_panel.visible = false
+		return
+	# Dialogue / Cutscene progression
+	if mode == "CUTSCENE":
+		if act in ["cross", "circle", "square"]:
+			_advance_cutscene()
+		return
+	# Turn-based Combat DualSense controls
+	if mode == "COMBAT":
+		if combat_busy: return
+		var cur := _current_actor()
+		if cur.is_empty() or cur["side"] != "HERO": return
+		if act == "l1" or act == "r1":
+			var alive_idxs: Array[int] = []
+			for i in range(enemies_combat.size()):
+				if int(enemies_combat[i]["hp"]) > 0: alive_idxs.append(i)
+			if alive_idxs.size() > 1:
+				var pos_i := alive_idxs.find(selected_enemy_idx)
+				var step := -1 if act == "l1" else 1
+				selected_enemy_idx = alive_idxs[(pos_i + step + alive_idxs.size()) % alive_idxs.size()]
+				_refresh_combat_ui()
+		elif act == "dpad_left" or act == "dpad_right":
+			var cnt := combat_moves_box.get_child_count()
+			if cnt > 0:
+				combat_move_idx = (combat_move_idx + (-1 if act == "dpad_left" else 1) + cnt) % cnt
+		elif act == "cross":
+			var rt: Dictionary = gs.char_runtime[cur["cid"]]
+			var eq: Array = rt["equipped_attacks"]
+			if not eq.is_empty():
+				var chosen_idx := clampi(combat_move_idx, 0, eq.size() - 1)
+				var mv: Dictionary = gs.attacks_by_id[eq[chosen_idx]]
+				if int(cur["sp"]) < int(mv["sp"]):
+					mv = gs.attacks_by_id[eq[0]]
+				_execute_hero_move(cur, mv)
+		elif act == "circle":
+			_execute_guard(cur)
+		elif act == "square":
+			var tfs: Array = cur["data"].get("transforms", [])
+			if cur["tf"] == null and not tfs.is_empty():
+				var chosen_tf = null
+				for tf in tfs:
+					if int(tf["unlock_lv"]) <= int(cur["level"]): chosen_tf = tf
+				if chosen_tf != null and int(cur["sp"]) >= int(chosen_tf["sp_cost"]):
+					_trigger_transform(cur, chosen_tf)
+					return
+			var rt2: Dictionary = gs.char_runtime[cur["cid"]]
+			var eq2: Array = rt2["equipped_attacks"]
+			if eq2.size() > 1:
+				var mv2: Dictionary = gs.attacks_by_id[eq2[1]]
+				if int(cur["sp"]) >= int(mv2["sp"]):
+					_execute_hero_move(cur, mv2)
+		elif act == "triangle":
+			var opts: Array = GameState.BATTLE_SPEED_OPTIONS
+			var cur_s := gs.get_battle_speed()
+			var next_s: float = float(opts[0])
+			for oi in range(opts.size()):
+				if absf(float(opts[oi]) - cur_s) < 0.05:
+					next_s = float(opts[(oi + 1) % opts.size()])
+					break
+			gs.set_battle_speed(next_s)
+			if combat_cam != null: combat_cam.set_speed_scale(next_s)
+			CombatVFX.set_speed_scale(next_s)
+			gs.save_game()
+			_show_banner("⚡ Battle Speed: %s" % GameState.battle_speed_label(next_s), 2.0)
+		return
+	# Exploration DualSense controls
+	if mode == "EXPLORE":
+		match act:
+			"cross":    _do_jump()
+			"square":   _on_action_pressed()
+			"triangle": _open_party_manager()
+			"l1", "r1": _on_switch_leader()
+			"share":    _open_world_map()
+
 func _input(event: InputEvent) -> void:
+	# PS5 DualSense / Gamepad events (processed across all modes)
+	if gamepad != null and gamepad.enabled:
+		if event is InputEventJoypadMotion:
+			gamepad.handle_motion_event(event as InputEventJoypadMotion)
+			return
+		elif event is InputEventJoypadButton and event.pressed:
+			var jb := event as InputEventJoypadButton
+			gamepad.connected = true
+			gamepad.active_device_id = jb.device
+			gamepad.prompt_mode = "CONTROLLER"
+			_handle_gamepad_button(gamepad.map_button_action(jb.button_index))
+			return
+
 	# Always process touch releases regardless of mode or open modals so joy_touch_id can never lock
 	if event is InputEventScreenTouch and not event.pressed:
 		if event.index == joy_touch_id:
@@ -1600,6 +1749,8 @@ func _input(event: InputEvent) -> void:
 		elif event.index == cam_touch_id:
 			cam_touch_id = -1
 		return
+	if event is InputEventScreenTouch and event.pressed and gamepad != null:
+		gamepad.notify_touch_activity()
 
 	if mode != "EXPLORE" or party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible or minigame_panel.visible:
 		return
@@ -1670,13 +1821,21 @@ func _process(delta: float) -> void:
 		return
 
 	if mode == "EXPLORE" and player_node != null:
+		var blocked_ui := party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible or minigame_panel.visible
 		var inp := joy_vec
+		var pad_sprint := false
+		if gamepad != null and gamepad.enabled and gamepad.connected and not blocked_ui:
+			if gamepad.move_axis.length_squared() > 0.001:
+				inp += gamepad.move_axis
+			if gamepad.look_axis.length_squared() > 0.001:
+				cam_yaw -= gamepad.look_axis.x * 2.2 * delta
+				cam_pitch = clampf(cam_pitch + gamepad.look_axis.y * 1.4 * delta, 0.14, 0.85)
+			pad_sprint = (gamepad.r2_value > 0.35 or gamepad.l2_value > 0.35)
 		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP): inp.y -= 1.0
 		if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): inp.y += 1.0
 		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): inp.x -= 1.0
 		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): inp.x += 1.0
-		var sprinting := is_sprinting or Input.is_key_pressed(KEY_SHIFT)
-		var blocked_ui := party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible or minigame_panel.visible
+		var sprinting := is_sprinting or pad_sprint or Input.is_key_pressed(KEY_SHIFT)
 		var wants_move := inp.length() > 0.08 and not blocked_ui
 		var target_speed := 15.8 if sprinting else 10.6
 
@@ -1871,7 +2030,21 @@ func _process(delta: float) -> void:
 				shake_off = Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * cam_shake * 0.65
 			cam.position = cam.position.lerp(combat_cam_target_pos, delta * 6.5) + shake_off
 			cam.look_at(combat_cam_target_look, Vector3.UP)
-		if not combat_busy:
+		if combat_busy:
+			combat_busy_elapsed += delta
+			var max_wait: float = clampf(7.5 / maxf(0.5, gs.get_battle_speed()), 3.0, 10.0)
+			if combat_busy_elapsed > max_wait:
+				combat_busy_elapsed = 0.0
+				combat_busy = false
+				for c in vfx_root.get_children():
+					if is_instance_valid(c): c.queue_free()
+				if combat_cam != null:
+					combat_cam.frame_battlefield(party_combat, enemies_combat, _current_actor(), false)
+					combat_cam.set_overview(5.5)
+				turn_cursor += 1
+				_next_turn()
+		else:
+			combat_busy_elapsed = 0.0
 			for h in party_combat:
 				if h["hp"] > 0 and is_instance_valid(h["node"]):
 					var ov: String = combat_anim_override.get(h["node"].get_instance_id(), "guard" if bool(h.get("guarding", false)) else "")
@@ -1902,6 +2075,8 @@ func _on_action_pressed() -> void:
 
 # ================= TURN-BASED CINEMATIC COMBAT + TRANSFORMATIONS =================
 func _start_combat(quest: Dictionary) -> void:
+	combat_session_id += 1
+	combat_busy_elapsed = 0.0
 	active_quest = quest; combat_busy = false; combat_anim_override.clear()
 	for c in combat_root.get_children(): c.queue_free()
 	for c in vfx_root.get_children(): c.queue_free()
@@ -1951,6 +2126,8 @@ func _start_combat(quest: Dictionary) -> void:
 	gs.save_game()
 
 	selected_enemy_idx = 0
+	if combat_cam != null:
+		combat_cam.frame_battlefield(party_combat, enemies_combat, {}, true)
 	_build_turn_order()
 	_next_turn()
 
@@ -1969,14 +2146,39 @@ func _current_actor() -> Dictionary:
 	return {}
 
 func _next_turn() -> void:
+	if mode != "COMBAT":
+		combat_busy = false
+		return
+	# Prevent VFX node accumulation in long multi-phase boss battles
+	if vfx_root != null and vfx_root.get_child_count() > 28:
+		var kids := vfx_root.get_children()
+		for ki in range(kids.size() - 14):
+			if is_instance_valid(kids[ki]): kids[ki].queue_free()
+	if enemies_combat.all(func(e): return int(e["hp"]) <= 0):
+		_finish_combat(true)
+		return
+	if party_combat.all(func(p): return int(p["hp"]) <= 0):
+		_finish_combat(false)
+		return
+	# Ensure selected_enemy_idx always points to a live enemy
+	if selected_enemy_idx < 0 or selected_enemy_idx >= enemies_combat.size() or int(enemies_combat[selected_enemy_idx]["hp"]) <= 0:
+		for i in range(enemies_combat.size()):
+			if int(enemies_combat[i]["hp"]) > 0:
+				selected_enemy_idx = i
+				break
 	while turn_cursor < turn_order.size() and int(turn_order[turn_cursor]["hp"]) <= 0:
 		turn_cursor += 1
 	if turn_cursor >= turn_order.size():
 		_build_turn_order()
 	var actor := _current_actor()
-	if actor.is_empty(): return
+	if actor.is_empty():
+		combat_busy = false
+		return
+	if combat_cam != null:
+		combat_cam.frame_battlefield(party_combat, enemies_combat, actor, false)
 	if actor["side"] == "HERO":
 		combat_busy = false
+		combat_busy_elapsed = 0.0
 		combat_status_lbl.text = "Your turn — %s (Lv.%d)!" % [actor["data"]["name"], actor["level"]]
 		_refresh_combat_ui()
 	else:
@@ -2148,8 +2350,19 @@ func _play_3d_spectacle(fx_type: String, sfx_name: String, attacker: Node3D, tar
 		ring.queue_free()
 
 func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
-	if combat_busy: return
+	if combat_busy or mode != "COMBAT": return
+	if selected_enemy_idx < 0 or selected_enemy_idx >= enemies_combat.size() or int(enemies_combat[selected_enemy_idx]["hp"]) <= 0:
+		selected_enemy_idx = -1
+		for i in range(enemies_combat.size()):
+			if int(enemies_combat[i]["hp"]) > 0:
+				selected_enemy_idx = i
+				break
+		if selected_enemy_idx == -1:
+			_finish_combat(true)
+			return
 	combat_busy = true
+	combat_busy_elapsed = 0.0
+	var sess := combat_session_id
 	cur["guarding"] = false
 	cur["sp"] = max(0, cur["sp"] - int(mv["sp"]))
 	if int(mv["sp"]) == 0: cur["sp"] = min(100, cur["sp"] + 22)
@@ -2158,6 +2371,10 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 	var spd: float = gs.get_battle_speed()
 	var target_e: Dictionary = enemies_combat[selected_enemy_idx]
 	var targets: Array = enemies_combat.filter(func(e): return int(e["hp"]) > 0) if mv.get("target", "SINGLE") == "AOE" else [target_e]
+	if targets.is_empty():
+		combat_busy = false
+		_finish_combat(true)
+		return
 	combat_status_lbl.text = "%s unleashes %s!!" % [cur["data"]["name"], mv["name"]]
 
 	var atk_payload: Dictionary = mv.duplicate()
@@ -2166,6 +2383,7 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 	CombatSequencer.play_attack_sequence(
 		self, vfx_root, Vector3.ZERO, combat_cam, audio, cur, targets, atk_payload,
 		func():
+			if mode != "COMBAT" or sess != combat_session_id: return
 			for t_e in targets:
 				if int(t_e["hp"]) <= 0: continue
 				var res := GameState.calc_damage(float(cur["atk"]), float(mv["power"]), float(t_e["def"]), bool(t_e.get("guarding", false)), float(mv.get("crit", 0.14)))
@@ -2185,6 +2403,7 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 					fx_overlay.trigger_fx("lightning", p2.get("aura", Color(1.0, 0.3, 0.2)), p2["name"], 1.05 / spd, t_e["data"]["name"], true)
 			_refresh_combat_ui(),
 		func():
+			if mode != "COMBAT" or sess != combat_session_id: return
 			if enemies_combat.all(func(e): return int(e["hp"]) <= 0):
 				audio.play_sfx("victory")
 				for h in party_combat:
@@ -2192,7 +2411,9 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 						CharAnimController.play_clip(h["node"], "victory", 0.10, true, spd)
 				combat_status_lbl.text = "VICTORY! All enemies defeated!"
 				var t_end := get_tree().create_timer(0.95 / spd)
-				t_end.timeout.connect(func(): _finish_combat(true))
+				t_end.timeout.connect(func():
+					if mode == "COMBAT" and sess == combat_session_id: _finish_combat(true)
+				)
 				return
 			if int(enemies_combat[selected_enemy_idx]["hp"]) <= 0:
 				for i in range(enemies_combat.size()):
@@ -2206,7 +2427,9 @@ func _execute_hero_move(cur: Dictionary, mv: Dictionary) -> void:
 	)
 
 func _execute_enemy_turn(e: Dictionary) -> void:
-	combat_busy = true; _refresh_combat_ui()
+	if mode != "COMBAT": return
+	combat_busy = true; combat_busy_elapsed = 0.0; _refresh_combat_ui()
+	var sess := combat_session_id
 	var spd: float = gs.get_battle_speed()
 	e["guarding"] = false
 	var arch: String = str(e.get("archetype", "MELEE"))
@@ -2221,7 +2444,10 @@ func _execute_enemy_turn(e: Dictionary) -> void:
 				audio.play_sfx("npc", -5.0)
 				_refresh_combat_ui()
 				var th := get_tree().create_timer(0.75 / spd)
-				th.timeout.connect(func(): turn_cursor += 1; _next_turn())
+				th.timeout.connect(func():
+					if mode == "COMBAT" and sess == combat_session_id:
+						turn_cursor += 1; _next_turn()
+				)
 				return
 
 	# Archetype AI: DEFENSIVE guards occasionally when below 45% HP
@@ -2232,7 +2458,10 @@ func _execute_enemy_turn(e: Dictionary) -> void:
 		combat_status_lbl.text = "🛡 %s fortifies its defense!" % e["data"]["name"]
 		audio.play_sfx("click", -5.0)
 		var tg := get_tree().create_timer(0.65 / spd)
-		tg.timeout.connect(func(): turn_cursor += 1; _next_turn())
+		tg.timeout.connect(func():
+			if mode == "COMBAT" and sess == combat_session_id:
+				turn_cursor += 1; _next_turn()
+		)
 		return
 
 	var alive_p: Array = party_combat.filter(func(p): return int(p["hp"]) > 0)
@@ -2255,18 +2484,22 @@ func _execute_enemy_turn(e: Dictionary) -> void:
 	CombatSequencer.play_attack_sequence(
 		self, vfx_root, Vector3.ZERO, combat_cam, audio, e, [tgt], enemy_atk,
 		func():
+			if mode != "COMBAT" or sess != combat_session_id: return
 			var res := GameState.calc_damage(float(e["atk"]), move_pow, float(tgt["def"]), bool(tgt["guarding"]), 0.12 if is_p2 else 0.08)
 			tgt["hp"] = max(0, int(tgt["hp"]) - int(res["dmg"]))
 			fx_overlay.add_damage_text("-%d" % int(res["dmg"]), Color(1.0, 0.34, 0.30), Vector2(0.32, 0.44))
 			_refresh_combat_ui(),
 		func():
+			if mode != "COMBAT" or sess != combat_session_id: return
 			if party_combat.all(func(p): return int(p["hp"]) <= 0):
 				for h in party_combat:
 					if is_instance_valid(h["node"]):
 						CharAnimController.play_clip(h["node"], "defeat", 0.10, true, spd)
 				combat_status_lbl.text = "DEFEATED! Your party recovers upon returning."
 				var td := get_tree().create_timer(0.95 / spd)
-				td.timeout.connect(func(): _finish_combat(false))
+				td.timeout.connect(func():
+					if mode == "COMBAT" and sess == combat_session_id: _finish_combat(false)
+				)
 				return
 			turn_cursor += 1
 			_next_turn(),
@@ -2275,7 +2508,9 @@ func _execute_enemy_turn(e: Dictionary) -> void:
 	)
 
 func _finish_combat(won: bool) -> void:
+	combat_session_id += 1
 	combat_busy = false
+	combat_busy_elapsed = 0.0
 	if combat_cam != null: combat_cam.exit_combat()
 	if fx_overlay != null: fx_overlay.clear_all()
 	CombatVFX.set_speed_scale(1.0)

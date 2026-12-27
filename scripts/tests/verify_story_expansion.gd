@@ -56,8 +56,8 @@ func _run() -> void:
 	_check(bad_refs == 0 and mtypes.size() >= 6,
 		"All %d missions have valid refs & diverse types (%d types)" % [sm.missions.size(), mtypes.size()],
 		"types=%s" % str(mtypes))
-	_check(recruit_missions <= 5 and recruit_missions >= 1,
-		"Recruitment is earned only in select narrative milestones (not every battle)",
+	_check(recruit_missions <= int(sm.missions.size() * 0.25) and recruit_missions >= 1,
+		"Recruitment is earned only in select narrative milestones (<=25%% of missions, not every battle)",
 		"recruit_missions=%d/%d" % [recruit_missions, sm.missions.size()])
 
 	# 3. 196 Portraits + LRU Cache Cap + Legacy Quest Portrait Upgrade

@@ -43,6 +43,11 @@ const SPEAKER_MAP := {
 	"arlong": "arlong",
 	"zabuza": "zabuza",
 	"shenron": "shenron",
+	"ichigo": "ichigo", "ichigo kurosaki": "ichigo", "hollow zangetsu": "ichigo", "zangetsu": "ichigo",
+	"aizen": "aizen", "sosuke aizen": "aizen",
+	"grimmjow": "grimmjow", "grimmjow jaegerjaquez": "grimmjow",
+	"urahara": "urahara", "kisuke urahara": "urahara",
+	"kenpachi": "kenpachi", "kenpachi zaraki": "kenpachi", "captain kenpachi": "kenpachi",
 	"scout": "scout", "informant": "scout", "technician": "scout", "makino": "nami", "sparring": "scout",
 }
 

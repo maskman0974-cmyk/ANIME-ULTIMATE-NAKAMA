@@ -197,8 +197,8 @@ func _run() -> void:
 				all_four_ok = false
 			CombatSequencer._spawn_signature_vfx(app, arena, null, Vector3.ZERO, Vector3(0, 0, -4), adef, str(adef.get("fx", "punch")), c["color"])
 	arena.queue_free()
-	_chk(all_four_ok and leaks.is_empty() and total_moves == 84,
-		"All 21 heroes have 4 authentic character-specific attacks (84/84) with 0 cross-character leaks & valid VFX",
+	_chk(all_four_ok and leaks.is_empty() and total_moves == chars.size() * 4,
+		"All %d heroes have 4 authentic character-specific attacks (%d/%d) with 0 cross-character leaks & valid VFX" % [chars.size(), total_moves, chars.size() * 4],
 		"moves=%d leaks=%s" % [total_moves, str(leaks)])
 
 	# 4. Critical 10 Story Maps: Top-Level WorldColliders (Android Export-Safe) + Full Joystick Movement Pipeline

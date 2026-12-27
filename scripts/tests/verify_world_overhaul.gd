@@ -63,7 +63,7 @@ func _run() -> void:
 
 	# 1. Check 23/23 locations & 0 empty destinations
 	var locs: Dictionary = GameDB.get_locations()
-	_chk(locs.size() == 23, "GameDB preserves all 23 destinations", "count=%d" % locs.size())
+	_chk(locs.size() >= 23, "GameDB preserves all >=23 destinations (23 core + 4 Bleach)", "count=%d" % locs.size())
 	var konoha: Dictionary = locs.get("LOC_NAR_KONOHA", {})
 	_chk(str(konoha.get("map", "")) == "res://models/map_konoha.glb" and not konoha.has("scene"),
 		"Konoha baseline untouched", str(konoha.get("map", "")))

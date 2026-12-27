@@ -111,7 +111,38 @@ static func get_attacks() -> Dictionary:
 		"ATK_A18_COMBO":   {"id": "ATK_A18_COMBO",   "name": "Infinite Reactor Combo", "sp": 0,  "power": 1.24, "target": "SINGLE", "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.16, "unlock_lv": 1,  "desc": "Relentless infinite-energy kick and elbow rush."},
 		"ATK_POWER_BLITZ": {"id": "ATK_POWER_BLITZ", "name": "Infinity Power Blitz",   "sp": 26, "power": 1.85, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.18, "unlock_lv": 1,  "desc": "Infinite-reactor cyan energy barrage."},
 		"ATK_A18_SADISTIC":{"id": "ATK_A18_SADISTIC","name": "Sadistic Dance",         "sp": 38, "power": 2.25, "target": "SINGLE", "anim": "attack", "fx": "gatling",   "sfx": "hit",   "crit": 0.22, "unlock_lv": 1,  "desc": "Acrobatic high-speed android martial assault."},
-		"ATK_A18_ACCEL":   {"id": "ATK_A18_ACCEL",   "name": "Accel Dance Barrage",    "sp": 54, "power": 2.65, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Full-output infinite-energy storm volley."}
+		"ATK_A18_ACCEL":   {"id": "ATK_A18_ACCEL",   "name": "Accel Dance Barrage",    "sp": 54, "power": 2.65, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.24, "unlock_lv": 1,  "desc": "Full-output infinite-energy storm volley."},
+
+		# --- BLEACH SIGNATURE ATTACKS (25: 5 PLAYABLE HEROES x 4 CORE + 5 TRANSFORM BONUS) ---
+		"ATK_ZANGETSU_CLEAVE":  {"id": "ATK_ZANGETSU_CLEAVE",  "name": "Zangetsu Heavy Cleave",   "sp": 0,  "power": 1.28, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.18, "unlock_lv": 1,  "desc": "Fierce two-handed slash with the massive Zangetsu blade."},
+		"ATK_GETSUGA_TENSHO":   {"id": "ATK_GETSUGA_TENSHO",   "name": "Getsuga Tensho",          "sp": 28, "power": 2.00, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "slash", "crit": 0.22, "unlock_lv": 1,  "desc": "Compressed crescent wave of azure spiritual energy."},
+		"ATK_BANKAI_FLASH":     {"id": "ATK_BANKAI_FLASH",     "name": "Tensa Zangetsu Flash",    "sp": 40, "power": 2.35, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.26, "unlock_lv": 1,  "desc": "Blinding flash-step multi-slash of hyper-compressed Bankai speed."},
+		"ATK_BLACK_GETSUGA":    {"id": "ATK_BLACK_GETSUGA",    "name": "Black Getsuga Tensho",    "sp": 58, "power": 2.85, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 1,  "desc": "Jet-black crimson-rimmed crescent devouring all foes."},
+		"ATK_MUGETSU":          {"id": "ATK_MUGETSU",          "name": "Final Getsuga: Mugetsu",  "sp": 65, "power": 3.20, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.34, "unlock_lv": 1,  "desc": "Pitch-black veil of transcendent reiatsu severing the sky."},
+
+		"ATK_KYOKA_SLASH":      {"id": "ATK_KYOKA_SLASH",      "name": "Kyoka Suigetsu Cut",      "sp": 0,  "power": 1.26, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.20, "unlock_lv": 1,  "desc": "Effortless blade strike from an impossible illusory angle."},
+		"ATK_SHATTER_ILLUSION": {"id": "ATK_SHATTER_ILLUSION", "name": "Shatter, Kyoka Suigetsu", "sp": 28, "power": 1.95, "target": "AOE",    "anim": "attack", "fx": "zap",       "sfx": "slash", "crit": 0.24, "unlock_lv": 1,  "desc": "Complete Hypnosis shatters every foe's senses in unison."},
+		"ATK_RAIKOHU":          {"id": "ATK_RAIKOHU",          "name": "Hado #63: Raikoho",       "sp": 42, "power": 2.35, "target": "SINGLE", "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.22, "unlock_lv": 1,  "desc": "Massive pillar of incandescent golden-violet Kido lightning."},
+		"ATK_KUROHITSUGI":      {"id": "ATK_KUROHITSUGI",      "name": "Hado #90: Kurohitsugi",   "sp": 60, "power": 2.90, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 1,  "desc": "Gravity-warping Black Coffin of torrential spiritual spears."},
+		"ATK_FRAGOR":           {"id": "ATK_FRAGOR",           "name": "Hogyoku Fragor",          "sp": 65, "power": 3.15, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.32, "unlock_lv": 1,  "desc": "Transcendent violet sphere detonation unleashed by the Hogyoku."},
+
+		"ATK_PANTERA_CLAW":     {"id": "ATK_PANTERA_CLAW",     "name": "Pantera Savage Slash",    "sp": 0,  "power": 1.28, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.18, "unlock_lv": 1,  "desc": "Ferocious Espada #6 rush tearing through enemy guards."},
+		"ATK_CERO_BARRAGE":     {"id": "ATK_CERO_BARRAGE",     "name": "Azure Cero Volley",       "sp": 26, "power": 1.90, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.20, "unlock_lv": 1,  "desc": "Rapid-fire cobalt Hollow energy blasts from both palms."},
+		"ATK_GARRA_PANTERA":    {"id": "ATK_GARRA_PANTERA",    "name": "Garra de la Pantera",     "sp": 40, "power": 2.35, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.24, "unlock_lv": 1,  "desc": "Explosive supersonic dart-claws fired in a feral spin."},
+		"ATK_GRAN_REY_CERO":    {"id": "ATK_GRAN_REY_CERO",    "name": "Gran Rey Cero",           "sp": 58, "power": 2.85, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.28, "unlock_lv": 1,  "desc": "Space-distorting royal blue Cero forbidden beneath Las Noches."},
+		"ATK_DESGARRON":        {"id": "ATK_DESGARRON",        "name": "Desgarron",               "sp": 62, "power": 3.10, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.32, "unlock_lv": 1,  "desc": "Ten colossal glowing azure energy claws rending the battlefield."},
+
+		"ATK_NAKE_BENIHIME":       {"id": "ATK_NAKE_BENIHIME",       "name": "Awaken, Benihime",        "sp": 0,  "power": 1.24, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.18, "unlock_lv": 1,  "desc": "Crisp crimson cane-sword slash fired with tactical precision."},
+		"ATK_CHIGASUMI_SHIELD":    {"id": "ATK_CHIGASUMI_SHIELD",    "name": "Chigasumi no Tate",       "sp": 24, "power": 1.85, "target": "SINGLE", "anim": "attack", "fx": "zap",       "sfx": "slash", "crit": 0.20, "unlock_lv": 1,  "desc": "Crimson hexagonal blood-mist barrier counter-wave."},
+		"ATK_KAMISORI_BENIHIME":   {"id": "ATK_KAMISORI_BENIHIME",   "name": "Kamisori Benihime",       "sp": 38, "power": 2.30, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.24, "unlock_lv": 1,  "desc": "Razor-thin crimson energy arc slicing cleanly through armor."},
+		"ATK_SHIBARI_BENIHIME":    {"id": "ATK_SHIBARI_BENIHIME",    "name": "Shibari & Hiasobi",       "sp": 56, "power": 2.75, "target": "AOE",    "anim": "attack", "fx": "beam",      "sfx": "beam",  "crit": 0.26, "unlock_lv": 1,  "desc": "Crimson energy net binding all foes before detonating fire orbs."},
+		"ATK_BENIHIME_RECONSTRUCT":{"id": "ATK_BENIHIME_RECONSTRUCT","name": "Kannonbiraki Benihime",   "sp": 62, "power": 3.05, "target": "AOE",    "anim": "attack", "fx": "zap",       "sfx": "beam",  "crit": 0.30, "unlock_lv": 1,  "desc": "Bankai restructuring field tearing open every enemy defense."},
+
+		"ATK_ZARAKI_CLEAVE":    {"id": "ATK_ZARAKI_CLEAVE",    "name": "Zaraki Brutal Cleave",    "sp": 0,  "power": 1.32, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.20, "unlock_lv": 1,  "desc": "Overwhelming one-handed swing with a jagged battle-worn blade."},
+		"ATK_BATTLE_FRENZY":    {"id": "ATK_BATTLE_FRENZY",    "name": "11th Division Frenzy",    "sp": 26, "power": 1.95, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.22, "unlock_lv": 1,  "desc": "Relentless whirlwind of raw sword force and bloodlust."},
+		"ATK_REIATSU_CRUSH":    {"id": "ATK_REIATSU_CRUSH",    "name": "Golden Reiatsu Crush",    "sp": 40, "power": 2.40, "target": "AOE",    "anim": "attack", "fx": "punch",     "sfx": "hit",   "crit": 0.24, "unlock_lv": 1,  "desc": "Crushing golden skull spiritual pressure shattering the ground."},
+		"ATK_KENDO_TWO_HAND":   {"id": "ATK_KENDO_TWO_HAND",   "name": "Ryodan (Two-Hand Kendo)", "sp": 56, "power": 2.95, "target": "SINGLE", "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.30, "unlock_lv": 1,  "desc": "Devastating two-handed downward stroke splitting stone and steel."},
+		"ATK_NOZARASHI_CLEAVE": {"id": "ATK_NOZARASHI_CLEAVE", "name": "Drink, Nozarashi!",       "sp": 64, "power": 3.25, "target": "AOE",    "anim": "attack", "fx": "slash",     "sfx": "slash", "crit": 0.34, "unlock_lv": 1,  "desc": "Colossal cleaver release capable of splitting meteors in half."}
 	}
 
 static func get_characters() -> Array:
@@ -373,6 +404,72 @@ static func get_characters() -> Array:
 			"transforms": [],
 			"bio": "Powered by an infinite energy reactor, combining cool precision with relentless strikes.",
 			"recruit_hint": "Defeat Android 18 at West City Tournament"
+		},
+		# --- BLEACH (5 PLAYABLE RIGGED & ANIMATED HEROES) ---
+		{
+			"id": "CHAR_ICHIGO", "name": "Ichigo Kurosaki", "title": "Substitute Soul Reaper", "franchise": "Bleach",
+			"role": "Striker", "element": "Getsuga Reiatsu", "model": "res://assets/characters/bleach_rigged/scenes/Ichigo.tscn", "has_custom_model": true, "rigged": true, "priority": true,
+			"base_hp": 235, "base_atk": 44, "base_def": 18, "base_spd": 96,
+			"growth_hp": 15.5, "growth_atk": 3.3, "growth_def": 1.4, "growth_spd": 1.5,
+			"color": Color(0.96, 0.44, 0.12),
+			"attacks": ["ATK_ZANGETSU_CLEAVE", "ATK_GETSUGA_TENSHO", "ATK_BANKAI_FLASH", "ATK_BLACK_GETSUGA"],
+			"transforms": [
+				{"name": "Bankai: Tensa Zangetsu", "unlock_lv": 3, "sp_cost": 45, "atk_mult": 1.38, "spd_mult": 1.32, "aura": Color(0.92, 0.14, 0.18), "bonus_atk": "ATK_MUGETSU"}
+			],
+			"bio": "Orange-haired Substitute Soul Reaper wielding Zangetsu to protect both the living and Soul Society.",
+			"recruit_hint": "Complete Substitute Soul Reaper mission in Karakura Town"
+		},
+		{
+			"id": "CHAR_URAHARA", "name": "Kisuke Urahara", "title": "Shopkeeper of Karakura", "franchise": "Bleach",
+			"role": "Tactician", "element": "Crimson Kido", "model": "res://assets/characters/bleach_rigged/scenes/Urahara.tscn", "has_custom_model": true, "rigged": true, "priority": false,
+			"base_hp": 220, "base_atk": 40, "base_def": 20, "base_spd": 94,
+			"growth_hp": 14.0, "growth_atk": 3.0, "growth_def": 1.6, "growth_spd": 1.4,
+			"color": Color(0.16, 0.64, 0.36),
+			"attacks": ["ATK_NAKE_BENIHIME", "ATK_CHIGASUMI_SHIELD", "ATK_KAMISORI_BENIHIME", "ATK_SHIBARI_BENIHIME"],
+			"transforms": [
+				{"name": "Bankai: Kannonbiraki Benihime", "unlock_lv": 5, "sp_cost": 50, "atk_mult": 1.35, "spd_mult": 1.24, "aura": Color(0.94, 0.20, 0.28), "bonus_atk": "ATK_BENIHIME_RECONSTRUCT"}
+			],
+			"bio": "Former 12th Division Captain and brilliant inventor who commands Benihime with effortless composure.",
+			"recruit_hint": "Assist Urahara's Senkaimon investigation in Karakura Town"
+		},
+		{
+			"id": "CHAR_KENPACHI", "name": "Kenpachi Zaraki", "title": "11th Division Captain", "franchise": "Bleach",
+			"role": "Berserker", "element": "Raw Reiatsu", "model": "res://assets/characters/bleach_rigged/scenes/Kenpachi.tscn", "has_custom_model": true, "rigged": true, "priority": false,
+			"base_hp": 275, "base_atk": 48, "base_def": 22, "base_spd": 88,
+			"growth_hp": 18.0, "growth_atk": 3.6, "growth_def": 1.6, "growth_spd": 1.1,
+			"color": Color(0.96, 0.78, 0.16),
+			"attacks": ["ATK_ZARAKI_CLEAVE", "ATK_BATTLE_FRENZY", "ATK_REIATSU_CRUSH", "ATK_KENDO_TWO_HAND"],
+			"transforms": [
+				{"name": "Eyepatch Off: Nozarashi", "unlock_lv": 5, "sp_cost": 50, "atk_mult": 1.45, "spd_mult": 1.18, "aura": Color(1.0, 0.84, 0.16), "bonus_atk": "ATK_NOZARASHI_CLEAVE"}
+			],
+			"bio": "Battle-crazed Captain of Squad 11 who wears a reiatsu-sealing eyepatch just to prolong a good duel.",
+			"recruit_hint": "Earn Kenpachi's respect during Soul Society Infiltration"
+		},
+		{
+			"id": "CHAR_GRIMMJOW", "name": "Grimmjow Jaegerjaquez", "title": "Sexta Espada (#6)", "franchise": "Bleach",
+			"role": "Striker", "element": "Azure Cero", "model": "res://assets/characters/bleach_rigged/scenes/Grimmjow.tscn", "has_custom_model": true, "rigged": true, "priority": false,
+			"base_hp": 238, "base_atk": 46, "base_def": 18, "base_spd": 98,
+			"growth_hp": 15.0, "growth_atk": 3.4, "growth_def": 1.3, "growth_spd": 1.6,
+			"color": Color(0.18, 0.72, 0.98),
+			"attacks": ["ATK_PANTERA_CLAW", "ATK_CERO_BARRAGE", "ATK_GARRA_PANTERA", "ATK_GRAN_REY_CERO"],
+			"transforms": [
+				{"name": "Resurreccion: Pantera", "unlock_lv": 5, "sp_cost": 50, "atk_mult": 1.40, "spd_mult": 1.34, "aura": Color(0.16, 0.82, 1.0), "bonus_atk": "ATK_DESGARRON"}
+			],
+			"bio": "Ferocious Sixth Espada who lives to crush worthy rivals with blistering speed and Gran Rey Cero.",
+			"recruit_hint": "Best Grimmjow in Hueco Mundo and forge an uneasy alliance"
+		},
+		{
+			"id": "CHAR_AIZEN", "name": "Sosuke Aizen", "title": "Lord of Las Noches", "franchise": "Bleach",
+			"role": "Mastermind", "element": "Illusion / Kido", "model": "res://assets/characters/bleach_rigged/scenes/Aizen.tscn", "has_custom_model": true, "rigged": true, "priority": false,
+			"base_hp": 255, "base_atk": 47, "base_def": 22, "base_spd": 97,
+			"growth_hp": 16.5, "growth_atk": 3.5, "growth_def": 1.7, "growth_spd": 1.5,
+			"color": Color(0.66, 0.34, 0.96),
+			"attacks": ["ATK_KYOKA_SLASH", "ATK_SHATTER_ILLUSION", "ATK_RAIKOHU", "ATK_KUROHITSUGI"],
+			"transforms": [
+				{"name": "Hogyoku Transcendence", "unlock_lv": 6, "sp_cost": 55, "atk_mult": 1.44, "spd_mult": 1.28, "aura": Color(0.76, 0.42, 1.0), "bonus_atk": "ATK_FRAGOR"}
+			],
+			"bio": "Architect of the Hogyoku whose Kyoka Suigetsu commands absolute hypnosis over all five senses.",
+			"recruit_hint": "Complete the Inner World & Las Noches Bleach Finale"
 		}
 	]
 
@@ -469,13 +566,53 @@ static func get_enemies() -> Dictionary:
 			"id": "EN_DUMMY", "name": "Nexus Training Bot", "franchise": "Nexus", "model": "enemy_buggy",
 			"archetype": "MELEE", "hp": 125, "atk": 12, "def": 8, "spd": 60, "xp": 95,
 			"color": Color(0.24, 0.86, 0.96), "move": "Practice Strike", "fx": "punch"
+		},
+		# --- BLEACH ENEMIES & MULTI-PHASE BOSSES ---
+		"EN_HOLLOW_STALKER": {
+			"id": "EN_HOLLOW_STALKER", "name": "Karakura Hollow Stalker", "franchise": "Bleach", "model": "res://assets/characters/bleach_rigged/scenes/Grimmjow.tscn",
+			"archetype": "MELEE", "hp": 220, "atk": 28, "def": 13, "spd": 82, "xp": 210,
+			"color": Color(0.86, 0.24, 0.34), "move": "Hollow Claw Rend", "fx": "slash"
+		},
+		"EN_MENOS_GRANDE": {
+			"id": "EN_MENOS_GRANDE", "name": "Menos Grande Gillian", "franchise": "Bleach", "model": "res://assets/characters/bleach_rigged/scenes/Aizen.tscn",
+			"archetype": "DEFENSIVE", "hp": 340, "atk": 34, "def": 18, "spd": 74, "xp": 310,
+			"color": Color(0.78, 0.14, 0.22), "move": "Crimson Gillian Cero", "fx": "beam"
+		},
+		"EN_SEIREITEI_GUARD": {
+			"id": "EN_SEIREITEI_GUARD", "name": "Gotei 13 Division Officer", "franchise": "Bleach", "model": "res://assets/characters/bleach_rigged/scenes/Urahara.tscn",
+			"archetype": "SUPPORT", "hp": 265, "atk": 31, "def": 17, "spd": 88, "xp": 260,
+			"color": Color(0.24, 0.62, 0.94), "move": "Hado #31: Shakkaho", "fx": "beam"
+		},
+		"EN_KENPACHI_BOSS": {
+			"id": "EN_KENPACHI_BOSS", "name": "Captain Kenpachi Zaraki", "franchise": "Bleach", "model": "res://assets/characters/bleach_rigged/scenes/Kenpachi.tscn",
+			"archetype": "BOSS", "boss": true, "hp": 460, "atk": 44, "def": 20, "spd": 89, "xp": 540,
+			"color": Color(0.96, 0.78, 0.16), "move": "Zaraki Brutal Cleave", "fx": "slash",
+			"phase2": {"hp_ratio": 0.50, "name": "EYEPATCH REMOVED!", "line": "Kenpachi tears off his eyepatch: 'Now let's see if you can survive my real reiatsu!!'", "move": "Ryodan Two-Hand Slash", "power": 1.88, "fx": "slash", "aura": Color(1.0, 0.84, 0.16)}
+		},
+		"EN_GRIMMJOW_BOSS": {
+			"id": "EN_GRIMMJOW_BOSS", "name": "Grimmjow (Espada #6)", "franchise": "Bleach", "model": "res://assets/characters/bleach_rigged/scenes/Grimmjow.tscn",
+			"archetype": "BOSS", "boss": true, "hp": 490, "atk": 45, "def": 19, "spd": 98, "xp": 590,
+			"color": Color(0.18, 0.72, 0.98), "move": "Gran Rey Cero", "fx": "beam",
+			"phase2": {"hp_ratio": 0.50, "name": "GRIND, PANTERA!!", "line": "Blue lightning shatters the white sands: 'Show me everything you've got, Soul Reaper!'", "move": "Desgarron", "power": 1.92, "fx": "slash", "aura": Color(0.16, 0.84, 1.0)}
+		},
+		"EN_INNER_HOLLOW": {
+			"id": "EN_INNER_HOLLOW", "name": "Hollow Zangetsu", "franchise": "Bleach", "model": "res://assets/characters/bleach_rigged/scenes/Ichigo.tscn",
+			"archetype": "BOSS", "boss": true, "hp": 510, "atk": 46, "def": 20, "spd": 99, "xp": 620,
+			"color": Color(0.92, 0.14, 0.18), "move": "Black Getsuga Tensho", "fx": "beam",
+			"phase2": {"hp_ratio": 0.50, "name": "INSTINCT UNLEASHED!", "line": "Hollow Zangetsu laughs across the tilted skyscrapers: 'The king and his horse — prove who rides!'", "move": "Final Black Getsuga", "power": 1.95, "fx": "beam", "aura": Color(0.95, 0.14, 0.22)}
+		},
+		"EN_AIZEN_BOSS": {
+			"id": "EN_AIZEN_BOSS", "name": "Sosuke Aizen", "franchise": "Bleach", "model": "res://assets/characters/bleach_rigged/scenes/Aizen.tscn",
+			"archetype": "BOSS", "boss": true, "hp": 560, "atk": 48, "def": 23, "spd": 99, "xp": 720,
+			"color": Color(0.66, 0.34, 0.96), "move": "Hado #90: Kurohitsugi", "fx": "beam",
+			"phase2": {"hp_ratio": 0.50, "name": "HOGYOKU TRANSCENDENCE!", "line": "Violet light fractures reality: 'Admiration is the emotion furthest from understanding.'", "move": "Hogyoku Fragor", "power": 2.00, "fx": "beam", "aura": Color(0.76, 0.42, 1.0)}
 		}
 	}
 
 static func get_locations() -> Dictionary:
 	return {
 		# HUB (1)
-		"LOC_NEXUS":         {"id": "LOC_NEXUS",         "name": "The Nexus Sky Citadel",      "franchise": "Nexus",         "playable_3d": true, "scene": "res://anu_worlds_v7/scenes/Nexus_Hub.tscn", "map": "res://assets/worlds/Nexus_Hub.glb", "water_y": -1.2, "bx": 32.5, "bz": 32.5, "sky_top": Color(0.22, 0.16, 0.58), "sky_hor": Color(0.95, 0.58, 0.82), "desc": "Interdimensional floating hub connecting One Piece, Naruto, and Dragon Ball Z."},
+		"LOC_NEXUS":         {"id": "LOC_NEXUS",         "name": "The Nexus Sky Citadel",      "franchise": "Nexus",         "playable_3d": true, "scene": "res://anu_worlds_v7/scenes/Nexus_Hub.tscn", "map": "res://assets/worlds/Nexus_Hub.glb", "water_y": -1.2, "bx": 32.5, "bz": 32.5, "sky_top": Color(0.22, 0.16, 0.58), "sky_hor": Color(0.95, 0.58, 0.82), "desc": "Interdimensional floating hub connecting One Piece, Naruto, Dragon Ball Z, and Bleach."},
 		# NARUTO (6 — ALL PLAYABLE 3D)
 		"LOC_NAR_KONOHA":    {"id": "LOC_NAR_KONOHA",    "name": "Konohagakure (Hidden Leaf)", "franchise": "Naruto",        "playable_3d": true, "map": "res://models/map_konoha.glb",        "water_y": -1.2, "bx": 92.0, "bz": 92.0, "sky_top": Color(0.18, 0.54, 0.96), "sky_hor": Color(0.92, 0.97, 1.0),  "desc": "Main village streets, Hokage Rock, Ninja Academy, Ichiraku Ramen & Training Ground 7."},
 		"LOC_NAR_WAVES":     {"id": "LOC_NAR_WAVES",     "name": "Land of Waves (Great Bridge)","franchise": "Naruto",       "playable_3d": true, "scene": "res://anu_worlds_v7/scenes/Land_of_Waves.tscn", "map": "res://assets/worlds/Land_of_Waves.glb", "water_y": -0.4, "bx": 36.5, "bz": 36.5, "sky_top": Color(0.38, 0.54, 0.66), "sky_hor": Color(0.78, 0.86, 0.92), "desc": "Great Naruto Bridge, coastal village & misty pine path where Team 7 faces Zabuza & Haku."},
@@ -501,6 +638,11 @@ static func get_locations() -> Dictionary:
 		"LOC_DB_TOURNAMENT": {"id": "LOC_DB_TOURNAMENT", "name": "World Martial Arts Arena",   "franchise": "Dragon Ball Z", "playable_3d": true, "map": "",                                   "water_y": -2.0, "bx": 34.0, "bz": 34.0, "sky_top": Color(0.16, 0.56, 0.94), "sky_hor": Color(0.92, 0.96, 1.0),  "desc": "Papaya Island Tenkaichi Budokai tiled ring, dragon gatehouse & grandstands."},
 		"LOC_DB_NAMEK":      {"id": "LOC_DB_NAMEK",      "name": "Planet Namek",               "franchise": "Dragon Ball Z", "playable_3d": true, "scene": "res://anu_worlds_v7/scenes/Namek_Landscape.tscn", "map": "res://assets/worlds/Namek_Landscape.glb", "water_y": -0.6, "bx": 38.5, "bz": 38.5, "sky_top": Color(0.14, 0.68, 0.44), "sky_hor": Color(0.62, 0.96, 0.72), "desc": "Emerald-sky alien world, turquoise sea, blue Ajisa trees & Guru's Village."},
 		"LOC_DB_CELL_ARENA": {"id": "LOC_DB_CELL_ARENA", "name": "Cell Games Plateau",         "franchise": "Dragon Ball Z", "playable_3d": true, "scene": "res://assets/worlds/anu_story_maps/scenes/Cell_Games_Plateau.tscn", "map": "res://assets/worlds/anu_story_maps/Cell_Games_Plateau.glb", "water_y": -3.0, "bx": 86.0, "bz": 86.0, "sky_top": Color(0.20, 0.52, 0.90), "sky_hor": Color(0.90, 0.86, 0.70), "desc": "Sweeping rocky mesa with Capsule Forward Base, Gravity Training Crater, Lookout Overlook, Ancient Rift Shrine & Cell Games Ring."},
+		# BLEACH (4 — ALL KONOHA-SCALE PLAYABLE 3D)
+		"LOC_BL_KARAKURA":   {"id": "LOC_BL_KARAKURA",   "name": "Karakura Town",              "franchise": "Bleach",        "playable_3d": true, "scene": "res://assets/worlds/anu_story_maps/scenes/Karakura_Town.tscn", "map": "res://assets/worlds/anu_story_maps/Karakura_Town.glb", "water_y": -3.0, "bx": 86.0, "bz": 86.0, "sky_top": Color(0.16, 0.36, 0.72), "sky_hor": Color(0.92, 0.68, 0.46), "desc": "Modern Japanese riverside town featuring Kurosaki Clinic, Urahara Shop, Karakura High School, shopping arcade & river promenade."},
+		"LOC_BL_SEIREITEI":  {"id": "LOC_BL_SEIREITEI",  "name": "Seireitei (Soul Society)",   "franchise": "Bleach",        "playable_3d": true, "scene": "res://assets/worlds/anu_story_maps/scenes/Seireitei.tscn", "map": "res://assets/worlds/anu_story_maps/Seireitei.glb", "water_y": -3.0, "bx": 86.0, "bz": 86.0, "sky_top": Color(0.18, 0.48, 0.88), "sky_hor": Color(0.88, 0.93, 0.98), "desc": "White-walled Soul Reaper citadel with West Gate, 11th Division Barracks, Sokyoku Hill, Senzaikyu Tower & noble courtyards."},
+		"LOC_BL_HUECO":      {"id": "LOC_BL_HUECO",      "name": "Hueco Mundo & Las Noches",   "franchise": "Bleach",        "playable_3d": true, "scene": "res://assets/worlds/anu_story_maps/scenes/Hueco_Mundo.tscn", "map": "res://assets/worlds/anu_story_maps/Hueco_Mundo.glb", "water_y": -3.0, "bx": 86.0, "bz": 86.0, "sky_top": Color(0.05, 0.07, 0.14), "sky_hor": Color(0.24, 0.30, 0.42), "desc": "Endless moonlit white-sand desert, quartz-pillar ruins, Menos forest rim & the monumental white dome fortress of Las Noches."},
+		"LOC_BL_INNER_WORLD":{"id": "LOC_BL_INNER_WORLD","name": "Ichigo's Inner World",       "franchise": "Bleach",        "playable_3d": true, "scene": "res://assets/worlds/anu_story_maps/scenes/Ichigo_Inner_World.tscn", "map": "res://assets/worlds/anu_story_maps/Ichigo_Inner_World.glb", "water_y": -3.0, "bx": 86.0, "bz": 86.0, "sky_top": Color(0.14, 0.38, 0.74), "sky_hor": Color(0.70, 0.84, 0.96), "desc": "Surreal horizontal glass-skyscraper realm suspended in cloudlight with Zangetsu's Rain Spire, Mirror Plaza & Shattered Clocktower."}
 	}
 
 static func get_quests() -> Array:
@@ -727,7 +869,18 @@ static func get_portals() -> Array:
 		{"label": "BACK TO WEST CITY",       "from": "LOC_DB_KAME",       "to": "LOC_DB_WESTCITY",   "pos": Vector3(0, 0, 16),   "color": Color(0.98, 0.56, 0.14)},
 		{"label": "SPACESHIP TO NAMEK",      "from": "LOC_DB_TOURNAMENT", "to": "LOC_DB_NAMEK",      "pos": Vector3(18, 0, 18),  "color": Color(0.22, 0.88, 0.56)},
 		{"label": "CELL GAMES ARENA",        "from": "LOC_DB_NAMEK",      "to": "LOC_DB_CELL_ARENA", "pos": Vector3(0, 0, 22),   "color": Color(0.36, 0.92, 0.36)},
-		{"label": "NEXUS HUB",               "from": "LOC_DB_CELL_ARENA", "to": "LOC_NEXUS",         "pos": Vector3(0, 0, 22),   "color": Color(0.88, 0.26, 0.78)}
+		{"label": "NEXUS HUB",               "from": "LOC_DB_CELL_ARENA", "to": "LOC_NEXUS",         "pos": Vector3(0, 0, 22),   "color": Color(0.88, 0.26, 0.78)},
+
+		# BLEACH CONNECTED REALMS (ALL 4 WORLDS + NEXUS GATEWAY)
+		{"label": "BLEACH: KARAKURA TOWN",   "from": "LOC_NEXUS",          "to": "LOC_BL_KARAKURA",    "pos": Vector3(0, 0, -18),   "color": Color(0.96, 0.44, 0.12)},
+		{"label": "SENKAIMON: SEIREITEI",    "from": "LOC_BL_KARAKURA",    "to": "LOC_BL_SEIREITEI",   "pos": Vector3(24, 0, 18),   "color": Color(0.88, 0.94, 1.0)},
+		{"label": "NEXUS HUB",               "from": "LOC_BL_KARAKURA",    "to": "LOC_NEXUS",          "pos": Vector3(-24, 0, 18),  "color": Color(0.88, 0.26, 0.78)},
+		{"label": "GARGANTA: HUECO MUNDO",   "from": "LOC_BL_SEIREITEI",   "to": "LOC_BL_HUECO",       "pos": Vector3(24, 0, 18),   "color": Color(0.24, 0.72, 1.0)},
+		{"label": "BACK TO KARAKURA TOWN",   "from": "LOC_BL_SEIREITEI",   "to": "LOC_BL_KARAKURA",    "pos": Vector3(-24, 0, 18),  "color": Color(0.96, 0.44, 0.12)},
+		{"label": "ENTER INNER WORLD",       "from": "LOC_BL_HUECO",       "to": "LOC_BL_INNER_WORLD", "pos": Vector3(24, 0, 18),   "color": Color(0.56, 0.32, 0.96)},
+		{"label": "BACK TO SEIREITEI",       "from": "LOC_BL_HUECO",       "to": "LOC_BL_SEIREITEI",   "pos": Vector3(-24, 0, 18),  "color": Color(0.88, 0.94, 1.0)},
+		{"label": "RETURN TO KARAKURA",      "from": "LOC_BL_INNER_WORLD", "to": "LOC_BL_KARAKURA",    "pos": Vector3(-22, 0, 20),  "color": Color(0.96, 0.44, 0.12)},
+		{"label": "NEXUS HUB",               "from": "LOC_BL_INNER_WORLD", "to": "LOC_NEXUS",          "pos": Vector3(22, 0, 20),   "color": Color(0.88, 0.26, 0.78)}
 	]
 
 static func get_dragon_balls() -> Array:

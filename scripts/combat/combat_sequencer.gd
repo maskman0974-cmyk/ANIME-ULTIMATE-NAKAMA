@@ -336,6 +336,38 @@ static func play_attack_sequence(
 			tw.tween_interval(0.18 / spd)
 
 	# --- STAGE 4 & 5: SYNCHRONIZED IMPACT + SAKUGA HITSTOP + ENEMY REACTION / K.O. FINISHER ---
+	var seq_state := {"impact_done": false, "complete_done": false}
+	var fire_impact := func():
+		if bool(seq_state["impact_done"]): return
+		seq_state["impact_done"] = true
+		if on_impact.is_valid():
+			on_impact.call()
+	var fire_complete := func():
+		if bool(seq_state["complete_done"]): return
+		seq_state["complete_done"] = true
+		if not bool(seq_state["impact_done"]):
+			fire_impact.call()
+		if is_instance_valid(a_node):
+			a_node.position = home_pos
+			a_node.rotation = Vector3(0.0, home_rot_y, 0.0)
+			a_node.scale = Vector3.ONE
+			CharAnimController.set_expression(a_node, "neutral", 0.0)
+			CharAnimController.play_clip(a_node, "idle", 0.14)
+		if combat_cam:
+			combat_cam.set_overview(5.0)
+		if on_complete.is_valid():
+			on_complete.call()
+
+	# Guaranteed anti-freeze watchdog fallback: if any tween/callback stalls or node is freed,
+	# recover attacker, reset camera framing, and complete turn reliably.
+	if host != null and host.is_inside_tree():
+		var watchdog_sec: float = clampf(4.6 / spd, 1.8, 7.0)
+		var wd_timer := host.get_tree().create_timer(watchdog_sec)
+		wd_timer.timeout.connect(func():
+			if not bool(seq_state["complete_done"]):
+				fire_complete.call()
+		)
+
 	var ko_extra_hold := {"extra": 0.0}
 	tw.tween_callback(func():
 		# Track who was alive BEFORE damage so we detect fresh K.O.s accurately!
@@ -343,8 +375,7 @@ static func play_attack_sequence(
 		for tgt in targets:
 			alive_before[tgt] = int(tgt.get("hp", 1)) > 0
 
-		if on_impact.is_valid():
-			on_impact.call()
+		fire_impact.call()
 
 		var freshly_ko: Array = []
 		for tgt in targets:
@@ -395,13 +426,15 @@ static func play_attack_sequence(
 	# Reaction / K.O. dramatic showcase window (scaled cleanly by Battle Speed)
 	tw.tween_interval(impact_hold_sec / spd)
 	tw.tween_callback(func():
-		if float(ko_extra_hold["extra"]) > 0.0:
+		if bool(seq_state["complete_done"]): return
+		if float(ko_extra_hold["extra"]) > 0.0 and host != null and host.is_inside_tree():
 			var t_ko := host.get_tree().create_timer(float(ko_extra_hold["extra"]) / spd)
 			t_ko.timeout.connect(func():
-				_recover_attacker(host, a_node, home_pos, home_rot_y, combat_cam, on_complete, spd)
+				if not bool(seq_state["complete_done"]):
+					_recover_attacker(host, a_node, home_pos, home_rot_y, combat_cam, fire_complete, spd)
 			)
 		else:
-			_recover_attacker(host, a_node, home_pos, home_rot_y, combat_cam, on_complete, spd)
+			_recover_attacker(host, a_node, home_pos, home_rot_y, combat_cam, fire_complete, spd)
 	)
 
 static func _apply_intro_camera(combat_cam: CombatCamera, shot: String, actor_pos: Vector3, target_pos: Vector3, side: String, is_ultimate: bool) -> void:
@@ -551,19 +584,29 @@ static func play_transformation_sequence(
 	CombatVFX.attach_aura(node, col, with_bolts)
 	CombatVFX.spawn_ko_shockwave(host, arena_root, node.position, col)
 
-	var tw := host.create_tween()
-	tw.tween_property(node, "scale", Vector3(1.14, 1.14, 1.14), 0.34 / spd).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.58 / spd)
-	tw.tween_property(node, "scale", Vector3.ONE, 0.20 / spd)
-	tw.tween_callback(func():
+	var tf_done := {"done": false}
+	var finish_tf := func():
+		if bool(tf_done["done"]): return
+		tf_done["done"] = true
 		if is_instance_valid(node):
+			node.scale = Vector3.ONE
 			CharAnimController.set_expression(node, "neutral", 0.0)
 			CharAnimController.play_clip(node, "idle", 0.14)
 		if combat_cam:
 			combat_cam.set_overview(5.0)
 		if on_complete.is_valid():
 			on_complete.call()
-	)
+	if host != null and host.is_inside_tree():
+		var tf_wd := host.get_tree().create_timer(clampf(3.0 / spd, 1.4, 5.0))
+		tf_wd.timeout.connect(func():
+			if not bool(tf_done["done"]): finish_tf.call()
+		)
+
+	var tw := host.create_tween()
+	tw.tween_property(node, "scale", Vector3(1.14, 1.14, 1.14), 0.34 / spd).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.58 / spd)
+	tw.tween_property(node, "scale", Vector3.ONE, 0.20 / spd)
+	tw.tween_callback(finish_tf)
 
 static func _play_target_hit_reaction(host: Node, tn: Node3D, from_pos: Vector3, is_ko: bool, spd: float) -> void:
 	var orig_pos: Vector3 = tn.position
@@ -606,21 +649,21 @@ static func _get_choreography(aid: String, fx: String, is_aoe: bool) -> String:
 			return "z_vanish_combo"
 		"ATK_BAJRANG", "ATK_CHERRY_SMASH", "ATK_SAKURA_CRATER", "ATK_SAKURA_BYAKUGO", "ATK_WB_HELM":
 			return "sky_slam"
-		"ATK_ONI_GIRI", "ATK_3000_WORLDS", "ATK_ASHURA", "ATK_KUSANAGI", "ATK_DIVINE_DEP", "ATK_SHANKS_GRYPHON", "ATK_SHANKS_CRIMSON", "ATK_WB_NAGINATA", "ATK_LAW_AMPUTATE", "ATK_MADARA_GUNBAI", "ATK_MADARA_SUSAN", "ATK_TRK_SHINING":
+		"ATK_ONI_GIRI", "ATK_3000_WORLDS", "ATK_ASHURA", "ATK_KUSANAGI", "ATK_DIVINE_DEP", "ATK_SHANKS_GRYPHON", "ATK_SHANKS_CRIMSON", "ATK_WB_NAGINATA", "ATK_LAW_AMPUTATE", "ATK_MADARA_GUNBAI", "ATK_MADARA_SUSAN", "ATK_TRK_SHINING", "ATK_ZANGETSU_CLEAVE", "ATK_BANKAI_FLASH", "ATK_KYOKA_SLASH", "ATK_NAKE_BENIHIME", "ATK_KAMISORI_BENIHIME", "ATK_ZARAKI_CLEAVE", "ATK_KENDO_TWO_HAND", "ATK_NOZARASHI_CLEAVE":
 			return "iaijutsu_dash"
-		"ATK_TATSUMAKI", "ATK_DIABLE", "ATK_SANJI_PARTY", "ATK_NAMI_GUST", "ATK_NAMI_CYCLONE":
+		"ATK_TATSUMAKI", "ATK_DIABLE", "ATK_SANJI_PARTY", "ATK_NAMI_GUST", "ATK_NAMI_CYCLONE", "ATK_GARRA_PANTERA", "ATK_BATTLE_FRENZY":
 			return "spin_vortex"
-		"ATK_CHIDORI", "ATK_RAIKIRI", "ATK_ROOM_SHAM", "ATK_LAW_SHAMBLES", "ATK_LAW_INJECTION", "ATK_ITACHI_TSUKU":
+		"ATK_CHIDORI", "ATK_RAIKIRI", "ATK_ROOM_SHAM", "ATK_LAW_SHAMBLES", "ATK_LAW_INJECTION", "ATK_ITACHI_TSUKU", "ATK_SHATTER_ILLUSION", "ATK_CHIGASUMI_SHIELD", "ATK_BENIHIME_RECONSTRUCT":
 			return "lightning_thrust"
 		"ATK_CLONES":
 			return "clone_assault"
 		"ATK_RASENGAN", "ATK_RASENSHUR":
 			return "rasengan_charge"
-		"ATK_CLIMA_BOLT", "ATK_ZEUS_TEMP", "ATK_INDRA_ARROW", "ATK_METEOR_DROP", "ATK_SPIRIT_BOMB", "ATK_SAND_COFFIN", "ATK_AMATERASU", "ATK_KAMUI", "ATK_GAARA_WAVE", "ATK_FRI_SUPERNOVA", "ATK_TRK_HEATDOME":
+		"ATK_CLIMA_BOLT", "ATK_ZEUS_TEMP", "ATK_INDRA_ARROW", "ATK_METEOR_DROP", "ATK_SPIRIT_BOMB", "ATK_SAND_COFFIN", "ATK_AMATERASU", "ATK_KAMUI", "ATK_GAARA_WAVE", "ATK_FRI_SUPERNOVA", "ATK_TRK_HEATDOME", "ATK_KUROHITSUGI", "ATK_FRAGOR", "ATK_MUGETSU", "ATK_REIATSU_CRUSH":
 			return "sky_summon"
-		"ATK_KAMEHAMEHA", "ATK_GALICK_GUN", "ATK_FINAL_FLASH", "ATK_MASENKO", "ATK_SPEC_BEAM", "ATK_SHANKS_HAKI", "ATK_ITACHI_FIRE", "ATK_GAARA_SPEAR", "ATK_MADARA_FLAME", "ATK_VEG_BIGBANG", "ATK_GOHAN_MASENKO", "ATK_PIC_LIGHTGREN", "ATK_TRK_BUSTER":
+		"ATK_KAMEHAMEHA", "ATK_GALICK_GUN", "ATK_FINAL_FLASH", "ATK_MASENKO", "ATK_SPEC_BEAM", "ATK_SHANKS_HAKI", "ATK_ITACHI_FIRE", "ATK_GAARA_SPEAR", "ATK_MADARA_FLAME", "ATK_VEG_BIGBANG", "ATK_GOHAN_MASENKO", "ATK_PIC_LIGHTGREN", "ATK_TRK_BUSTER", "ATK_GETSUGA_TENSHO", "ATK_BLACK_GETSUGA", "ATK_GRAN_REY_CERO", "ATK_DESGARRON", "ATK_RAIKOHU":
 			return "beam_cannon"
-		"ATK_KUNAI", "ATK_DEATH_BEAM", "ATK_BURNING_ATK", "ATK_POWER_BLITZ", "ATK_GURA_QUAKE", "ATK_ITACHI_CROW", "ATK_GAARA_SHUR", "ATK_PIC_HELLZONE", "ATK_FRI_SAUCER", "ATK_A18_ACCEL":
+		"ATK_KUNAI", "ATK_DEATH_BEAM", "ATK_BURNING_ATK", "ATK_POWER_BLITZ", "ATK_GURA_QUAKE", "ATK_ITACHI_CROW", "ATK_GAARA_SHUR", "ATK_PIC_HELLZONE", "ATK_FRI_SAUCER", "ATK_A18_ACCEL", "ATK_PANTERA_CLAW", "ATK_CERO_BARRAGE", "ATK_SHIBARI_BENIHIME":
 			return "barrage_volley"
 		_:
 			if fx in ["beam", "galick", "final_flash", "spirit"]:
@@ -754,6 +797,44 @@ static func _spawn_signature_vfx(host: Node, arena_root: Node3D, audio_mgr: Audi
 			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(1.0, 0.78, 0.20), 5, false)
 		"ATK_POWER_BLITZ", "ATK_A18_SADISTIC", "ATK_A18_ACCEL":
 			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(0.24, 0.78, 1.0), 7, false)
+		# --- BLEACH SIGNATURE 3D VFX (ICHIGO, AIZEN, GRIMMJOW, URAHARA, KENPACHI) ---
+		"ATK_ZANGETSU_CLEAVE", "ATK_BANKAI_FLASH":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.25, 0.72, 1.0), true, 4)
+		"ATK_GETSUGA_TENSHO":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.32, 0.82, 1.0), true, 5)
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.78, 0.96, 1.0), Color(0.18, 0.62, 1.0), 0.72)
+		"ATK_BLACK_GETSUGA", "ATK_MUGETSU":
+			CombatVFX.spawn_black_flames(host, arena_root, to_pos)
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.92, 0.12, 0.16), false, 6)
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.95, 0.16, 0.20), Color(0.08, 0.04, 0.10), 0.86)
+		"ATK_KYOKA_SLASH":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.76, 0.52, 1.0), true, 4)
+		"ATK_SHATTER_ILLUSION":
+			CombatVFX.spawn_room_dome(host, arena_root, to_pos)
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.84, 0.64, 1.0), false, 5)
+		"ATK_KUROHITSUGI":
+			CombatVFX.spawn_kamui_vortex(host, arena_root, to_pos)
+			CombatVFX.spawn_black_flames(host, arena_root, to_pos)
+		"ATK_RAIKOHU", "ATK_FRAGOR":
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.96, 0.78, 1.0), Color(0.54, 0.16, 0.96), 0.82)
+		"ATK_PANTERA_CLAW", "ATK_GARRA_PANTERA":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.18, 0.82, 1.0), true, 5)
+		"ATK_CERO_BARRAGE":
+			CombatVFX.spawn_projectile_barrage(host, arena_root, from_pos, to_pos, Color(0.16, 0.74, 1.0), 8, false)
+		"ATK_GRAN_REY_CERO", "ATK_DESGARRON":
+			CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, Color(0.66, 0.96, 1.0), Color(0.08, 0.48, 0.98), 0.84)
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.18, 0.86, 1.0), false, 5)
+		"ATK_NAKE_BENIHIME", "ATK_KAMISORI_BENIHIME":
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(0.94, 0.18, 0.24), true, 4)
+		"ATK_CHIGASUMI_SHIELD", "ATK_SHIBARI_BENIHIME", "ATK_BENIHIME_RECONSTRUCT":
+			CombatVFX.spawn_room_dome(host, arena_root, to_pos)
+			CombatVFX.spawn_impact_burst(host, arena_root, to_pos, Color(0.94, 0.22, 0.28), 1.65)
+		"ATK_ZARAKI_CLEAVE", "ATK_KENDO_TWO_HAND", "ATK_NOZARASHI_CLEAVE":
+			CombatVFX.spawn_haki_cleave(host, arena_root, from_pos, to_pos)
+			CombatVFX.spawn_sword_slash(host, arena_root, to_pos, Color(1.0, 0.84, 0.18), false, 6)
+		"ATK_REIATSU_CRUSH", "ATK_BATTLE_FRENZY":
+			CombatVFX.spawn_vortex_column(host, arena_root, to_pos, Color(1.0, 0.82, 0.14), 5.6)
+			CombatVFX.spawn_air_crack_quake(host, arena_root, from_pos, to_pos)
 		_:
 			if fx == "beam":
 				CombatVFX.spawn_energy_beam(host, arena_root, from_pos, to_pos, col.lightened(0.35), col, 0.54)
@@ -765,7 +846,7 @@ static func _spawn_signature_vfx(host: Node, arena_root: Node3D, audio_mgr: Audi
 				CombatVFX.spawn_shadow_clones(host, arena_root, from_pos, to_pos, col)
 			else:
 				CombatVFX.spawn_impact_burst(host, arena_root, to_pos, col, 1.2)
-	if audio_mgr and aid in ["ATK_RED_HAWK", "ATK_BAJRANG", "ATK_FINAL_FLASH", "ATK_RASENSHUR", "ATK_SPIRIT_BOMB", "ATK_METEOR_DROP", "ATK_DIVINE_DEP", "ATK_GURA_QUAKE", "ATK_IFRIT_BOEUF", "ATK_FRI_SUPERNOVA", "ATK_TRK_HEATDOME"]:
+	if audio_mgr and aid in ["ATK_RED_HAWK", "ATK_BAJRANG", "ATK_FINAL_FLASH", "ATK_RASENSHUR", "ATK_SPIRIT_BOMB", "ATK_METEOR_DROP", "ATK_DIVINE_DEP", "ATK_GURA_QUAKE", "ATK_IFRIT_BOEUF", "ATK_FRI_SUPERNOVA", "ATK_TRK_HEATDOME", "ATK_BLACK_GETSUGA", "ATK_MUGETSU", "ATK_KUROHITSUGI", "ATK_FRAGOR", "ATK_GRAN_REY_CERO", "ATK_DESGARRON", "ATK_BENIHIME_RECONSTRUCT", "ATK_NOZARASHI_CLEAVE"]:
 		audio_mgr.play_sfx("boss_roar", -8.0)
 
 static func _compute_center(targets: Array, fallback: Vector3) -> Vector3:

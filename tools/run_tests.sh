@@ -110,6 +110,9 @@ case "$cmd" in
   fixpack)
     run_suite "scripts/tests/verify_movement_baratie_combat.gd"
     ;;
+  v23)
+    run_suite "scripts/tests/verify_v23_bleach_fixes_dualsense.gd"
+    ;;
   all)
     run_suite "scripts/tests/verify_v12_evolution.gd"
     run_suite "scripts/tests/verify_character_production.gd"
@@ -121,6 +124,7 @@ case "$cmd" in
     run_suite "scripts/tests/verify_v2_expansion_evolution.gd"
     run_suite "scripts/tests/verify_world_overhaul.gd"
     run_suite "scripts/tests/verify_movement_baratie_combat.gd"
+    run_suite "scripts/tests/verify_v23_bleach_fixes_dualsense.gd"
     ;;
   script)
     if [ $# -lt 2 ]; then

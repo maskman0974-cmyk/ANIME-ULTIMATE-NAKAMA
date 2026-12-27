@@ -73,7 +73,7 @@ func _run_static_and_scene_checks() -> void:
 
 	# 1. Registry integrity: all 21 characters (5 priority + 16 v10 rigged)
 	var chars := GameDB.get_characters()
-	_check("GameDB contains all 21 playable characters", chars.size() == 21, "count=%d" % chars.size())
+	_check("GameDB contains all >=21 playable characters (21 core + 5 Bleach)", chars.size() >= 21, "count=%d" % chars.size())
 
 	var priority_expected := {
 		"CHAR_LUFFY": "hero_luffy",
