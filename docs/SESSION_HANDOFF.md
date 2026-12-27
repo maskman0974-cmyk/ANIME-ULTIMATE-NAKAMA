@@ -5,25 +5,27 @@ Update this file at the end of every milestone or session. Next sessions should 
 ---
 
 ## Current State
-- **Last Updated**: 2026-12-26
-- **Primary Branch**: `dev/anu-main` (latest checkpoint: `checkpoint/pre-critical-movement-fix` @ `d0a915d`)
-- **Active Feature Branch**: `fix/critical-story-map-movement-vc22` (PR #9 targeting `dev/anu-main`, not auto-merged)
+- **Last Updated**: 2026-12-27
+- **Primary Branch**: `dev/anu-main` (latest checkpoint: `checkpoint/pre-bleach-ps5-update` @ `2231799`)
+- **Active Feature Branch**: `feat/fixes-bleach-expansion-ps5-vc23` (PR #10 targeting `dev/anu-main`, not auto-merged)
 - **Engine**: Godot `4.3.stable.official.77dcf97d8` (`GL Compatibility`)
-- **App Version (`export_presets.cfg`)**: `versionName = 14.2.0-v23-exported-collider-fix`, `versionCode = 22`, `com.anu.game`
+- **App Version (`export_presets.cfg`)**: `versionName = 15.0.0-v24-bleach-dualsense-fixes`, `versionCode = 23`, `com.anu.game`
 
-## Completed Work (V23 Critical Story-Map Movement Fix — `vc22`)
-1. **Root Cause Diagnosed & Proven (`docs/CRITICAL_MOVEMENT_FIX_REPORT.md`)**:
-   - All 10 maps where movement froze on Android (`Enies Lobby`, `Cell Games`, `Kame House Island`, `Mount Paozu`, `Wano Country`, `Dressrosa`, `Marineford`, `Sabaody Archipelago`, `Valley of the End`, `Sunagakure`) were the 10 scenes in `assets/worlds/anu_story_maps/scenes/*.tscn`.
-   - Godot 4.3's Android `.tscn -> .scn` binary exporter stripped `StaticBody3D`/`CollisionShape3D` nodes that had been attached as overridden children inside instanced `.glb` sub-scenes (`WorldBase`), leaving exported `.scn` files with `concave_tris = 0` and `ray_hit = NONE`.
-2. **Two-Layer Permanent Fix**:
-   - Updated `tools/build_story_map_scenes.gd`, `tools/build_story_map_scenes_v2.gd`, and `tools/build_story_map_scenes_v21.gd` to place all trimesh floor/terrain colliders under a top-level `WorldColliders` (`Node3D`) sibling of `WorldBase` (owned directly by the root scene) and re-baked all 10 story-map `.tscn` scenes + NavMeshes.
-   - Added a runtime self-healing collider guard in `scripts/main.gd::_load_location()` that automatically calls `_add_trimesh(winst)` if any loaded world scene has `0` non-border `StaticBody3D` nodes.
-3. **Verification & Android APK Delivery (`vc22`)**:
-   - Extended `scripts/tests/verify_movement_baratie_combat.gd` to test all 10 story maps end-to-end (`WorldColliders`, 4-dir joystick `_process()`, sprint, jump, camera yaw, character switch, followers, Save v2 reload).
-   - Full 10-suite regression (`./tools/run_tests.sh all`): **256 PASSED | 0 FAILED**.
-   - Built & signed `ANU-v14.2.0-v23-exported-collider-fix-vc22-f394bcd-debug.apk` (`334,995,447` bytes / `320M`, SHA-256 `59ca8ef4b4a69a45fa80cc76dade12b949c2961b146039bec6b27492bdb59e41`).
-   - Verified all 10 freshly exported binary `.scn` files in `.godot/exported/133200997/`: **10/10 PASSED** (`concave_tris` `1,368–3,508`, valid `ray_hit` at `PlayerSpawn`).
+## Completed Work (V24 Critical Fixes, Bleach Expansion & PS5 DualSense — `vc23`)
+1. **Critical Fixes (`scripts/combat/combat_camera.gd`, `scripts/combat/combat_sequencer.gd`, `scripts/main.gd`, `anu_worlds_v7/scenes/Nexus_Hub.tscn`)**:
+   - Redesigned `CombatCamera` with `frame_battlefield()` dynamic framing based on party size, enemy count, and boss height.
+   - Eliminated long-battle freezes via `combat_session_id` async guards, idempotent once-only `CombatSequencer` watchdog fallbacks, `combat_busy_elapsed` recovery in `_process()`, safe enemy auto-retargeting, and `vfx_root` child caps.
+   - Permanently fixed Nexus Sky Citadel falling-through by replacing the giant `GroundCollision` box with 208 real per-mesh trimesh `WorldColliders` (`15,090` tris) directly under `WorldGeometry`, verified in exported `Nexus_Hub.scn`.
+2. **Bleach Expansion (5 Rigged Heroes, 4 Konoha-Scale Worlds, 4 Story Arcs, 40 Portraits)**:
+   - Built & rigged `Ichigo`, `Aizen`, `Grimmjow`, `Urahara`, and `Kenpachi` (`32–40` bones, `9` blend shapes, `17` clips, `0` unweighted verts, 25 authentic attacks + 5 transformations + 3D VFX).
+   - Built & baked `Karakura_Town`, `Seireitei`, `Hueco_Mundo`, and `Ichigo_Inner_World` with top-level export-safe `WorldColliders` + NavMeshes (`386–669` polys), verified `5/5` in exported `.scn`.
+   - Added 4 interconnected Bleach story arcs (12 varied missions) in `scripts/story/story_db_bleach.gd` + 40 dialogue portraits in `assets/portraits/`.
+3. **PS5 DualSense Android Support (`scripts/core/gamepad_controller.gd`, `scripts/main.gd`, `scripts/core/game_state.gd`)**:
+   - Full Bluetooth/USB-C DualSense input across Exploration, Dialogue, Menus, and Combat with auto connect/disconnect prompt switching, radial deadzone & stick sensitivity settings persisted in Save v2, and 100% preserved touchscreen controls.
+4. **Verification & Delivery (`vc23`)**:
+   - `./tools/run_tests.sh all` (11 suites): **270 PASSED | 0 FAILED**.
+   - Built & signed `ANU-v15.0.0-v24-bleach-dualsense-fixes-vc23-e4e2a99-debug.apk` (`340,520,485` bytes / `325M`, SHA-256 `46e688aa60084bf2dc86309ef9cb7ccedc76d8200b6451204dd857d83c2c4fb7`).
 
 ## Next Steps
-1. Install `vc22` APK (`ANU-v14.2.0-v23-exported-collider-fix-vc22-f394bcd-debug.apk`) on the Android tablet and confirm movement in all 10 previously blocked maps.
+1. Install `vc23` APK on Android tablet to verify Nexus collision, dynamic battle camera, Bleach realms/heroes, and PS5 DualSense Bluetooth/USB-C pairing.
 2. Review and merge open PRs targeting `dev/anu-main`.
