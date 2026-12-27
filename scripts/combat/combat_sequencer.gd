@@ -95,7 +95,12 @@ static func play_attack_sequence(
 		else:
 			audio_mgr.play_sfx("click", -8.0)
 
+	if a_node.has_meta("_anu_active_tween"):
+		var prev_tw = a_node.get_meta("_anu_active_tween")
+		if prev_tw is Tween and is_instance_valid(prev_tw):
+			(prev_tw as Tween).kill()
 	var tw := host.create_tween()
+	a_node.set_meta("_anu_active_tween", tw)
 	var combat_clip: String = CharAnimController.pick_combat_clip(a_node, atk, choreo)
 	CharAnimController.set_expression(a_node, "expr_angry" if is_ultimate else "expr_determined", 1.0)
 	CharAnimController.play_clip(a_node, combat_clip, 0.08, true, spd)
@@ -134,7 +139,8 @@ static func play_attack_sequence(
 			tw.tween_callback(func():
 				if combat_cam: combat_cam.focus_impact(t_pos, true)
 				if fx_overlay and fx_overlay.has_method("trigger_combo_hit"): fx_overlay.trigger_combo_hit(3)
-				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+				if is_instance_valid(a_node):
+					_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
 			)
 
 		"iaijutsu_dash":
@@ -216,14 +222,16 @@ static func play_attack_sequence(
 			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
 			tw.tween_callback(func():
 				if combat_cam: combat_cam.focus_impact(target_center, is_ultimate)
-				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+				if is_instance_valid(a_node):
+					_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
 			)
 			tw.tween_property(a_node, "position:y", home_pos.y, 0.14 / spd)
 
 		"lightning_thrust":
 			# Low Lightning Charge -> Instant Blink-Thrust Piercing Strike!
 			tw.tween_callback(func():
-				CombatVFX.spawn_lightning_strike(host, arena_root, a_node.position, col, false)
+				if is_instance_valid(a_node):
+					CombatVFX.spawn_lightning_strike(host, arena_root, a_node.position, col, false)
 			)
 			tw.tween_interval(0.14 / spd)
 			tw.tween_callback(func():
@@ -236,7 +244,8 @@ static func play_attack_sequence(
 			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.10 / spd)
 			tw.tween_callback(func():
 				if combat_cam: combat_cam.focus_impact(target_center, true)
-				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+				if is_instance_valid(a_node):
+					_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
 			)
 			tw.tween_interval(0.14 / spd)
 
@@ -248,8 +257,9 @@ static func play_attack_sequence(
 			tw.parallel().tween_property(a_node, "scale", Vector3.ONE, 0.12 / spd)
 			tw.parallel().tween_property(a_node, "rotation:x", 0.24, 0.12 / spd)
 			tw.tween_callback(func():
-				if combat_cam: combat_cam.focus_beam(a_node.global_position, target_center, side)
-				_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
+				if is_instance_valid(a_node):
+					if combat_cam: combat_cam.focus_beam(a_node.global_position, target_center, side)
+					_spawn_signature_vfx(host, arena_root, audio_mgr, a_node.position, target_center, atk, fx_kind, col)
 			)
 			tw.tween_interval(0.34 / spd)
 

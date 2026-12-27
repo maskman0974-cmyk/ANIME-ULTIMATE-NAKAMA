@@ -113,6 +113,9 @@ case "$cmd" in
   v23)
     run_suite "scripts/tests/verify_v23_bleach_fixes_dualsense.gd"
     ;;
+  v24)
+    run_suite "scripts/tests/verify_v24_action_mode_and_fixes.gd"
+    ;;
   all)
     run_suite "scripts/tests/verify_v12_evolution.gd"
     run_suite "scripts/tests/verify_character_production.gd"
@@ -125,6 +128,7 @@ case "$cmd" in
     run_suite "scripts/tests/verify_world_overhaul.gd"
     run_suite "scripts/tests/verify_movement_baratie_combat.gd"
     run_suite "scripts/tests/verify_v23_bleach_fixes_dualsense.gd"
+    run_suite "scripts/tests/verify_v24_action_mode_and_fixes.gd"
     ;;
   script)
     if [ $# -lt 2 ]; then

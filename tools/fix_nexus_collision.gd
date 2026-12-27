@@ -74,6 +74,23 @@ func _run() -> void:
 		for ch in cur.get_children():
 			stack.append(ch)
 
+	# 2b. Fitted circular stone plaza sub-deck seal (world-horizontal beneath Y=0 tiles; eliminates micro-seams like (-12, 12) without inheriting WorldGeometry's 90-deg X rotation)
+	var seal_sb := StaticBody3D.new()
+	seal_sb.name = "PlazaSeamSeal"
+	seal_sb.collision_layer = 1
+	seal_sb.collision_mask = 1
+	wc.add_child(seal_sb)
+	seal_sb.owner = scene
+	seal_sb.global_transform = Transform3D(Basis.IDENTITY, Vector3(0.0, -0.22, 0.0))
+	var seal_cs := CollisionShape3D.new()
+	seal_cs.name = "Shape"
+	var cyl := CylinderShape3D.new()
+	cyl.radius = 23.5
+	cyl.height = 0.30
+	seal_cs.shape = cyl
+	seal_sb.add_child(seal_cs)
+	seal_cs.owner = scene
+
 	# 3. Verify PlayerSpawn sits cleanly on walkable trimesh ground
 	await physics_frame
 	await physics_frame

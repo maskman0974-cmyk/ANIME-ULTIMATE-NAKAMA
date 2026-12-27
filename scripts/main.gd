@@ -142,6 +142,7 @@ var combat_session_id := 0
 var combat_busy_elapsed := 0.0
 var combat_move_idx := 0
 var gamepad: GamepadController = null
+var action_combat: ActionCombatController = null
 var dex_filter := "ALL"
 var dex_selected_id := "CHAR_LUFFY"
 
@@ -168,6 +169,9 @@ func _ready() -> void:
 
 	_setup_scene_tree()
 	_build_ui()
+	action_combat = ActionCombatController.new()
+	add_child(action_combat)
+	action_combat.setup(self, ui)
 	_load_location("LOC_NEXUS", Vector3(0, 1.2, 10))
 	_set_mode("TITLE")
 
@@ -308,7 +312,7 @@ func _build_ui() -> void:
 	bvb.add_child(t_title)
 
 	var t_sub := Label.new()
-	t_sub.text = "VERSION 2.0 (v11.0)\nOne Piece × Naruto × Dragon Ball Z\n21 Heroes • 5-Man Party • Transformations • Lv 50"
+	t_sub.text = "One Piece × Naruto × Dragon Ball Z × Bleach\n26 Heroes • 27 Worlds • Classic & Real-Time Action Mode"
 	t_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t_sub.add_theme_font_size_override("font_size", 13); t_sub.modulate = Color(0.84, 0.94, 1.0)
 	bvb.add_child(t_sub)
@@ -325,12 +329,20 @@ func _build_ui() -> void:
 	btn_cont.custom_minimum_size = Vector2(0, 54); btn_cont.disabled = not gs.has_save_file()
 	mvb.add_child(btn_cont)
 
-	var btn_new := _make_btn("★  NEW GAME (VERSION 2.0)", Color(0.92, 0.44, 0.10), func():
+	var btn_new := _make_btn("★  NEW GAME", Color(0.92, 0.44, 0.10), func():
 		_start_new_game()
 	, 19)
 	btn_new.custom_minimum_size = Vector2(0, 54); mvb.add_child(btn_new)
 
-	var btn_dex_t := _make_btn("📖  NAKAMA-DEX (21 HEROES)", Color(0.56, 0.24, 0.86), _open_dex, 17)
+	var btn_mode_t: Button = null
+	btn_mode_t = _make_btn("⚔  MODE: " + ("REAL-TIME ACTION ⚡" if str(gs.settings.get("combat_mode", "CLASSIC")) == "ACTION" else "CLASSIC TURN-BASED"), Color(0.82, 0.24, 0.26), func():
+		gs.settings["combat_mode"] = "CLASSIC" if str(gs.settings.get("combat_mode", "CLASSIC")) == "ACTION" else "ACTION"
+		gs.save_game()
+		btn_mode_t.text = "⚔  MODE: " + ("REAL-TIME ACTION ⚡" if str(gs.settings["combat_mode"]) == "ACTION" else "CLASSIC TURN-BASED")
+	, 16)
+	btn_mode_t.custom_minimum_size = Vector2(0, 46); mvb.add_child(btn_mode_t)
+
+	var btn_dex_t := _make_btn("📖  NAKAMA-DEX (26 HEROES)", Color(0.56, 0.24, 0.86), _open_dex, 17)
 	btn_dex_t.custom_minimum_size = Vector2(0, 48); mvb.add_child(btn_dex_t)
 
 	var btn_set_t := _make_btn("⚙  SETTINGS", Color(0.22, 0.40, 0.72), _open_settings, 17)
@@ -550,9 +562,23 @@ func _set_mode(new_mode: String) -> void:
 	title_panel.visible = (mode == "TITLE")
 	explore_hud.visible = (mode == "EXPLORE")
 	combat_hud.visible = (mode == "COMBAT")
+	if action_combat != null and action_combat.hud_root != null:
+		action_combat.hud_root.visible = (mode == "ACTION_COMBAT")
 	cutscene_panel.visible = (mode == "CUTSCENE")
 	world_root.visible = (mode != "COMBAT")
 	combat_root.visible = (mode == "COMBAT")
+	if sun != null:
+		if mode == "COMBAT":
+			sun.visible = true
+			sun.light_energy = 1.18
+			sun.light_color = Color(1.0, 0.97, 0.92)
+			sun.rotation_degrees = Vector3(-42.0, 30.0, 0.0)
+		else:
+			var has_scene_sun: bool = (active_world_scene != null and is_instance_valid(active_world_scene) and active_world_scene.find_child("KeyLight", true, false) != null)
+			sun.visible = not has_scene_sun
+	if world_env != null and world_env.environment != null and mode in ["COMBAT", "ACTION_COMBAT"]:
+		world_env.environment.tonemap_exposure = maxf(world_env.environment.tonemap_exposure, 0.95)
+		world_env.environment.ambient_light_energy = maxf(world_env.environment.ambient_light_energy, 0.55)
 	if mode == "EXPLORE":
 		_snap_explore_camera()
 		_update_explore_hud()
@@ -983,6 +1009,17 @@ func _open_settings() -> void:
 		var b := _make_btn("%s\n%s" % [short_lbl, sub_name], Color(0.84, 0.56, 0.14) if active_opt else Color(0.26, 0.24, 0.40), spd_cb, 12)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		spd_row.add_child(b)
+	# Combat Mode Switcher: Classic Turn-Based vs Real-Time Action Mode
+	var cur_cm: String = str(gs.settings.get("combat_mode", "CLASSIC"))
+	var cm_btn := _make_btn("⚔ COMBAT MODE: " + ("REAL-TIME ACTION ⚡" if cur_cm == "ACTION" else "CLASSIC TURN-BASED"),
+		Color(0.84, 0.28, 0.22) if cur_cm == "ACTION" else Color(0.24, 0.48, 0.84), func():
+			gs.settings["combat_mode"] = "CLASSIC" if str(gs.settings.get("combat_mode", "CLASSIC")) == "ACTION" else "ACTION"
+			gs.save_game()
+			_show_banner("Combat Mode: %s" % ("⚡ REAL-TIME ACTION" if gs.settings["combat_mode"] == "ACTION" else "CLASSIC TURN-BASED"), 3.0)
+			_open_settings()
+	, 14)
+	vb.add_child(cm_btn)
+
 	# PS5 DualSense / Gamepad Settings (Bluetooth & USB-C)
 	var ctrl_on: bool = bool(gs.settings.get("ctrl_enabled", true))
 	var ctrl_dz: float = float(gs.settings.get("ctrl_deadzone", 0.18))
@@ -1719,6 +1756,17 @@ func _handle_gamepad_button(act: String) -> void:
 			gs.save_game()
 			_show_banner("⚡ Battle Speed: %s" % GameState.battle_speed_label(next_s), 2.0)
 		return
+	# Real-Time Action Mode DualSense controls
+	if mode == "ACTION_COMBAT" and action_combat != null:
+		match act:
+			"square":   action_combat.trigger_basic_attack()
+			"triangle": action_combat.trigger_special(1)
+			"r1":       action_combat.trigger_special(2)
+			"circle":   action_combat.trigger_dodge(gamepad.move_axis if gamepad != null else Vector2.ZERO)
+			"l1":       action_combat.set_blocking(true)
+			"cross":    action_combat.toggle_lock_on()
+			"share", "dpad_up": action_combat.switch_active_hero()
+		return
 	# Exploration DualSense controls
 	if mode == "EXPLORE":
 		match act:
@@ -1733,13 +1781,19 @@ func _input(event: InputEvent) -> void:
 	if gamepad != null and gamepad.enabled:
 		if event is InputEventJoypadMotion:
 			gamepad.handle_motion_event(event as InputEventJoypadMotion)
+			if mode == "ACTION_COMBAT" and action_combat != null and gamepad.r2_value > 0.55:
+				action_combat.trigger_ultimate_or_transform()
 			return
-		elif event is InputEventJoypadButton and event.pressed:
+		elif event is InputEventJoypadButton:
 			var jb := event as InputEventJoypadButton
-			gamepad.connected = true
-			gamepad.active_device_id = jb.device
-			gamepad.prompt_mode = "CONTROLLER"
-			_handle_gamepad_button(gamepad.map_button_action(jb.button_index))
+			var act := gamepad.map_button_action(jb.button_index)
+			if jb.pressed:
+				gamepad.connected = true
+				gamepad.active_device_id = jb.device
+				gamepad.prompt_mode = "CONTROLLER"
+				_handle_gamepad_button(act)
+			elif mode == "ACTION_COMBAT" and action_combat != null and act == "l1":
+				action_combat.set_blocking(false)
 			return
 
 	# Always process touch releases regardless of mode or open modals so joy_touch_id can never lock
@@ -1752,12 +1806,13 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch and event.pressed and gamepad != null:
 		gamepad.notify_touch_activity()
 
-	if mode != "EXPLORE" or party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible or minigame_panel.visible:
+	if (mode != "EXPLORE" and mode != "ACTION_COMBAT") or party_panel.visible or quest_log_panel.visible or dex_panel.visible or map_panel.visible or settings_panel.visible or minigame_panel.visible:
 		return
 	var vw := get_viewport().get_visible_rect().size.x
 	var now_ms := Time.get_ticks_msec()
 	if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
-		_do_jump()
+		if mode == "EXPLORE": _do_jump()
+		elif mode == "ACTION_COMBAT" and action_combat != null: action_combat.trigger_dodge(joy_vec)
 	elif event is InputEventScreenTouch and event.pressed:
 		if event.position.x < vw * 0.45:
 			# Recover automatically if a previous touch index went stale (>450ms idle) or was lost by OS
@@ -1780,7 +1835,7 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	clock += delta
 	if gs != null and gs.story != null:
-		gs.story.tick_active_playtime(delta, mode in ["EXPLORE", "CUTSCENE", "COMBAT"])
+		gs.story.tick_active_playtime(delta, mode in ["EXPLORE", "CUTSCENE", "COMBAT", "ACTION_COMBAT"])
 	if stealth_alert_cd > 0.0:
 		stealth_alert_cd = maxf(0.0, stealth_alert_cd - delta)
 	if banner_timer > 0.0:
@@ -1799,6 +1854,19 @@ func _process(delta: float) -> void:
 			continue
 		if item.has("base_y"): n.position.y = float(item["base_y"]) + sin(clock * 3.4) * 0.16
 		if item.has("spin"): n.rotate_y(float(item["spin"]) * delta)
+
+	if mode == "ACTION_COMBAT" and action_combat != null:
+		var a_inp := joy_vec
+		var a_look := Vector2.ZERO
+		if gamepad != null and gamepad.enabled and gamepad.connected:
+			if gamepad.move_axis.length_squared() > 0.001: a_inp += gamepad.move_axis
+			if gamepad.look_axis.length_squared() > 0.001: a_look = gamepad.look_axis
+		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP): a_inp.y -= 1.0
+		if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): a_inp.y += 1.0
+		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): a_inp.x -= 1.0
+		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): a_inp.x += 1.0
+		action_combat.update_action_combat(delta, a_inp.limit_length(1.0), a_look)
+		return
 
 	if mode == "MINIGAME":
 		if mg_active_type == "MINIGAME_RAMEN":
@@ -2075,12 +2143,24 @@ func _on_action_pressed() -> void:
 
 # ================= TURN-BASED CINEMATIC COMBAT + TRANSFORMATIONS =================
 func _start_combat(quest: Dictionary) -> void:
+	if str(gs.settings.get("combat_mode", "CLASSIC")) == "ACTION" and action_combat != null:
+		action_combat.start_action_combat(quest)
+		return
 	combat_session_id += 1
 	combat_busy_elapsed = 0.0
 	active_quest = quest; combat_busy = false; combat_anim_override.clear()
 	for c in combat_root.get_children(): c.queue_free()
 	for c in vfx_root.get_children(): c.queue_free()
 	party_combat.clear(); enemies_combat.clear()
+
+	# Dedicated bright mobile-safe battle fill light so Classic battles never go dark
+	var b_fill := OmniLight3D.new()
+	b_fill.name = "CombatFillLight"
+	b_fill.position = Vector3(0.0, 11.0, 6.0)
+	b_fill.light_color = Color(1.0, 0.96, 0.90)
+	b_fill.light_energy = 1.65
+	b_fill.omni_range = 42.0
+	combat_root.add_child(b_fill)
 
 	var spd := gs.get_battle_speed()
 	CombatVFX.set_speed_scale(spd)
