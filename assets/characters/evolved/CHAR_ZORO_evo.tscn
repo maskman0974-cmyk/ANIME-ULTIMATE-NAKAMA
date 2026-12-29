@@ -1,0 +1,76 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_y36cq"]
+[ext_resource type="PackedScene" path="res://models/hero_zoro.glb" id="2_4qyio"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oidrg"]
+transparency = 1
+albedo_color = Color(0.18, 0.88, 0.42, 0.92)
+metallic = 0.2
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.18, 0.88, 0.42, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_wrkks"]
+inner_radius = 0.52
+outer_radius = 0.62
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4dh3p"]
+top_radius = 0.02
+bottom_radius = 0.14
+height = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p1ch6"]
+top_radius = 0.02
+bottom_radius = 0.14
+height = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7rk8r"]
+top_radius = 0.02
+bottom_radius = 0.14
+height = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5jgpa"]
+top_radius = 0.02
+bottom_radius = 0.14
+height = 0.65
+
+[node name="CHAR_ZORO_Evolved" type="Node3D"]
+script = ExtResource("1_y36cq")
+apply_golden_frieza = false
+metadata/evolved_form = "King of Hell (Enma Awakened)"
+metadata/char_id = "CHAR_ZORO"
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_4qyio")]
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoEnmaHalo" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.22, -0.35)
+material_override = SubResource("StandardMaterial3D_oidrg")
+mesh = SubResource("TorusMesh_wrkks")
+
+[node name="EvoEnmaFlame_0" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.389418, 0.921061, 0, -0.921061, 0.389418, 0, 0, 0, 1, 0.442109, 0.347355, -0.32)
+material_override = SubResource("StandardMaterial3D_oidrg")
+mesh = SubResource("CylinderMesh_4dh3p")
+
+[node name="EvoEnmaFlame_1" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.921061, -0.389418, 0, 0.389418, 0.921061, 0, 0, 0, 1, -0.186921, 0.480265, -0.32)
+material_override = SubResource("StandardMaterial3D_oidrg")
+mesh = SubResource("CylinderMesh_p1ch6")
+
+[node name="EvoEnmaFlame_2" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(-0.389418, -0.921061, 0, 0.921061, -0.389418, 0, 0, 0, 1, -0.442109, 0.152645, -0.32)
+material_override = SubResource("StandardMaterial3D_oidrg")
+mesh = SubResource("CylinderMesh_7rk8r")
+
+[node name="EvoEnmaFlame_3" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(-0.921061, 0.389418, 0, -0.389418, -0.921061, 0, 0, 0, 1, 0.186921, 0.0197348, -0.32)
+material_override = SubResource("StandardMaterial3D_oidrg")
+mesh = SubResource("CylinderMesh_5jgpa")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)

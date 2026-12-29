@@ -19,9 +19,10 @@ background_mode = 2
 sky = SubResource("Sky_cq0lm")
 ambient_light_source = 2
 ambient_light_color = Color(1, 0.918, 0.754, 1)
-ambient_light_energy = 0.58
+ambient_light_energy = 0.4
 tonemap_mode = 2
-glow_enabled = true
+tonemap_exposure = 0.84
+tonemap_white = 1.48
 glow_intensity = 0.36
 fog_enabled = true
 fog_light_color = Color(0.58, 0.76, 0.86, 1)
@@ -15036,7 +15037,7 @@ environment = SubResource("Environment_oy1oc")
 [node name="KeyLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.848048, 0.381192, -0.368113, 0, 0.694658, 0.71934, 0.529919, -0.610035, 0.589104, 0, 0, 0)
 light_color = Color(1, 0.9, 0.7, 1)
-light_energy = 1.28
+light_energy = 1.02
 shadow_enabled = true
 shadow_bias = 0.06
 directional_shadow_max_distance = 65.0
@@ -18194,7 +18195,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.2, 6, 0)
 shape = SubResource("BoxShape3D_gk3yt")
 
 [node name="PlayerSpawn" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 9)
 
 [node name="PortalMarkers" type="Node3D" parent="."]
 

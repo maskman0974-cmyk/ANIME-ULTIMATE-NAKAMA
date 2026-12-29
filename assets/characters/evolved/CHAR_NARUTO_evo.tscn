@@ -1,0 +1,96 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_wxsln"]
+[ext_resource type="PackedScene" path="res://models/hero_naruto.glb" id="2_37is4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1ro1"]
+albedo_color = Color(0.96, 0.96, 0.98, 1)
+metallic = 0.05
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.96, 0.96, 0.98, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_rp22e"]
+size = Vector3(0.92, 1.15, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5o88"]
+albedo_color = Color(0.08, 0.08, 0.12, 1)
+metallic = 0.6
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.08, 0.08, 0.12, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_q0gsc"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_xw747"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_inna4"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_ftoq8"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_d1d6w"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_j2kaq"]
+radius = 0.12
+height = 0.24
+
+[node name="CHAR_NARUTO_Evolved" type="Node3D"]
+script = ExtResource("1_wxsln")
+apply_golden_frieza = false
+metadata/evolved_form = "Seventh Hokage (Six-Paths Cloak)"
+metadata/char_id = "CHAR_NARUTO"
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_37is4")]
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoHokageMantle" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, -0.207912, 0, 0.207912, 0.978148, 0, -0.22, -0.32)
+material_override = SubResource("StandardMaterial3D_w1ro1")
+mesh = SubResource("BoxMesh_rp22e")
+
+[node name="EvoTruthOrb_0" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.553123, 0.602475, -0.44)
+material_override = SubResource("StandardMaterial3D_o5o88")
+mesh = SubResource("SphereMesh_q0gsc")
+
+[node name="EvoTruthOrb_1" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36695, 0.737788, -0.44)
+material_override = SubResource("StandardMaterial3D_o5o88")
+mesh = SubResource("SphereMesh_xw747")
+
+[node name="EvoTruthOrb_2" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.128424, 0.810642, -0.44)
+material_override = SubResource("StandardMaterial3D_o5o88")
+mesh = SubResource("SphereMesh_inna4")
+
+[node name="EvoTruthOrb_3" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128424, 0.810642, -0.44)
+material_override = SubResource("StandardMaterial3D_o5o88")
+mesh = SubResource("SphereMesh_ftoq8")
+
+[node name="EvoTruthOrb_4" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36695, 0.737788, -0.44)
+material_override = SubResource("StandardMaterial3D_o5o88")
+mesh = SubResource("SphereMesh_d1d6w")
+
+[node name="EvoTruthOrb_5" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.553123, 0.602475, -0.44)
+material_override = SubResource("StandardMaterial3D_o5o88")
+mesh = SubResource("SphereMesh_j2kaq")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)

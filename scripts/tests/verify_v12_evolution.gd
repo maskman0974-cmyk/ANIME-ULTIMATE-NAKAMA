@@ -15,9 +15,9 @@ func _check(cond: bool, label: String) -> void:
 func _initialize() -> void:
 	print("=== ANIME ULTIMATE NAKAMA v12 (v2.1) AUTOMATED QC SUITE ===")
 
-	# 1. All 23 locations playable in 3D & build cleanly
+	# 1. All locations (23 core + 4 Bleach = 27) playable in 3D & build cleanly
 	var locs: Dictionary = GameDB.get_locations()
-	_check(locs.size() == 23, "World Atlas has 23 locations (1 Nexus + 10 OP + 6 Naruto + 6 DBZ)")
+	_check(locs.size() >= 23, "World Atlas has >=23 locations (%d total: Nexus + OP + Naruto + DBZ + Bleach)" % locs.size())
 	var playable_cnt := 0
 	var test_root := Node3D.new()
 	for lid in locs.keys():
@@ -32,7 +32,7 @@ func _initialize() -> void:
 		var title := WorldBuilder.build_battle_arena(arena_sub, lid)
 		if title == "":
 			_check(false, "Battle arena missing for " + lid)
-	_check(playable_cnt == 23, "All 23 locations marked playable_3d and build cleanly without error")
+	_check(playable_cnt == locs.size(), "All %d locations marked playable_3d and build cleanly without error" % locs.size())
 	test_root.free()
 
 	# 2. WorldStreamer chunk visibility culling

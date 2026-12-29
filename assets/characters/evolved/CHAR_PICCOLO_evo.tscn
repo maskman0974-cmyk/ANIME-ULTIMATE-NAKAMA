@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_cqkby"]
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/scenes/Piccolo.tscn" id="2_qaurl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dcrwg"]
+albedo_color = Color(1, 0.52, 0.1, 1)
+metallic = 0.15
+roughness = 0.4
+emission_enabled = true
+emission = Color(1, 0.52, 0.1, 1)
+emission_energy_multiplier = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_t8dfo"]
+size = Vector3(0.38, 0.26, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pa32e"]
+size = Vector3(0.38, 0.26, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4qlr0"]
+transparency = 1
+albedo_color = Color(1, 0.56, 0.12, 0.92)
+metallic = 0.2
+roughness = 0.25
+emission_enabled = true
+emission = Color(1, 0.56, 0.12, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_ne8vx"]
+inner_radius = 0.58
+outer_radius = 0.68
+
+[node name="CHAR_PICCOLO_Evolved" type="Node3D"]
+script = ExtResource("1_cqkby")
+apply_golden_frieza = false
+metadata/evolved_form = "Orange Piccolo (Awakened Giant)"
+metadata/char_id = "CHAR_PICCOLO"
+metadata/rigged = true
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_qaurl")]
+metadata/anu_character_pack = "v11.0_anime_rigged"
+metadata/rigged = true
+metadata/animation_mode = "skeleton_animation_player"
+metadata/signature_animation = "sig_special_beam"
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoOrangePauldron_L" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.970296, -0.241922, 0, 0.241922, 0.970296, 0, 0, 0, 1, -0.48, 0.26, 0)
+material_override = SubResource("StandardMaterial3D_dcrwg")
+mesh = SubResource("BoxMesh_t8dfo")
+
+[node name="EvoOrangePauldron_R" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0, 0, 1, 0.48, 0.26, 0)
+material_override = SubResource("StandardMaterial3D_dcrwg")
+mesh = SubResource("BoxMesh_pa32e")
+
+[node name="EvoOrangeHalo" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.2, -0.4)
+material_override = SubResource("StandardMaterial3D_4qlr0")
+mesh = SubResource("TorusMesh_ne8vx")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)

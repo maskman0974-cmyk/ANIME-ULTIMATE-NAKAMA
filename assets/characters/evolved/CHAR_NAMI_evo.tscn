@@ -1,0 +1,85 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_ua6qv"]
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/scenes/Nami.tscn" id="2_rts0q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vd6x1"]
+albedo_color = Color(0.98, 0.98, 1, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.98, 0.98, 1, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_8xaho"]
+radius = 0.22
+height = 0.36
+
+[sub_resource type="SphereMesh" id="SphereMesh_tieo1"]
+radius = 0.22
+height = 0.36
+
+[sub_resource type="SphereMesh" id="SphereMesh_un1qa"]
+radius = 0.22
+height = 0.36
+
+[sub_resource type="SphereMesh" id="SphereMesh_js4kp"]
+radius = 0.22
+height = 0.36
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0bd01"]
+transparency = 1
+albedo_color = Color(1, 0.84, 0.22, 0.92)
+metallic = 0.2
+roughness = 0.25
+emission_enabled = true
+emission = Color(1, 0.84, 0.22, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_20jfn"]
+top_radius = 0.03
+bottom_radius = 0.09
+height = 0.42
+
+[node name="CHAR_NAMI_Evolved" type="Node3D"]
+script = ExtResource("1_ua6qv")
+apply_golden_frieza = false
+metadata/evolved_form = "Zeus-Bound Weather Empress"
+metadata/char_id = "CHAR_NAMI"
+metadata/rigged = true
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_rts0q")]
+metadata/anu_character_pack = "v11.0_anime_rigged"
+metadata/rigged = true
+metadata/animation_mode = "skeleton_animation_player"
+metadata/signature_animation = "sig_lightning_cast"
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoZeusPuff" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.55, -0.1)
+material_override = SubResource("StandardMaterial3D_vd6x1")
+mesh = SubResource("SphereMesh_8xaho")
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.52, -0.1)
+material_override = SubResource("StandardMaterial3D_vd6x1")
+mesh = SubResource("SphereMesh_tieo1")
+
+[node name="@MeshInstance3D@8" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.5, -0.1)
+material_override = SubResource("StandardMaterial3D_vd6x1")
+mesh = SubResource("SphereMesh_un1qa")
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.68, -0.1)
+material_override = SubResource("StandardMaterial3D_vd6x1")
+mesh = SubResource("SphereMesh_js4kp")
+
+[node name="EvoZeusBolt" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(0.951057, -0.309017, 0, 0.309017, 0.951057, 0, 0, 0, 1, 0.72, 0.28, -0.1)
+material_override = SubResource("StandardMaterial3D_0bd01")
+mesh = SubResource("CylinderMesh_20jfn")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)

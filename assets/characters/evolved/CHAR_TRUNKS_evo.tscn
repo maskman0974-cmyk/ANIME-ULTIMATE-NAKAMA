@@ -1,0 +1,99 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_u4rp8"]
+[ext_resource type="PackedScene" path="res://assets/characters/anu_v10_rigged/scenes/Future_Trunks.tscn" id="2_su7kt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4fy7e"]
+transparency = 1
+albedo_color = Color(0.28, 0.84, 1, 0.92)
+metallic = 0.2
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.28, 0.84, 1, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_hf21l"]
+inner_radius = 0.54
+outer_radius = 0.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63l6o"]
+albedo_color = Color(0.92, 0.96, 1, 1)
+metallic = 0.25
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.92, 0.96, 1, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2re3g"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jaava"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6d8m5"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pjhcm"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2g10l"]
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.42
+
+[node name="CHAR_TRUNKS_Evolved" type="Node3D"]
+script = ExtResource("1_u4rp8")
+apply_golden_frieza = false
+metadata/evolved_form = "Sword of Hope (SSJ Rage)"
+metadata/char_id = "CHAR_TRUNKS"
+metadata/rigged = true
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_su7kt")]
+metadata/anu_character_pack = "v11.0_anime_rigged"
+metadata/rigged = true
+metadata/animation_mode = "skeleton_animation_player"
+metadata/signature_animation = "sig_sword_barrage"
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoKiHalo" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.22, -0.38)
+material_override = SubResource("StandardMaterial3D_4fy7e")
+mesh = SubResource("TorusMesh_hf21l")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)
+
+[node name="EvoSpikedHair_0" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(0.847255, -0.531186, 0, 0.505188, 0.805788, 0.309017, -0.164146, -0.261816, 0.951057, -0.115959, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_63l6o")
+mesh = SubResource("CylinderMesh_2re3g")
+
+[node name="EvoSpikedHair_1" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(0.961055, -0.276356, 0, 0.26283, 0.914018, 0.309017, -0.0853986, -0.296982, 0.951057, -0.0617216, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_63l6o")
+mesh = SubResource("CylinderMesh_jaava")
+
+[node name="EvoSpikedHair_2" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, 0, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_63l6o")
+mesh = SubResource("CylinderMesh_6d8m5")
+
+[node name="EvoSpikedHair_3" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(0.961055, 0.276356, 0, -0.26283, 0.914018, 0.309017, 0.0853986, -0.296982, 0.951057, 0.0617216, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_63l6o")
+mesh = SubResource("CylinderMesh_pjhcm")
+
+[node name="EvoSpikedHair_4" type="MeshInstance3D" parent="EvoHeadRoot"]
+transform = Transform3D(0.847255, 0.531186, 0, -0.505188, 0.805788, 0.309017, 0.164146, -0.261816, 0.951057, 0.115959, 0.32, -0.04)
+material_override = SubResource("StandardMaterial3D_63l6o")
+mesh = SubResource("CylinderMesh_2g10l")

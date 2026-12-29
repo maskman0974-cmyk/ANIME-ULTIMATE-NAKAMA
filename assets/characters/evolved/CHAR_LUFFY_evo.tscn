@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/evolved_visual_helper.gd" id="1_rcspq"]
+[ext_resource type="PackedScene" path="res://models/hero_luffy.glb" id="2_wwctp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4qggu"]
+albedo_color = Color(0.6175, 0.13, 0.143, 1)
+metallic = 0.1
+roughness = 0.65
+emission_enabled = true
+emission = Color(0.6175, 0.13, 0.143, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_dpj60"]
+size = Vector3(0.95, 1.15, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ifjwf"]
+albedo_color = Color(1, 0.82, 0.18, 1)
+metallic = 0.85
+roughness = 0.22
+emission_enabled = true
+emission = Color(1, 0.82, 0.18, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_3c435"]
+radius = 0.22
+height = 0.28
+
+[sub_resource type="SphereMesh" id="SphereMesh_4qbgj"]
+radius = 0.22
+height = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qo4f"]
+transparency = 1
+albedo_color = Color(0.95, 0.2, 0.22, 0.92)
+metallic = 0.2
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.95, 0.2, 0.22, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_rpwky"]
+inner_radius = 0.48
+outer_radius = 0.56
+
+[node name="CHAR_LUFFY_Evolved" type="Node3D"]
+script = ExtResource("1_rcspq")
+apply_golden_frieza = false
+metadata/evolved_form = "Emperor of the Sea (Onigashima Coat)"
+metadata/char_id = "CHAR_LUFFY"
+
+[node name="BaseHero" type="Node3D" parent="." instance=ExtResource("2_wwctp")]
+
+[node name="EvoChestRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="EvoEmperorCape" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, -0.207912, 0, 0.207912, 0.978148, 0, -0.25, -0.32)
+material_override = SubResource("StandardMaterial3D_4qggu")
+mesh = SubResource("BoxMesh_dpj60")
+
+[node name="EvoPauldron_L" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.26, -0.05)
+material_override = SubResource("StandardMaterial3D_ifjwf")
+mesh = SubResource("SphereMesh_3c435")
+
+[node name="EvoPauldron_R" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.26, -0.05)
+material_override = SubResource("StandardMaterial3D_ifjwf")
+mesh = SubResource("SphereMesh_4qbgj")
+
+[node name="EvoHakiHalo" type="MeshInstance3D" parent="EvoChestRoot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.25, -0.38)
+material_override = SubResource("StandardMaterial3D_6qo4f")
+mesh = SubResource("TorusMesh_rpwky")
+
+[node name="EvoHeadRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)

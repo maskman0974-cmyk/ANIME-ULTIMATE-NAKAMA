@@ -11,12 +11,15 @@ const LEGACY_V10_PATH := "user://anu_v10_save.json"
 const MAX_LEVEL := 50
 const MAX_PARTY := 5
 const MAX_EQUIPPED_ATTACKS := 4
+const BATTLE_SPEED_OPTIONS := [0.75, 1.0, 1.25, 1.5]
+const DEFAULT_BATTLE_SPEED := 0.75
 
 var chars_by_id: Dictionary = {}
 var attacks_by_id: Dictionary = {}
 var enemies_by_id: Dictionary = {}
 var locations_by_id: Dictionary = {}
 var quests_list: Array = []
+var story: StoryManager = null
 
 # Runtime persistent player progress
 var current_location: String = "LOC_NEXUS"
@@ -33,11 +36,48 @@ var discovered_landmarks: Array = []
 var bonus_hp: int = 0
 var bonus_atk: int = 0
 var shenron_wished: bool = false
-var settings: Dictionary = {"cam_sens": 1.0, "outlines": true, "battle_speed": 1.0, "audio_on": true}
+var settings: Dictionary = {"cam_sens": 1.0, "outlines": true, "battle_speed": DEFAULT_BATTLE_SPEED, "audio_on": true, "ctrl_enabled": true, "ctrl_deadzone": 0.18, "ctrl_sens": 1.0, "combat_mode": "CLASSIC"}
+
+static func sanitize_battle_speed(val: float) -> float:
+	var best: float = DEFAULT_BATTLE_SPEED
+	var best_d: float = 999.0
+	for opt in BATTLE_SPEED_OPTIONS:
+		var d: float = absf(val - float(opt))
+		if d < best_d:
+			best_d = d
+			best = float(opt)
+	return best
+
+static func battle_speed_label(val: float) -> String:
+	var s := sanitize_battle_speed(val)
+	if is_equal_approx(s, 0.75): return "0.75x — Slow"
+	if is_equal_approx(s, 1.0):  return "1.0x — Normal"
+	if is_equal_approx(s, 1.25): return "1.25x — Fast"
+	return "1.5x — Very Fast"
+
+func get_battle_speed() -> float:
+	return sanitize_battle_speed(float(settings.get("battle_speed", DEFAULT_BATTLE_SPEED)))
+
+func set_battle_speed(val: float) -> float:
+	var clean := sanitize_battle_speed(val)
+	settings["battle_speed"] = clean
+	return clean
+
+func cycle_battle_speed() -> float:
+	var cur := get_battle_speed()
+	var idx := 0
+	for i in range(BATTLE_SPEED_OPTIONS.size()):
+		if is_equal_approx(cur, float(BATTLE_SPEED_OPTIONS[i])):
+			idx = (i + 1) % BATTLE_SPEED_OPTIONS.size()
+			break
+	return set_battle_speed(float(BATTLE_SPEED_OPTIONS[idx]))
 
 func _init() -> void:
 	attacks_by_id = GameDB.get_attacks()
 	enemies_by_id = GameDB.get_enemies()
+	story = StoryManager.new()
+	for eid in story.expansion_enemies.keys():
+		enemies_by_id[eid] = story.expansion_enemies[eid]
 	locations_by_id = GameDB.get_locations()
 	quests_list = GameDB.get_quests()
 	for c in GameDB.get_characters():
@@ -58,6 +98,8 @@ func reset_new_game() -> void:
 	bonus_hp = 0
 	bonus_atk = 0
 	shenron_wished = false
+	if story != null:
+		story.reset()
 	char_runtime.clear()
 	for cid in chars_by_id.keys():
 		var def: Dictionary = chars_by_id[cid]
@@ -75,9 +117,103 @@ func reset_new_game() -> void:
 			"xp": 0,
 			"hp": get_stat_for_level(cid, "hp", 1),
 			"sp": 45,
+			"evolved": false,
 			"unlocked_attacks": unlocked,
 			"equipped_attacks": equipped
 		}
+	pending_evolutions.clear()
+
+var pending_evolutions: Array = []
+const RESERVE_XP_RATIO := 0.55
+
+func is_evolved(cid: String) -> bool:
+	return char_runtime.has(cid) and bool(char_runtime[cid].get("evolved", false))
+
+func get_character_model_path(cid: String) -> String:
+	var def: Dictionary = chars_by_id.get(cid, {})
+	if is_evolved(cid):
+		var evo := EvolutionDB.get_evolution_for(cid)
+		var ep: String = str(evo.get("evolved_scene", ""))
+		if ep != "" and ResourceLoader.exists(ep):
+			return ep
+	var mk: String = str(def.get("model", "hero_luffy"))
+	return mk if mk.begins_with("res://") else ("res://models/%s.glb" % mk)
+
+func get_character_form_name(cid: String) -> String:
+	var evo := EvolutionDB.get_evolution_for(cid)
+	if is_evolved(cid) and not evo.is_empty():
+		return str(evo.get("evolved_form", "Evolved"))
+	return str(evo.get("base_form", "Base Form")) if not evo.is_empty() else "Base Form"
+
+func get_party_synergy() -> Dictionary:
+	var franchises := {}
+	var evo_cnt := 0
+	for cid in party:
+		if chars_by_id.has(cid):
+			franchises[str(chars_by_id[cid].get("franchise", ""))] = true
+		if is_evolved(cid):
+			evo_cnt += 1
+	var bonus_pct := 0.0
+	var label := "Solo Squad"
+	if franchises.size() >= 3:
+		bonus_pct = 0.10
+		label = "Multiverse Trinity (+10%)"
+	elif franchises.size() == 2:
+		bonus_pct = 0.06
+		label = "Crossover Bond (+6%)"
+	if evo_cnt > 0:
+		bonus_pct += float(evo_cnt) * 0.04
+		label += " + %d Evolved (+%d%%)" % [evo_cnt, evo_cnt * 4]
+	return {"franchises": franchises.size(), "evolved_count": evo_cnt, "mult": 1.0 + bonus_pct, "label": label}
+
+func check_and_unlock_evolutions(in_combat := false) -> Array:
+	# HARD RULE: Permanent evolutions NEVER activate during active combat!
+	if in_combat:
+		return []
+	var newly_evolved: Array = []
+	for cid in char_runtime.keys():
+		var rt: Dictionary = char_runtime[cid]
+		if not bool(rt.get("recruited", false)) or bool(rt.get("evolved", false)):
+			continue
+		var evo := EvolutionDB.get_evolution_for(cid)
+		if evo.is_empty():
+			continue
+		if int(rt.get("level", 1)) >= int(evo.get("req_lv", 99)):
+			rt["evolved"] = true
+			var st := get_char_stats(cid)
+			rt["hp"] = int(st["max_hp"])
+			newly_evolved.append(cid)
+			if not pending_evolutions.has(cid):
+				pending_evolutions.append(cid)
+	return newly_evolved
+
+func pop_pending_evolutions() -> Array:
+	var out := pending_evolutions.duplicate()
+	pending_evolutions.clear()
+	return out
+
+func grant_party_xp(amount: int, in_combat := false) -> Dictionary:
+	var leveled_active: Array = []
+	var leveled_reserve: Array = []
+	var reserve_xp := maxi(1, int(round(float(amount) * RESERVE_XP_RATIO)))
+	for cid in char_runtime.keys():
+		if not is_recruited(cid):
+			continue
+		if party.has(cid):
+			var r := grant_xp(cid, amount)
+			if bool(r.get("leveled_up", false)):
+				leveled_active.append({"cid": cid, "new_lv": r["new_lv"]})
+		else:
+			var r2 := grant_xp(cid, reserve_xp)
+			if bool(r2.get("leveled_up", false)):
+				leveled_reserve.append({"cid": cid, "new_lv": r2["new_lv"]})
+	var evos := check_and_unlock_evolutions(in_combat)
+	return {
+		"leveled_active": leveled_active,
+		"leveled_reserve": leveled_reserve,
+		"reserve_xp": reserve_xp,
+		"newly_evolved": evos
+	}
 
 # --- EXACT PROGRESSION FORMULA ---
 # Stat(level) = BaseStat + floor((level - 1) * GrowthRate) + milestone_bonus(level)
@@ -104,17 +240,20 @@ func get_stat_for_level(cid: String, stat_name: String, level: int) -> int:
 	return total
 
 func get_char_stats(cid: String) -> Dictionary:
-	var rt: Dictionary = char_runtime.get(cid, {"level": 1, "xp": 0, "recruited": false})
+	var rt: Dictionary = char_runtime.get(cid, {"level": 1, "xp": 0, "recruited": false, "evolved": false})
 	var lv: int = int(rt["level"])
+	var evo_flag := bool(rt.get("evolved", false))
+	var evo := EvolutionDB.get_evolution_for(cid) if evo_flag else {}
 	return {
 		"level": lv,
 		"xp": int(rt["xp"]),
 		"xp_next": xp_for_next_level(lv),
-		"max_hp": get_stat_for_level(cid, "hp", lv),
-		"atk": get_stat_for_level(cid, "atk", lv),
-		"def": get_stat_for_level(cid, "def", lv),
-		"spd": get_stat_for_level(cid, "spd", lv),
-		"recruited": bool(rt["recruited"])
+		"max_hp": get_stat_for_level(cid, "hp", lv) + int(evo.get("bonus_hp", 0)),
+		"atk": get_stat_for_level(cid, "atk", lv) + int(evo.get("bonus_atk", 0)),
+		"def": get_stat_for_level(cid, "def", lv) + int(evo.get("bonus_def", 0)),
+		"spd": get_stat_for_level(cid, "spd", lv) + int(evo.get("bonus_spd", 0)),
+		"recruited": bool(rt["recruited"]),
+		"evolved": evo_flag
 	}
 
 func xp_for_next_level(level: int) -> int:
@@ -140,7 +279,7 @@ func grant_xp(cid: String, amount: int) -> Dictionary:
 					rt["equipped_attacks"].append(aid)
 	var new_lv: int = int(rt["level"])
 	if new_lv > old_lv:
-		rt["hp"] = get_stat_for_level(cid, "hp", new_lv)
+		rt["hp"] = get_char_stats(cid)["max_hp"]
 	return {"leveled_up": new_lv > old_lv, "old_lv": old_lv, "new_lv": new_lv, "unlocks": new_unlocks}
 
 func recruit_character(cid: String) -> bool:
@@ -230,7 +369,8 @@ func to_save_dict() -> Dictionary:
 		"bonus_hp": bonus_hp,
 		"bonus_atk": bonus_atk,
 		"shenron_wished": shenron_wished,
-		"settings": settings
+		"settings": settings,
+		"story_expansion": story.to_dict() if story != null else {}
 	}
 
 func save_game(path := SAVE_PATH) -> bool:
@@ -287,7 +427,8 @@ func _try_load_v2(path: String) -> bool:
 				char_runtime[cid]["recruited"] = bool(src.get("recruited", cid == "CHAR_LUFFY"))
 				char_runtime[cid]["level"] = clampi(int(src.get("level", 1)), 1, MAX_LEVEL)
 				char_runtime[cid]["xp"] = max(0, int(src.get("xp", 0)))
-				char_runtime[cid]["hp"] = int(src.get("hp", get_stat_for_level(cid, "hp", char_runtime[cid]["level"])))
+				char_runtime[cid]["evolved"] = bool(src.get("evolved", false))
+				char_runtime[cid]["hp"] = int(src.get("hp", get_char_stats(cid)["max_hp"]))
 				var ua = src.get("unlocked_attacks", char_runtime[cid]["unlocked_attacks"])
 				var ea = src.get("equipped_attacks", char_runtime[cid]["equipped_attacks"])
 				if ua is Array and not ua.is_empty(): char_runtime[cid]["unlocked_attacks"] = ua
@@ -311,6 +452,11 @@ func _try_load_v2(path: String) -> bool:
 	var st = parsed.get("settings", {})
 	if st is Dictionary:
 		for k in st.keys(): settings[k] = st[k]
+	settings["battle_speed"] = sanitize_battle_speed(float(settings.get("battle_speed", DEFAULT_BATTLE_SPEED)))
+	if story != null:
+		var se = parsed.get("story_expansion", {})
+		if se is Dictionary:
+			story.from_dict(se)
 	return true
 
 func _try_migrate_v10() -> bool:
